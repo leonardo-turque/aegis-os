@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../site.config';
+import { GOAL_USD, RAISED_USD, TIERS, BUDGET, PAYMENT_LINKS } from '../../data/support';
+
+const usd = (n: number) => '$' + n.toLocaleString('en-US');
+const pct = Math.min(100, (RAISED_USD / GOAL_USD) * 100);
+const open = Object.values(PAYMENT_LINKS).some(Boolean);
+const total = BUDGET.reduce((s, b) => s + b.usd, 0);
+---
+<Base title="Support the project" description="Fund the development of AEGIS OS. Every dollar goes only to building it. Supporters get a certificate, early access and a place in the Ambassadors Memorial.">
+  <PageHeader
+    label="Support"
+    title="Fund the foundation."
+    description={`We are raising ${usd(GOAL_USD)}, used only for the development of AEGIS OS. Pay by card, or by Pix if you are in Brazil, through Stripe.`}
+  />
+
+  <section class="section">
+    <div class="container">
+      {!open && (
+        <p class="notice" role="note">
+          <strong>Donations are not open yet.</strong> They open after the legal structure that receives the funds is set up and our Stripe account is verified. Join the <a href={SITE.discord}>Discord</a> to be told when that happens.
+        </p>
+      )}
+
+      <div class="goal" data-reveal>
+        <div>
+          <p class="label">Goal</p>
+          <p class="goal__amount tabular">{usd(GOAL_USD)}</p>
+        </div>
+        <div>
+          <p class="label">Raised so far</p>
+          <p class="goal__amount tabular">{usd(RAISED_USD)}</p>
+        </div>
+        <div class="goal__bar" role="progressbar" aria-label="Funds raised" aria-valuemin="0" aria-valuemax={GOAL_USD} aria-valuenow={RAISED_USD}>
+          <span style={`width:${pct}%`}></span>
+        </div>
+        <p class="goal__note">The figure is updated by hand from the public ledger. Nothing is shown as raised unless it was.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">What you receive</p>
+          <h2>Recognition and access. Not a stake.</h2>
+          <p>This is a donation to development. It is not an investment, not a purchase, and gives no ownership, profit or influence over technical or security decisions.</p>
+        </div>
+      </div>
+      <ul class="tile-grid" style="--tile-min: 260px">
+        {TIERS.map((t) => (
+          <li data-reveal>
+            <div class="tile tier">
+              <p class="label">{t.name}</p>
+              <p class="tier__price tabular">{usd(t.minUsd)}<span> or more</span></p>
+              <ul class="tier__perks">
+                {t.perks.map((p) => <li>{p}</li>)}
+              </ul>
+              <div class="tile__foot">
+                {PAYMENT_LINKS[t.id]
+                  ? <a class="button button--primary" href={PAYMENT_LINKS[t.id]} rel="noopener">Contribute <Icon name="arrow" /></a>
+                  : <span class="button button--secondary tier__off" aria-disabled="true">Opens soon</span>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="fine">Totals add up: contributing more than once counts toward your level. Appearing in the Ambassadors Memorial is optional; without your consent we publish no name. Early-access builds are pre-releases with no warranty and may contain flaws, including security flaws. Do not run them on a production machine.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">Where the money goes</p>
+          <h2>Budget for 24 months, to the public beta.</h2>
+          <p>This is an initial planning estimate. It will be revised at the end of Milestone M0 and at every milestone. A public ledger will list income and expenses by category every month.</p>
+        </div>
+      </div>
+      <table class="budget">
+        <thead><tr><th>Category</th><th class="num">USD</th><th class="share">Share</th></tr></thead>
+        <tbody>
+          {BUDGET.map((b) => (
+            <tr>
+              <td><strong>{b.name}</strong><span>{b.text}</span></td>
+              <td class="num tabular">{usd(b.usd)}</td>
+              <td class="share tabular">{Math.round((b.usd / total) * 100)}%</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot><tr><td><strong>Total</strong></td><td class="num tabular"><strong>{usd(total)}</strong></td><td class="share tabular">100%</td></tr></tfoot>
+      </table>
+      <p class="fine">If we raise less than the goal, the schedule stretches first. We never cut the external audits.</p>
+      <p class="fine"><a class="text-link" href="/support/terms/">Read the support terms <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .notice { border: 1px solid var(--ink); padding: 20px 24px; margin-bottom: 40px; background: var(--sunken); max-width: 52em; }
+  .goal { display: grid; grid-template-columns: auto auto 1fr; gap: 20px clamp(32px, 6vw, 96px); align-items: end; border-top: 1px solid var(--ink); padding-top: 28px; }
+  .goal__amount { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1; margin-top: 12px; }
+  .goal__bar { grid-column: 1 / -1; height: 10px; border: 1px solid var(--ink); }
+  .goal__bar span { display: block; height: 100%; background: var(--ink); }
+  .goal__note { grid-column: 1 / -1; font-size: var(--fs-xs); color: var(--text-3); }
+  .tier { gap: 14px; }
+  .tier__price { font-size: 2.25rem; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+  .tier__price span { font-size: var(--fs-small); font-weight: 500; letter-spacing: 0; color: var(--text-3); }
+  .tier__perks { margin: 4px 0 0; padding-left: 1.1em; color: var(--text-2); font-size: var(--fs-small); }
+  .tier__perks li + li { margin-top: 6px; }
+  .tier__off { color: var(--text-3); border-color: var(--rule); cursor: not-allowed; }
+  .fine { margin-top: 24px; max-width: 52em; font-size: var(--fs-small); color: var(--text-3); }
+  .budget { width: 100%; border-collapse: collapse; }
+  .budget th { text-align: left; font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); padding: 0 0 12px; border-bottom: 1px solid var(--ink); }
+  .budget td { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .budget td span { display: block; color: var(--text-2); font-size: var(--fs-small); margin-top: 4px; max-width: 40em; }
+  .budget .num, .budget .share { text-align: right; white-space: nowrap; }
+  .budget tfoot td { border-bottom: 0; border-top: 1px solid var(--ink); }
+  @media (max-width: 700px) { .goal { grid-template-columns: 1fr 1fr; } .budget .share { display: none; } }
+</style>

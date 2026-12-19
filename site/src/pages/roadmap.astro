@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { MILESTONES } from '../data/roadmap';
+---
+<Base title="Roadmap" description="Milestones and deadlines for AEGIS OS, from foundation to release 1.0.">
+  <PageHeader
+    label="Roadmap"
+    title="Where we start, and where we are going."
+    description="Months count from the start of funded work. The calendar below assumes a January 2027 start. These are planning estimates, revised and published at the end of every milestone."
+  />
+  <section class="section">
+    <div class="container">
+      <ol class="road">
+        {MILESTONES.map((m, i) => (
+          <li class="road__row" data-reveal>
+            <div class="road__when">
+              <p class="label">{m.id}</p>
+              <p class="road__months">{m.months}</p>
+              <p class="road__ind">{m.indicative}</p>
+            </div>
+            <div>
+              <h2>{m.name}</h2>
+              <p class="lead">{m.summary}</p>
+              <ul>
+                {m.delivers.map((d) => <li>{d}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <h2>Where we really are today</h2>
+        <p>There is no AEGIS distribution yet. An earlier prototype was built on top of Fedora Silverblue to learn from; it proved disk sealing to a measured boot, signed updates and rollback in virtual machines, and a rootless container worker. It was never tested on physical machines. It is now considered disposable, and the base moves to a distribution of our own.</p>
+        <p>The first concrete step needs no money: a hardened Linux LTS kernel and a minimal userspace, built by a reproducible recipe, booting in QEMU with Secure Boot and a virtual TPM, with the boot test automated in CI.</p>
+        <h2>If funding is smaller than the goal</h2>
+        <p>The schedule stretches before anything else is cut. External audits are never the thing we cut.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .road { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .road__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 24px clamp(32px, 5vw, 80px); padding: 40px 0; border-bottom: 1px solid var(--rule); }
+  .road__months { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; margin-top: 10px; }
+  .road__ind { color: var(--text-3); font-size: var(--fs-small); margin-top: 4px; }
+  .road__row h2 { font-size: var(--fs-h2); margin-bottom: 14px; }
+  .road__row ul { margin: 22px 0 0; padding-left: 1.2em; color: var(--text-2); }
+  .road__row li + li { margin-top: 8px; }
+  @media (max-width: 800px) { .road__row { grid-template-columns: 1fr; } }
+</style>

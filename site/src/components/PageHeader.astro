@@ -1,0 +1,55 @@
+---
+// Cabeçalho das páginas internas: trilha, rótulo, título à esquerda; descrição e ações à direita.
+interface Crumb { href: string; label: string }
+interface Props {
+  title: string;
+  description?: string;
+  label?: string;
+  crumbs?: Crumb[];
+}
+const { title, description, label, crumbs = [] } = Astro.props;
+const hasSide = Boolean(description) || Astro.slots.has('default');
+const short = title.length <= 22;
+---
+<section class="page-header">
+  <div class="container">
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <ol>
+          {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+        </ol>
+      </nav>
+    )}
+    <div class:list={['page-header__grid', { 'page-header__grid--solo': !hasSide }]}>
+      <div class="page-header__main">
+        {label && <p class="label page-header__label">{label}</p>}
+        <h1 class:list={{ 'page-header__title--short': short }}>{title}</h1>
+      </div>
+      {hasSide && (
+        <div class="page-header__side">
+          {description && <p class="lead">{description}</p>}
+          {Astro.slots.has('default') && <div class="page-header__extra"><slot /></div>}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-header { padding: clamp(56px, 8vw, 128px) 0 clamp(48px, 5vw, 80px); }
+  .page-header__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(32px, 5vw, 80px); align-items: end; }
+  .page-header__grid--solo { grid-template-columns: 1fr; }
+  .page-header h1 { max-width: 16em; }
+  .page-header h1.page-header__title--short { font-size: var(--fs-display); letter-spacing: -0.042em; line-height: 0.98; }
+  .page-header__label { margin-bottom: 22px; }
+  .page-header__side .lead { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); }
+  .page-header__extra { margin-top: 24px; }
+  .crumbs ol { list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--fs-small); }
+  .crumbs li { color: var(--text-3); }
+  .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--rule-strong); }
+  .crumbs a { color: var(--text-2); text-decoration: none; }
+  .crumbs a:hover { color: var(--ink); text-decoration: underline; }
+  @media (max-width: 860px) {
+    .page-header__grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+// Marca da Caedral + nome do produto.
+import Mark from './Mark.astro';
+interface Props { class?: string; href?: string }
+const { class: className, href = '/' } = Astro.props;
+---
+<a class:list={['logo', className]} href={href} aria-label="AEGIS OS home">
+  <Mark class="logo__mark" />
+  <span class="logo__word">AEGIS OS</span>
+</a>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .logo :global(.logo__mark) { height: 30px; width: auto; }
+  .logo__word {
+    font-size: 17px; font-weight: 650; letter-spacing: 0.2em; text-transform: uppercase;
+    line-height: 1; padding-top: 1px;
+  }
+</style>

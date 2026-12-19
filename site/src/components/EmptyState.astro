@@ -1,0 +1,14 @@
+---
+// Seção ainda sem conteúdo publicado: diz o que vai aparecer aqui, sem inventar nada.
+import Mark from './Mark.astro';
+interface Props { title: string; label?: string }
+const { title, label } = Astro.props;
+---
+<div class="empty" data-reveal>
+  <Mark class="empty__mark" />
+  <div class="empty__body">
+    {label && <p class="label">{label}</p>}
+    <h2>{title}</h2>
+    <slot />
+  </div>
+</div>

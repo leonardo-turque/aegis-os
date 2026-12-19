@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../site.config';
+---
+<Base title="Join the team" description="Work with us on AEGIS OS: join the Discord, review the documents, and pick up a Milestone M0 task.">
+  <PageHeader
+    label="Join"
+    title="Work with us."
+    description="The project is in its foundation phase. The most useful help right now is review, specification and the first spikes."
+  >
+    <a class="button button--primary" href={SITE.discord}>Join the Discord <Icon name="arrow" /></a>
+  </PageHeader>
+  <section class="section">
+    <div class="container">
+      <ul class="tile-grid" style="--tile-min: 300px">
+        <li><div class="tile"><h3 class="tile__title">Review the documents</h3><p class="tile__text">Technical errors, weak assumptions, forgotten risks. The documents are plain Markdown in the repository.</p></div></li>
+        <li><div class="tile"><h3 class="tile__title">Build-system spike</h3><p class="tile__text">Compare Yocto/OpenEmbedded, Buildroot and a tool of our own against reproducibility, build time, maintenance and licensing.</p></div></li>
+        <li><div class="tile"><h3 class="tile__title">Hardened kernel and boot</h3><p class="tile__text">A hardened LTS kernel booting in QEMU with UEFI, Secure Boot and a virtual TPM, tested automatically.</p></div></li>
+        <li><div class="tile"><h3 class="tile__title">Formal specification</h3><p class="tile__text">The capability model and the transaction protocol, in TLA+ or Lean.</p></div></li>
+        <li><div class="tile"><h3 class="tile__title">Cryptography review</h3><p class="tile__text">Cryptographers: review the hybrid post-quantum plan before it is frozen in a decision record.</p></div></li>
+        <li><div class="tile"><h3 class="tile__title">Companies and funders</h3><p class="tile__text">Sponsorship, grants and partnerships. Sponsors do not control the technical or security roadmap.</p></div></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <h2>How we work</h2>
+        <p>Significant technical decisions become public decision records. We do not write cryptography of our own. Every security claim points to a test or a declared limit. Code is licensed under {SITE.license}.</p>
+        {SITE.repo
+          ? <p>The repository is public: <a href={SITE.repo}>{SITE.repo}</a>.</p>
+          : <p>The public repository link will appear here as soon as it is published.</p>}
+        <p>Report vulnerabilities privately. Ask an administrator on Discord for a private channel; a dedicated address and key will be published before the first release.</p>
+      </div>
+    </div>
+  </section>
+</Base>

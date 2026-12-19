@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { SITE } from '../../site.config';
+---
+<Base title="Support terms" description="What a contribution to AEGIS OS is, what it is not, and how the funds are used.">
+  <PageHeader label="Legal" title="Support terms" description="A plain-language summary. The final text needs legal review before donations open." />
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <h2>What a contribution is</h2>
+        <p>A contribution is a <strong>donation to the development of AEGIS OS</strong>. It is not an investment and not a purchase of a product. It gives no equity, no profit, no revenue share and no promise of financial return. It gives no influence over technical or security decisions.</p>
+
+        <h2>How funds are used</h2>
+        <p>Funds are used <strong>exclusively</strong> to develop AEGIS OS, according to the public budget. They are held in an account and cost center dedicated to the project. A public ledger lists income and expenses by category every month. A change larger than 10% in any category is recorded in a public decision record and announced to supporters.</p>
+
+        <h2>What supporters receive</h2>
+        <ul>
+          <li>A digital donor certificate with a verification number.</li>
+          <li>From the Early Access level: access to builds and features before the public release.</li>
+          <li>From the Ambassador level: your name in the Ambassadors Memorial, if you choose.</li>
+        </ul>
+        <p>Early-access builds are pre-releases with no warranty. They may contain flaws, including security flaws. Do not use them on a production machine.</p>
+
+        <h2>Schedule</h2>
+        <p>Dates are planning estimates, not commitments. If the schedule changes we say so publicly, with the reason.</p>
+
+        <h2>Payments</h2>
+        <p>Payments are processed by Stripe: card, and Pix for supporters in Brazil. We do not store card data.</p>
+
+        <h2>Refunds</h2>
+        <p>To be defined with the legal structure. Until then, contact us within 14 days of your contribution and we will review the request.</p>
+
+        <h2>Personal data</h2>
+        <p>We use your data only to issue your certificate, contact you and, with your consent, list your name in the memorial.</p>
+
+        <h2>Status of this page</h2>
+        <p>This summary is not final. Before donations open, the project needs to settle which legal entity receives the funds, how the exclusive-use commitment is enforced, taxes, and data-protection obligations. If the project ends before the funds are used, the plan for the remainder will be published first. Questions: <a href={SITE.discord}>Discord</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

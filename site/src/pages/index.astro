@@ -1,0 +1,184 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../site.config';
+import { PILLARS } from '../data/layers';
+import { MILESTONES } from '../data/roadmap';
+import { GOAL_USD } from '../data/support';
+const usd = (n: number) => '$' + n.toLocaleString('en-US');
+---
+<Base headerTone="ink">
+  <section class="hero on-ink" data-header-ink>
+    <div class="container hero__grid">
+      <div>
+        <p class="label" data-reveal>Open-source operating system · Foundation phase</p>
+        <h1 class="hero__title" data-reveal style="--d:1">Give power to code you do not trust. Take it back when you want.</h1>
+      </div>
+      <div class="hero__side" data-reveal style="--d:2">
+        <p class="lead">
+          AEGIS OS is a Linux distribution built from the kernel up for people who write software. No program holds your authority by default, every change to a project is a transaction you can undo, and every binary can be traced to its source.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="/vision/">Read the vision <Icon name="arrow" /></a>
+          <a class="button button--secondary" href="/support/">Support the project</a>
+        </div>
+        <p class="hero__status">Status: there is no installable release yet. What exists today is the plan, the specification work and this site.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">The problem</p>
+          <h2>Every mainstream operating system runs a program with all of your authority.</h2>
+        </div>
+      </div>
+      <div class="problem">
+        <p class="lead" data-reveal>
+          Installing a dependency runs code written by strangers, with access to your SSH keys, your tokens and your source. The same is true of a build script, a plugin, and the AI agent you asked to fix a bug. Sandboxes and containers patch this from above. Docker isolates production; it does not protect the machine where you write and install.
+        </p>
+        <p class="lead" data-reveal style="--d:1">
+          Public incidents such as <em>event-stream</em> (2018), <em>ua-parser-js</em> (2021) and the <em>xz-utils</em> backdoor (2024) all ran with the authority of the developer or the pipeline. An app cannot change that rule, because the app runs inside it. The operating system can.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">What we are building</p>
+          <h2>Five guarantees, enforced by the system rather than requested of each app.</h2>
+        </div>
+        <a class="text-link" href="/architecture/">The layered architecture <Icon name="arrow" /></a>
+      </div>
+      <ol class="tile-grid pillars" style="--tile-min: 320px">
+        {PILLARS.map((p, i) => (
+          <li data-reveal style={`--d:${i % 3}`}>
+            <div class="tile">
+              <span class="label">{p.n}</span>
+              <h3 class="tile__title">{p.title}</h3>
+              <p class="tile__text">{p.text}</p>
+            </div>
+          </li>
+        ))}
+        <li data-reveal style="--d:2">
+          <div class="tile">
+            <span class="label">Foundation</span>
+            <h3 class="tile__title">Hybrid post-quantum cryptography</h3>
+            <p class="tile__text">Identity, signatures and updates combine a post-quantum algorithm with a classical one, so an attacker has to break both.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section on-ink proof">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">What 1.0 must do</p>
+          <h2>Measured, not declared.</h2>
+        </div>
+      </div>
+      <ol class="proof__list">
+        <li data-reveal>
+          <span class="label">Test</span>
+          <p>A deliberately malicious dependency, installed on purpose, cannot read <code>~/.ssh</code> or send anything over the network. The system shows the attempt.</p>
+        </li>
+        <li data-reveal style="--d:1">
+          <span class="label">Test</span>
+          <p>An AI agent rewrites a project, installs packages and changes a local database. You review the diff and undo all of it with one command.</p>
+        </li>
+        <li data-reveal style="--d:2">
+          <span class="label">Test</span>
+          <p>Third parties rebuild the system image from source and get the same bits. An independent audit is published in full, including what it did not cover.</p>
+        </li>
+      </ol>
+      <p class="proof__note">Security here means verifiable, not infallible. Post-quantum algorithms are believed secure, not proven; that is why we always pair them with a classical one. <a href="/security/">How we handle this.</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">Roadmap</p>
+          <h2>Where we start and where we are going.</h2>
+          <p>Months are counted from the start of funded work. Without funding, the same work continues at a volunteer pace and the dates move with it.</p>
+        </div>
+        <a class="text-link" href="/roadmap/">Full roadmap <Icon name="arrow" /></a>
+      </div>
+      <ol class="steps">
+        {MILESTONES.map((m, i) => (
+          <li class="step" data-reveal style={`--d:${i % 3}`}>
+            <p class="label">{m.id} · {m.months}</p>
+            <h3>{m.name}</h3>
+            <p>{m.summary}</p>
+            <p class="step__when">{m.indicative}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="band on-ink" data-reveal>
+        <div>
+          <p class="label">Fund the foundation</p>
+          <h2>A {usd(GOAL_USD)} goal, used only to build AEGIS OS.</h2>
+          <p class="lead">Supporters receive a donor certificate, early access to builds, and, optionally, a place in the Ambassadors Memorial. The budget and every expense will be public.</p>
+        </div>
+        <div class="band__actions">
+          <a class="button button--primary" href="/support/">See how to support <Icon name="arrow" /></a>
+          <a class="button button--secondary" href={SITE.discord}>Join the Discord</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: clamp(72px, 10vw, 152px) 0 clamp(72px, 9vw, 128px); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(32px, 5vw, 88px); align-items: end; }
+  .hero .label { margin-bottom: 28px; }
+  .hero__title { font-size: var(--fs-display); letter-spacing: -0.045em; line-height: 0.98; max-width: 12em; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero__status { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--on-ink-rule); font-size: var(--fs-small); color: var(--on-ink-2); }
+  @media (max-width: 900px) { .hero__grid { grid-template-columns: 1fr; } }
+
+  .problem { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(32px, 5vw, 80px); }
+  @media (max-width: 860px) { .problem { grid-template-columns: 1fr; } }
+
+  .pillars { list-style: none; }
+  .pillars .tile { min-height: 230px; }
+  .pillars .tile__text { -webkit-line-clamp: 5; line-clamp: 5; }
+
+  .proof__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--on-ink-rule); }
+  .proof__list li { padding: 28px 28px 8px 0; }
+  .proof__list li + li { padding-left: 28px; border-left: 1px solid var(--on-ink-rule); }
+  .proof__list p:not(.label) { margin-top: 14px; font-size: 1.1875rem; line-height: 1.5; letter-spacing: -0.008em; }
+  .proof code { font-family: var(--mono); font-size: 0.9em; background: var(--on-ink-faint); padding: 0.1em 0.35em; }
+  .proof__note { margin-top: 48px; max-width: 46em; color: var(--on-ink-2); font-size: var(--fs-small); }
+  .proof__note a { color: var(--on-ink); }
+  @media (max-width: 900px) {
+    .proof__list { grid-template-columns: 1fr; }
+    .proof__list li, .proof__list li + li { padding: 24px 0; border-left: 0; border-top: 1px solid var(--on-ink-rule); }
+    .proof__list li:first-child { border-top: 0; }
+  }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+  .step { padding: 28px 24px 26px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .step h3 { margin: 14px 0 10px; }
+  .step p:not(.label):not(.step__when) { color: var(--text-2); font-size: var(--fs-small); }
+  .step__when { margin-top: 18px; font-size: var(--fs-xs); font-weight: 600; color: var(--text-3); }
+
+  .band { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 36px clamp(32px, 5vw, 72px); align-items: end; padding: clamp(40px, 6vw, 80px); }
+  .band h2 { margin: 18px 0; font-size: var(--fs-statement); }
+  .band__actions { display: flex; flex-direction: column; gap: 12px; }
+  @media (max-width: 900px) { .band { grid-template-columns: 1fr; } }
+</style>

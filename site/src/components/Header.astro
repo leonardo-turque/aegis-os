@@ -1,0 +1,139 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+interface Props { tone?: 'paper' | 'ink' }
+const { tone = 'paper' } = Astro.props;
+
+const NAV = [
+  { href: '/vision/', label: 'Vision' },
+  { href: '/architecture/', label: 'Architecture' },
+  { href: '/security/', label: 'Security' },
+  { href: '/roadmap/', label: 'Roadmap' },
+  { href: '/join/', label: 'Join' },
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path.startsWith(href);
+---
+<header class:list={['site-header', { 'site-header--ink': tone === 'ink' }]} data-tone={tone}>
+  <div class="container site-header__bar">
+    <Logo />
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        {NAV.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+        <li class="site-nav__contact">
+          <a href="/support/" aria-current={isCurrent('/support/') ? 'page' : undefined}>Support</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="site-header__tools">
+      <a class="button button--primary site-header__cta" href="/support/">Support the project</a>
+      <button class="site-header__toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <Icon name="menu" class="i-open" />
+        <Icon name="close" class="i-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = document.querySelector<HTMLButtonElement>('.site-header__toggle');
+
+  // Menu do celular
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    header?.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && header?.classList.contains('is-open')) { setOpen(false); toggle?.focus(); } });
+  matchMedia('(min-width: 1001px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+
+  // Linha sob o cabeçalho depois de rolar; na home, o cabeçalho escuro clareia ao sair do topo.
+  const hero = document.querySelector<HTMLElement>('[data-header-ink]');
+  const isInk = header?.dataset.tone === 'ink';
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 4);
+    if (isInk && hero) header.classList.toggle('site-header--ink', hero.getBoundingClientRect().bottom > header.offsetHeight);
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--paper); color: var(--ink);
+    border-bottom: 1px solid transparent;
+    transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+  }
+  .site-header.is-scrolled { border-bottom-color: var(--rule); }
+  .site-header__bar { height: var(--header-h); display: flex; align-items: center; gap: 40px; }
+
+  .site-nav { margin-left: auto; }
+  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
+  .site-nav a {
+    display: block; padding: 10px 14px; font-size: var(--fs-small); font-weight: 500; letter-spacing: -0.005em;
+    text-decoration: none; color: var(--text-2); position: relative;
+    transition: color .2s var(--ease);
+  }
+  .site-nav a::after {
+    content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 1px;
+    background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
+  }
+  .site-nav a:hover { color: var(--ink); }
+  .site-nav a:hover::after, .site-nav a[aria-current='page']::after { transform: scaleX(1); }
+  .site-nav a[aria-current='page'] { color: var(--ink); }
+  .site-nav__contact { display: none; }
+
+  .site-header__tools { display: flex; align-items: center; gap: 8px; }
+  .site-header__cta { min-height: 42px; padding: 0 18px; }
+
+  .site-header__toggle {
+    display: none; width: 44px; height: 44px; place-items: center; margin-right: -10px;
+    border: 0; background: none; color: inherit; cursor: pointer;
+  }
+  .site-header__toggle :global(svg) { width: 20px; height: 20px; }
+  .site-header__toggle :global(.i-close) { display: none; }
+
+  /* Tom escuro (topo da home) */
+  .site-header--ink { background: var(--ink); color: var(--on-ink); border-bottom-color: transparent !important; }
+  .site-header--ink .site-nav a { color: var(--on-ink-2); }
+  .site-header--ink .site-nav a:hover, .site-header--ink .site-nav a[aria-current='page'] { color: var(--on-ink); }
+  .site-header--ink .site-header__cta { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .site-header--ink .site-header__cta:hover { background: #fff; border-color: #fff; }
+  .site-header--ink :focus-visible { outline-color: var(--paper); }
+
+  @media (max-width: 1000px) {
+    .site-header__toggle { display: inline-grid; }
+    .site-header__cta { display: none; }
+    .site-nav {
+      display: none; position: fixed; inset: var(--header-h) 0 0 0; background: var(--paper); color: var(--ink);
+      padding: 8px var(--gutter) 40px; overflow-y: auto; margin: 0;
+    }
+    .site-nav ul { flex-direction: column; gap: 0; }
+    .site-nav a, .site-header--ink .site-nav a {
+      font-size: 1.75rem; font-weight: 600; letter-spacing: -0.025em; color: var(--ink);
+      padding: 18px 0; border-bottom: 1px solid var(--rule);
+    }
+    .site-nav a::after { display: none; }
+    .site-nav a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+    .site-nav__contact { display: block; }
+    .site-header.is-open { background: var(--paper); color: var(--ink); border-bottom-color: var(--rule) !important; }
+    .site-header.is-open .site-nav { display: block; }
+    .site-header.is-open :global(.i-open) { display: none; }
+    .site-header.is-open :global(.i-close) { display: block; }
+    .site-header__tools { margin-left: auto; }
+  }
+</style>

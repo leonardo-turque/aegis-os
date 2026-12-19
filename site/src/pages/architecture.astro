@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { LAYERS } from '../data/layers';
+---
+<Base title="Architecture" description="The seven layers of AEGIS OS, from the hardened Linux kernel up to the developer experience.">
+  <PageHeader
+    label="Architecture"
+    title="Seven layers, each useful on its own."
+    description="Each layer depends on the one below it, and each one can ship and be tested before the next exists. The order is not optional."
+  />
+  <section class="section">
+    <div class="container">
+      <ol class="stack">
+        {LAYERS.map((l, i) => (
+          <li class="stack__row" data-reveal style={`--d:${i % 2}`}>
+            <span class="stack__id">{l.id}</span>
+            <h3>{l.name}</h3>
+            <p>{l.text}</p>
+          </li>
+        ))}
+        <li class="stack__row stack__row--base">
+          <span class="stack__id">—</span>
+          <h3>Linux kernel</h3>
+          <p>Long-term-support kernel from kernel.org with a hardened configuration, Landlock, eBPF and stackable security modules.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">The base</p>
+          <h2>A distribution of our own, on the Linux kernel.</h2>
+          <p>Everything below is a proposal to be confirmed by public decision records in Milestone M0. Open decisions are marked.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <dt>Kernel</dt><dd>Linux LTS from kernel.org, hardened configuration.</dd>
+        <dt>Userspace</dt><dd>glibc and coreutils for compatibility with development toolchains; systemd as init in the first phase, replaceable later.</dd>
+        <dt>Build system</dt><dd>Declarative, reproducible, bootstrapped from source. <strong>Open decision:</strong> Yocto/OpenEmbedded, Buildroot, or our own tool in Rust. A spike in M0 decides.</dd>
+        <dt>Image</dt><dd>Immutable root (erofs with dm-verity), signed unified kernel image, Secure Boot with our own keys, A/B updates.</dd>
+        <dt>Data</dt><dd>LUKS2 with btrfs for <code>/var</code> and <code>/home</code>; disk sealed to the measured boot with TPM2.</dd>
+        <dt>Dev tools</dt><dd>Per-project environments in a content-addressed store. The project declares its toolchain; the system assembles the exact environment.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">Honest limits</p>
+          <h2>What this architecture does not give you.</h2>
+        </div>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>The Linux kernel stays monolithic</strong> with a large attack surface. Capabilities on Linux greatly reduce risk from third-party code on a developer’s machine, but they are not the same as a verified microkernel such as seL4. For code you trust least we offer a microVM. We will reassess a smaller trusted base with data in M3.</li>
+          <li><strong>Transactions cannot undo outside effects.</strong> An HTTP request sent to the internet, or an email, stays sent. That is why the network is a capability, denied by default and logged.</li>
+          <li><strong>Database support comes in steps.</strong> SQLite and PostgreSQL first.</li>
+          <li><strong>Whole-system replay is research.</strong> Single-process and project-run replay are the goals for the first releases.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .stack { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .stack__row { display: grid; grid-template-columns: 80px minmax(0, 3fr) minmax(0, 6fr); gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .stack__id { font: 600 var(--fs-xs) var(--mono); letter-spacing: 0.08em; color: var(--text-3); }
+  .stack__row h3 { font-size: 1.375rem; }
+  .stack__row p { color: var(--text-2); }
+  .stack__row--base { background: var(--sunken); padding-inline: 20px; margin-inline: -20px; }
+  @media (max-width: 760px) { .stack__row { grid-template-columns: 1fr; } .stack__row--base { margin-inline: 0; padding-inline: 12px; } }
+</style>

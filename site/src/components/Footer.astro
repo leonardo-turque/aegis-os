@@ -1,0 +1,80 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../site.config';
+
+const year = new Date().getFullYear();
+const columns = [
+  {
+    title: 'Project',
+    links: [
+      { href: '/vision/', label: 'Vision' },
+      { href: '/architecture/', label: 'Architecture' },
+      { href: '/security/', label: 'Security' },
+      { href: '/roadmap/', label: 'Roadmap' },
+    ],
+  },
+  {
+    title: 'Get involved',
+    links: [
+      { href: '/support/', label: 'Support the project' },
+      { href: '/ambassadors/', label: 'Ambassadors Memorial' },
+      { href: '/join/', label: 'Join the team' },
+      { href: SITE.discord, label: 'Discord' },
+      ...(SITE.repo ? [{ href: SITE.repo, label: 'GitHub' }] : []),
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [{ href: '/support/terms/', label: 'Support terms' }],
+  },
+];
+---
+<footer class="site-footer on-ink">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo class="site-footer__logo" />
+        <p>{SITE.tagline}. A {SITE.company} project.</p>
+        <a class="site-footer__email" href={SITE.discord}>Talk to us on Discord</a>
+      </div>
+      <nav class="site-footer__cols" aria-label="Footer">
+        {columns.map((col) => (
+          <div>
+            <h2 class="label">{col.title}</h2>
+            <ul>
+              {col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {year} {SITE.company}. Licensed under {SITE.license}. Foundation phase: there is no installable release yet.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding: clamp(64px, 8vw, 112px) 0 36px; }
+  .site-footer__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px clamp(32px, 5vw, 80px); }
+  .site-footer :global(.site-footer__logo .logo__mark) { height: 40px; }
+  .site-footer :global(.site-footer__logo .logo__word) { font-size: 19px; }
+  .site-footer__brand p { color: var(--on-ink-2); margin-top: 28px; font-size: var(--fs-small); }
+  .site-footer__email {
+    display: inline-block; margin-top: 10px; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em;
+    text-decoration: none; padding-bottom: 3px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  }
+  .site-footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .site-footer__cols h2 { margin-bottom: 20px; }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; }
+  .site-footer__cols li + li { margin-top: 12px; }
+  .site-footer__cols a { text-decoration: none; font-size: var(--fs-small); color: var(--on-ink); }
+  .site-footer__cols a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .site-footer__bottom {
+    margin-top: clamp(56px, 7vw, 96px); padding-top: 24px; border-top: 1px solid var(--on-ink-rule);
+    font-size: var(--fs-xs); color: var(--on-ink-2);
+  }
+  @media (max-width: 860px) { .site-footer__top { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .site-footer__cols { grid-template-columns: 1fr 1fr; } }
+</style>

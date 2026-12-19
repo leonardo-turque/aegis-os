@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+<Base title="Security" description="Our threat model, hybrid post-quantum cryptography, and how we make security claims verifiable.">
+  <PageHeader
+    label="Security"
+    title="Verifiable, not infallible."
+    description="We will not claim that nobody can break in. We will tell you what we proved, what we tested, what we did not cover, and how you can check it yourself."
+  />
+  <section class="section">
+    <div class="container sec">
+      <div class="prose">
+        <h2>Post-quantum cryptography, always hybrid</h2>
+        <p>Post-quantum algorithms are believed secure, not proven. SIKE, a finalist in the NIST process, was broken in 2022 on an ordinary computer. So wherever we use a post-quantum algorithm, it is combined with a well-established classical one: an attacker has to break both.</p>
+        <table>
+          <thead><tr><th>Use</th><th>Proposed scheme</th></tr></thead>
+          <tbody>
+            <tr><td>Key exchange</td><td>ML-KEM-768 (FIPS 203) with X25519</td></tr>
+            <tr><td>General signatures</td><td>ML-DSA-65 (FIPS 204) with Ed25519, composite</td></tr>
+            <tr><td>Long-lived root and update keys</td><td>SLH-DSA (FIPS 205, hash-based) as a conservative option, in addition to the pair above</td></tr>
+            <tr><td>Disk and data</td><td>AES-256</td></tr>
+            <tr><td>TLS</td><td>OpenSSL 3.5 or later, which includes ML-KEM, ML-DSA and SLH-DSA</td></tr>
+          </tbody>
+        </table>
+        <p>Final parameters come from a public decision record in Milestone M0, reviewed by an outside cryptographer. Formats carry an algorithm identifier so a broken algorithm can be rotated out without rewriting the system.</p>
+        <p><strong>We will never</strong> write our own cryptographic primitives, use a post-quantum algorithm without its classical partner, or keep a long-lived private key on disk without hardware protection or encryption.</p>
+
+        <h2>Threat model (summary)</h2>
+        <h3>In scope</h3>
+        <ul>
+          <li>A malicious dependency or build tool running on the developer’s machine.</li>
+          <li>An AI agent that makes mistakes, is tricked by prompt injection, or acts beyond the request.</li>
+          <li>Secrets leaking through files, environment variables and logs.</li>
+          <li>Tampering with the system image, the boot chain or updates.</li>
+          <li>Theft of a powered-off device.</li>
+          <li>An adversary recording traffic today to decrypt it with a quantum computer later.</li>
+        </ul>
+        <h3>Out of scope for now</h3>
+        <ul>
+          <li>Firmware and hardware flaws that measurement cannot mitigate.</li>
+          <li>An attacker who already runs code in the kernel.</li>
+          <li>Physical access to a running, unlocked machine.</li>
+          <li>Social engineering of the user.</li>
+        </ul>
+      </div>
+      <aside>
+        <p class="label">How claims are checked</p>
+        <ul class="sec__list">
+          <li><strong>Rust</strong> for critical code, minimal and justified <code>unsafe</code>, a small trusted base.</li>
+          <li><strong>Formal specification</strong> of the capability model and the transaction protocol in TLA+ (or Lean).</li>
+          <li><strong>Official test vectors</strong> and constant-time tests for cryptography.</li>
+          <li><strong>Continuous fuzzing</strong>, property tests, sanitizers and fault injection in VMs.</li>
+          <li><strong>A permanent hostile-dependency and hostile-agent test suite.</strong> Each escape attempt becomes a regression test.</li>
+          <li><strong>Reproducible builds</strong>, signed, with an SBOM.</li>
+          <li><strong>Independent audit</strong> before the public beta, published in full.</li>
+          <li><strong>Bug bounty</strong> in the public beta.</li>
+        </ul>
+        <p class="sec__note">A formal proof covers the specification and small parts of the code, not the whole system. We will always say which is which.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sec { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px clamp(32px, 6vw, 96px); align-items: start; }
+  .sec aside { position: sticky; top: calc(var(--header-h) + 24px); border-top: 1px solid var(--ink); padding-top: 20px; }
+  .sec__list { list-style: none; margin: 18px 0 0; padding: 0; }
+  .sec__list li { padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: var(--fs-small); color: var(--text-2); }
+  .sec__list strong { color: var(--ink); }
+  .sec__list code { font-family: var(--mono); font-size: 0.9em; }
+  .sec__note { margin-top: 20px; font-size: var(--fs-small); color: var(--text-3); }
+  @media (max-width: 900px) { .sec { grid-template-columns: 1fr; } .sec aside { position: static; } }
+</style>
