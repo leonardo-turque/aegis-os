@@ -1,6 +1,6 @@
 // Camadas da arquitetura. Fonte: docs/03-arquitetura.md.
 export const LAYERS = [
-  { id: 'C6', name: 'Developer experience', text: 'AEGIS Center, CLI, editor integration, per-project local services with TLS, shared deduplicated cache, fleet management for teams.' },
+  { id: 'C6', name: 'Developer experience', text: 'Cloister Center, CLI, editor integration, per-project local services with TLS, shared deduplicated cache, fleet management for teams.' },
   { id: 'C5', name: 'AI agents as principals', text: 'An agent has explicit capabilities, a budget and a forked copy of the project. It hands you a diff to review, not a finished fact.' },
   { id: 'C4', name: 'Causality', text: 'An append-only, hash-chained record of what ran, what it touched and where it connected. Ask why something broke. Replay a single process exactly.' },
   { id: 'C3', name: 'Provenance', text: 'Reproducible builds and attestations for every artifact. The system image only runs what has a valid attestation.' },

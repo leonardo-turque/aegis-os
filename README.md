@@ -1,4 +1,4 @@
-# AEGIS OS
+# Cloister
 
 Uma distribuição Linux própria para quem desenvolve software: você dá poder a um código em que não confia, sem arriscar nada, e desfaz o que ele fez.
 

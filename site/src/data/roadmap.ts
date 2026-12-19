@@ -54,9 +54,9 @@ export const MILESTONES: Milestone[] = [
     name: 'Public beta',
     months: 'Months 18–24',
     indicative: 'Jul–Dec 2028',
-    summary: 'AEGIS Center, hardware matrix, published audit, bounty program.',
+    summary: 'Cloister Center, hardware matrix, published audit, bounty program.',
     delivers: [
-      'AEGIS Center app and editor integration',
+      'Cloister Center app and editor integration',
       'Independent security and cryptography audit, published in full',
       'Bug bounty program opens',
       'Complete documentation',

@@ -1,6 +1,6 @@
 # Ponto de partida
 
-Honestidade primeiro: **hoje não existe uma distro AEGIS.** Existe um protótipo do Sprint 0 (até 2026-12-15) feito sobre o Fedora Silverblue, que serviu para aprender e que agora é tratado como **descartável**.
+Honestidade primeiro: **hoje não existe uma distro Cloister.** O projeto se chamava AEGIS OS até 2026-12-19 (ver [ADR-001](adr/001-nome.md)). Existe um protótipo do Sprint 0 (até 2026-12-15) feito sobre o Fedora Silverblue, que serviu para aprender e que agora é tratado como **descartável**.
 
 ## O que o Sprint 0 provou (em VM, não em PC físico)
 
@@ -16,19 +16,19 @@ Honestidade primeiro: **hoje não existe uma distro AEGIS.** Existe um protótip
 - Distro própria, mídia de instalação própria, interface gráfica.
 - Teste em PC físico.
 - Modelo de capabilities, camada transacional, proveniência, causalidade, agentes.
-- Nome livre: já existe um projeto público chamado "Aegis OS" (organização heurion-org). Ver [09-riscos-e-decisoes-abertas.md](09-riscos-e-decisoes-abertas.md).
+- O nome antigo (AEGIS OS) colidia com projetos existentes; foi trocado por Cloister. Ver [ADR-001](adr/001-nome.md).
 
 ## O que reaproveitamos e o que descartamos
 
 | Do Sprint 0 | Destino |
 |---|---|
-| Ideias e testes de selagem ao boot medido (aegis-selo) | Reaproveitar o desenho; reimplementar na imagem própria (C0) |
+| Ideias e testes de selagem ao boot medido (`aegis-selo`, nome do Sprint 0) | Reaproveitar o desenho; reimplementar na imagem própria (C0) |
 | Harness de testes em VM (QEMU, swtpm, relatórios) | Reaproveitar como base da infraestrutura de testes |
 | CLI Rust e validador de manifesto | Reaproveitar como semente da CLI e do formato de manifesto de projeto |
 | Imagem sobre Fedora Silverblue, `rpm-ostree`, `bootc` | Descartar: a base passa a ser distro própria |
 | Instalador específico do Fedora | Descartar |
 
-O código do Sprint 0 está no histórico do git (branch `aegis`, commits `2b14271`, `f05379c`, `2e64f96` do repositório da Caedral) e será migrado seletivamente.
+O código do Sprint 0 está no histórico do git (branch `aegis`, nome do Sprint 0; commits `2b14271`, `f05379c`, `2e64f96` do repositório da Caedral) e será migrado seletivamente.
 
 ## Onde começamos de fato
 

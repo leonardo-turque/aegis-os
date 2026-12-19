@@ -7,7 +7,7 @@
 Cada camada depende da anterior e já é útil sozinha. A ordem não é opcional.
 
 ```
- C6  Experiência do desenvolvedor (AEGIS Center, CLI, integração com editores, frota)
+ C6  Experiência do desenvolvedor (Cloister Center, CLI, integração com editores, frota)
  C5  Agentes de IA como principais
  C4  Causalidade: registro, consulta, replay
  C3  Proveniência: builds reprodutíveis, atestados, política "sem origem, sem execução"
@@ -27,7 +27,7 @@ Cada camada depende da anterior e já é útil sozinha. A ordem não é opcional
 | Imagem | Raiz imutável (erofs com dm-verity), UKI assinada, Secure Boot com chaves próprias, atualização A/B | `/var` e `/home` em LUKS2 + btrfs |
 | Boot | Boot medido com TPM2, disco selado à medição | Reaproveita o que foi provado no Sprint 0 |
 | Pacotes do sistema | Imagem inteira atualizada atomicamente; nada de gerenciador de pacotes mutável na raiz | |
-| Ferramentas de desenvolvimento | Ambientes por projeto em um store endereçado por conteúdo (`/aegis/store`) | O projeto declara a toolchain; o sistema monta o ambiente exato |
+| Ferramentas de desenvolvimento | Ambientes por projeto em um store endereçado por conteúdo (`/cloister/store`) | O projeto declara a toolchain; o sistema monta o ambiente exato |
 
 ## C0 — Fundação
 
@@ -37,7 +37,7 @@ Cada camada depende da anterior e já é útil sozinha. A ordem não é opcional
 
 ## C1 — Autoridade
 
-Um serviço em Rust (provisório: `aegisd`) é o **corretor de capabilities**. Processos gerenciados são lançados sem acesso ambiente e recebem apenas o que foi concedido: uma pasta, um segredo, um destino de rede, um dispositivo.
+Um serviço em Rust (provisório: `cloisterd`) é o **corretor de capabilities**. Processos gerenciados são lançados sem acesso ambiente e recebem apenas o que foi concedido: uma pasta, um segredo, um destino de rede, um dispositivo.
 
 Mecanismo sobre o Linux: namespaces, Landlock, seccomp, cgroups, eBPF LSM, passagem de descritores de arquivo como capabilities. Para código não confiável, microVM (KVM) como opção mais forte.
 
@@ -80,7 +80,7 @@ O sistema não depende de um modelo específico. Integra por protocolo aberto (M
 
 ## C6 — Experiência
 
-AEGIS Center (app), CLI, integração com editores, serviços locais por projeto (`projeto.localhost` com TLS), cache global deduplicado, gestão de frota para equipes.
+Cloister Center (app), CLI, integração com editores, serviços locais por projeto (`projeto.localhost` com TLS), cache global deduplicado, gestão de frota para equipes.
 
 ## Mapa de requisitos
 

@@ -4,9 +4,9 @@ import Mark from './Mark.astro';
 interface Props { class?: string; href?: string }
 const { class: className, href = '/' } = Astro.props;
 ---
-<a class:list={['logo', className]} href={href} aria-label="AEGIS OS home">
+<a class:list={['logo', className]} href={href} aria-label="Cloister home">
   <Mark class="logo__mark" />
-  <span class="logo__word">AEGIS OS</span>
+  <span class="logo__word">Cloister</span>
 </a>
 
 <style>

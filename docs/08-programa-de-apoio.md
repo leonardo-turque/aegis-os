@@ -1,6 +1,6 @@
 # Programa de apoio
 
-Quem financia o AEGIS OS recebe reconhecimento e acesso. **Não recebe participação, retorno financeiro nem influência sobre decisões técnicas ou de segurança.**
+Quem financia o Cloister recebe reconhecimento e acesso. **Não recebe participação, retorno financeiro nem influência sobre decisões técnicas ou de segurança.**
 
 ## Níveis (proposta; valores e nomes editáveis em `site/src/data/support.ts`)
 
@@ -15,7 +15,7 @@ Contribuições maiores ou recorrentes, e patrocínio de empresas, são tratados
 
 ## Como funciona
 
-1. A pessoa contribui pela página de apoio do site (cartão, ou Pix no Brasil), via Stripe. O AEGIS não armazena dados de cartão.
+1. A pessoa contribui pela página de apoio do site (cartão, ou Pix no Brasil), via Stripe. O Cloister não armazena dados de cartão.
 2. O nível é definido pelo valor total contribuído (somas de contribuições contam).
 3. O certificado é emitido com nome (ou pseudônimo), nível, data e identificador único verificável.
 4. Quem escolhe aparecer, entra no Memorial de Embaixadores. **Aparecer é opcional**; sem consentimento não publicamos nome algum.
@@ -24,7 +24,7 @@ Contribuições maiores ou recorrentes, e patrocínio de empresas, são tratados
 ## Termos resumidos (versão completa na página de termos do site)
 
 - É uma **doação para o desenvolvimento do projeto**, não um investimento, não é compra de produto e não dá participação societária, lucro ou garantia de retorno.
-- Os recursos são usados **exclusivamente** no desenvolvimento do AEGIS OS conforme o orçamento público e registrados em ledger público.
+- Os recursos são usados **exclusivamente** no desenvolvimento do Cloister conforme o orçamento público e registrados em ledger público.
 - Compilações de acesso antecipado são pré-lançamentos, **sem garantia**, e podem ter falhas, inclusive de segurança. Não use em máquina de produção.
 - Prazos são estimativas. Se o cronograma mudar, comunicamos publicamente.
 - Reembolso: a definir com a estrutura legal; até lá, contactar o projeto em até 14 dias da contribuição para análise.
