@@ -63,7 +63,8 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 - [ ] Relatório "o que já existe": levantamento de ferramentas e sistemas que cobrem cada função D01–D18, com o que cobrem e o que não.
 - [x] Extrair técnicas dos relatórios de incidentes para o corpus da suíte ST-DEP (feito no relatório 01, falta implementar os testes na F3).
 - [x] Abrir por navegador os documentos bloqueados: TCG v1.85 e guia, NSA CNSA 2.0 (prazos) e comunicado lidos; **UEFI whitepaper segue bloqueado** (verificação anti-robô), precisa de uma pessoa.
-- [ ] Ler o aviso CSA do CNSA 2.0 (tabela de prazos por tipo de produto) e conferir a transcrição das datas da FAQ.
+- [x] Datas da FAQ do CNSA 2.0 conferidas; lido o aviso CSA de dez/2026. **O aviso CSA original com a tabela por tipo de produto não está no hub atual** (não lido).
+- [ ] Ler o CSI "Post-quantum questions to ask your vendors" (NSA, nov/2026): serve de lista para o nosso questionário de fornecedores e de modelo para a Divulgação PQC dos próprios artefatos.
 - [x] `ssh-keygen` do OpenSSH 10.6 assina com `ssh-mldsa44-ed25519`: **sim**, 14/14 verificações ([experimentos](experimentos.md)).
 - [x] Sistemas de referência (Capsicum, Fuchsia, seL4, Qubes, gVisor, Nix, SOs imutáveis) lidos em fonte primária: [relatório 09](09-sistemas-de-referencia.md).
 
@@ -96,3 +97,4 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 | 2026-12-20 | **FAQ e configurações do seL4 lidos:** no **x86-64 só há prova funcional do C** (sem segurança, sem modo hipervisor); IOMMU, depuração e boot ficam fora de toda configuração verificada. Lacuna **nossa**: sem ameaça de periférico/DMA com o computador ligado | Reforça a base Linux; candidata **T-28** e requisito de dispositivos **aguardando aprovação**; refinamento de R-X-06 sugerido (aplicado depois) |
 | 2026-12-20 | **T-28 aprovada** (periférico malicioso com o computador ligado: DMA, USB, mídia) | Nova ameaça T-28, adversário X10 e requisito **R-C0-18** (71 → 72); mecanismos concretos a verificar na F1 |
 | 2026-12-20 | **Refinamento de R-X-06 aprovado** | Toda afirmação de segurança publicada declara também a **configuração** a que vale (hardware, kernel, perfil de criptografia, boot); total continua 72 |
+| 2026-12-20 | **CNSA 2.0 relido:** datas da FAQ (2027, 2030, 2031) **conferem**; o rótulo certo é "October 2026 Update" (o relatório dizia out/2025). Novo aviso CSA da NSA (dez/2026): roteiro de seis ações (inventário, TLS 1.3, PKI, certificados, firmware, sistemas não atualizáveis) | Reforça D13 e o perfil CNSA 2.0 (ML-KEM-1024, ML-DSA-87) no ADR; sem mudança em requisitos |

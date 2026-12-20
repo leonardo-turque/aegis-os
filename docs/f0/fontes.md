@@ -45,7 +45,10 @@ Texto das páginas lido direto; PDF da NSA lido **por imagem das páginas** (sem
 | TCG, guia "PQC-ready TPM" (24/08/2026) | <https://www.trustedcomputinggroup.org/news/new-guidance-sets-benchmark-for-true-quantum-safe-security-readiness> | lido | 06 |
 | TCG, página da especificação TPM 2.0 Library | <https://www.trustedcomputinggroup.org/resources/documents/tpm-library-specification> | lido (v185 março/2026 é a última) | 06 |
 | NSA, comunicado CNSA 2.0 (07/09/2022) | <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-security-systems/> | lido (sem prazos; remete ao aviso e à FAQ) | 06 |
-| NSA, FAQ CNSA 2.0 e computação quântica, v2.3 (out/2025) | <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF> | lido por imagem: p. 17–18 (prazos), 26–29 (híbridos); **demais páginas não lidas** | 06 |
+| NSA, FAQ CNSA 2.0 e computação quântica (rótulo do hub: "October 2026 Update"; rodapé "Ver. 2.3") | <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF> | lido por imagem: p. 17–18 (prazos), 26–29 (híbridos); **demais páginas não lidas** | 06 |
+| NSA, FAQ CNSA 2.0, mesmo texto pelo link atual do hub | <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> | releitura de p. 17 e 18 em 2026-12-20: datas **conferem** | 06 |
+| NSA, CSA "Immediate Actions to Push Toward Post-Quantum" (dez/2026, 7 p.) | <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> | lido por imagem, 7 de 7 páginas (tabelas do apêndice em imagem miúda) | 06 |
+| NSA, hub de recursos de criptografia pós-quântica | <https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/> | lido; lista também *CSI "questions to ask your vendors"* (nov/2026) e *CSI Quantum-Readiness* (2023), **não lidos** | 06 |
 
 ## Sistemas de referência, lidos em 2026-12-20 (relatório 09)
 
