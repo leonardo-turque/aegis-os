@@ -1,6 +1,6 @@
 # F0 · Relatório 11 — Flatcar e Cloud Hypervisor
 
-> Estado: **rascunho 1**, 2026-12-20, com fontes primárias lidas ([fontes.md](fontes.md)). Níveis: **A** primária lida · **B** secundária · **C** conhecimento prévio sem fonte. Como nos relatórios [09](09-sistemas-de-referencia.md) e [10](10-mais-sistemas-de-referencia.md), **fato da fonte** e **inferência nossa** ficam separados: a coluna "Lição" e as "Propostas" são **nossas**, **não** são requisitos e **dependem de aprovação** do responsável. Não copiamos texto de terceiros; resumimos.
+> Estado: **rascunho 1**, 2026-12-20, com fontes primárias lidas ([fontes.md](fontes.md)); **propostas P-16 a P-22 aprovadas pelo responsável em 2026-12-20**. Níveis: **A** primária lida · **B** secundária · **C** conhecimento prévio sem fonte. Como nos relatórios [09](09-sistemas-de-referencia.md) e [10](10-mais-sistemas-de-referencia.md), **fato da fonte** e **inferência nossa** ficam separados: a coluna "Lição" e as "Propostas" são **nossas**; as propostas foram depois **aprovadas** e viraram requisitos (ver "Propostas"). Não copiamos texto de terceiros; resumimos.
 
 ## Pergunta
 
@@ -76,17 +76,17 @@ O relatório 10 deixou duas leituras pendentes: **Flatcar Container Linux** (SO 
 - Flatcar e Cloud Hypervisor **reforçam** a hipótese: cada um é excelente **na sua camada** (SO de nó, VMM) e **honesto sobre o que fica de fora**, mas nenhum **junta** raiz verificada, VMM confinado, selagem do disco por atualização **e** o projeto do desenvolvedor como unidade.
 - O que eles têm em comum com o que queremos é a **honestidade do limite**: tabela SLSA com lacunas, modelo de ameaças com "isto não protegemos". Esse formato **já está** em R-X-06; as propostas abaixo **aplicam** o princípio a pontos concretos.
 
-## Propostas (**dependem de aprovação**; nenhuma entrou no catálogo)
+## Propostas (**aprovadas em 2026-12-20** e incorporadas ao [catálogo 08](08-requisitos.md))
 
-| # | Proposta | Origem | Mapeia para |
-|---|---|---|---|
-| P-16 | A partição nova só é marcada **boa** depois que os **serviços críticos do AEGIS** (por exemplo `aegisd`) passam a verificação de saúde; se não passam em um prazo, o sistema **reverte sozinho** ao slot anterior, com proteção contra **laço de reinicialização**; testado com uma atualização que sobe mas quebra o `aegisd` | Flatcar | T-15; ST-UPD; F2; P0 (novo requisito) |
-| P-17 | A **selagem do disco** à medição **sobrevive a atualização legítima** (política assinada ou medição prevista) **e** continua falhando com adulteração; **não** depende de observar PCRs localmente nem de desligar atualizações; ligar só ao PCR 7 **não conta** como proteção; teste: atualizar, reiniciar e abrir **sem digitar chave**; trocar kernel ou linha de comando e **não** abrir | Flatcar | T-12, T-13; ST-BOOT + ST-UPD; F2; P0 (novo requisito; complementa R-C0-07) |
-| P-18 | O termo **"reprodutível"** só é usado para construção em que as duas reconstruções diferem em **zero bits**; qualquer diferença residual (data, nome de máquina, ID) é **listada por causa** e tratada como defeito | Flatcar | T-22; ST-REP; F2; P1 (refina R-C0-01) |
-| P-19 | O projeto publica uma **tabela de conformidade SLSA** (ou equivalente) com as **lacunas abertas** e o plano de cada uma, **atualizada a cada portão** | Flatcar | T-22, T-25; revisão de documento; F4; P1 (novo requisito) |
-| P-20 | O requisito de IOMMU (R-C0-18) passa a exigir **remapeamento de interrupções** ativo; sem ele, dispositivos externos e atribuídos a microVM são tratados como capazes de **tomar** o destino, e o AEGIS **avisa** | Cloud Hypervisor | T-28; ST-BOOT + hardware; F2; P1 (refina R-C0-18; **verificar na F1** a situação do VT-d físico) |
-| P-21 | O VMM das microVMs roda sob **seccomp por thread, ligado e não desativável em release**, e sob **Landlock**; o limite do `AF_UNIX` é coberto por **namespace ou outro controle**; o modo de depuração é **`log`**, nunca `errno` (que vira falha silenciosa) | Cloud Hypervisor | T-04; ST-DEP; F3; P0 (novo requisito) |
-| P-22 | Arquivos entregues ao VMM vão **por descritor**, nunca por caminho que um não confiável escolhe; imagens de disco de microVM **não usam *backing files*** (formatos que os exigem ficam desligados) | Cloud Hypervisor | T-04, T-26; ST-DEP + fuzzing; F3; P1 (novo requisito) |
+| # | Proposta | Origem | Mapeia para | Virou |
+|---|---|---|---|---|
+| P-16 | A partição nova só é marcada **boa** depois que os **serviços críticos do AEGIS** (por exemplo `aegisd`) passam a verificação de saúde; se não passam em um prazo, o sistema **reverte sozinho** ao slot anterior, com proteção contra **laço de reinicialização**; testado com uma atualização que sobe mas quebra o `aegisd` | Flatcar | T-15; ST-UPD; F2; P0 (novo requisito) | R-C0-24 |
+| P-17 | A **selagem do disco** à medição **sobrevive a atualização legítima** (política assinada ou medição prevista) **e** continua falhando com adulteração; **não** depende de observar PCRs localmente nem de desligar atualizações; ligar só ao PCR 7 **não conta** como proteção; teste: atualizar, reiniciar e abrir **sem digitar chave**; trocar kernel ou linha de comando e **não** abrir | Flatcar | T-12, T-13; ST-BOOT + ST-UPD; F2; P0 (novo requisito; complementa R-C0-07) | R-C0-25 |
+| P-18 | O termo **"reprodutível"** só é usado para construção em que as duas reconstruções diferem em **zero bits**; qualquer diferença residual (data, nome de máquina, ID) é **listada por causa** e tratada como defeito | Flatcar | T-22; ST-REP; F2; P1 (refina R-C0-01) | refinamento de R-C0-01 |
+| P-19 | O projeto publica uma **tabela de conformidade SLSA** (ou equivalente) com as **lacunas abertas** e o plano de cada uma, **atualizada a cada portão** | Flatcar | T-22, T-25; revisão de documento; F4; P1 (novo requisito) | R-X-08 |
+| P-20 | O requisito de IOMMU (R-C0-18) passa a exigir **remapeamento de interrupções** ativo; sem ele, dispositivos externos e atribuídos a microVM são tratados como capazes de **tomar** o destino, e o AEGIS **avisa** | Cloud Hypervisor | T-28; ST-BOOT + hardware; F2; P1 (refina R-C0-18; **verificar na F1** a situação do VT-d físico) | refinamento de R-C0-18 |
+| P-21 | O VMM das microVMs roda sob **seccomp por thread, ligado e não desativável em release**, e sob **Landlock**; o limite do `AF_UNIX` é coberto por **namespace ou outro controle**; o modo de depuração é **`log`**, nunca `errno` (que vira falha silenciosa) | Cloud Hypervisor | T-04; ST-DEP; F3; P0 (novo requisito) | R-C1-19 |
+| P-22 | Arquivos entregues ao VMM vão **por descritor**, nunca por caminho que um não confiável escolhe; imagens de disco de microVM **não usam *backing files*** (formatos que os exigem ficam desligados) | Cloud Hypervisor | T-04, T-26; ST-DEP + fuzzing; F3; P1 (novo requisito) | R-C1-20 |
 
 ## O que **não** foi lido
 
@@ -97,7 +97,7 @@ O relatório 10 deixou duas leituras pendentes: **Flatcar Container Linux** (SO 
 
 ## Tarefas abertas
 
-- [ ] Decisão do responsável sobre as propostas P-16 a P-22.
+- [x] Propostas P-16 a P-22 aprovadas e incorporadas (cinco requisitos novos e dois refinamentos).
 - [ ] Spike R-C1-16 (F1) deve incluir o Cloud Hypervisor ao lado de Firecracker, gVisor e Landlock/seccomp.
 - [ ] F1: verificar remapeamento de interrupções no VT-d físico das máquinas da matriz de hardware.
 - [ ] Relatório "o que já existe" por função D01–D18.

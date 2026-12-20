@@ -11,12 +11,14 @@ Alvos numéricos com `[medir]` dependem da F1.
 > **Revisão 2026-12-20 (3):** acrescentados R-C0-19 (saída do híbrido) e R-X-07 (declaração de prontidão PQC por artefato), aprovados pelo responsável a partir do guia ASD/CISA/NSA de perguntas a fornecedores ([relatório 06](06-pqc-linha-de-base.md), item 10). Total: 74.
 >
 > **Revisão 2026-12-20 (4):** acrescentados R-C0-20, R-C0-21, R-C0-22, R-C0-23, R-C1-17 e R-C1-18, e refinados **R-C0-06** (anti-rollback ancorado em hardware) e **R-C1-03** (revogação transitiva), aprovados pelo responsável a partir das propostas P-8 a P-15 do [relatório 10](10-mais-sistemas-de-referencia.md). Total: 80.
+>
+> **Revisão 2026-12-20 (5):** acrescentados R-C0-24, R-C0-25, R-C1-19, R-C1-20 e R-X-08, e refinados **R-C0-01** ("reprodutível" só com zero bits de diferença) e **R-C0-18** (remapeamento de interrupções), aprovados pelo responsável a partir das propostas P-16 a P-22 do [relatório 11](11-flatcar-e-cloud-hypervisor.md). Total: 85.
 
 ## C0 — Fundação
 
 | ID | Requisito | Ameaça | Função | Fase | Teste | Prior. |
 |---|---|---|---|---|---|---|
-| R-C0-01 | Duas construções independentes da imagem produzem hash idêntico | T-22 | — | F2 | ST-REP | P0 |
+| R-C0-01 | Duas construções independentes da imagem produzem hash idêntico; o termo **"reprodutível"** só é usado quando as duas diferem em **zero bits**, e qualquer diferença residual (data, nome de máquina, ID) é **listada por causa** e tratada como defeito | T-22 | — | F2 | ST-REP | P0 |
 | R-C0-02 | Adulterar kernel, initrd, linha de comando ou raiz impede abrir o disco ou o boot | T-12 | — | F2 | ST-BOOT | P0 |
 | R-C0-03 | A raiz do sistema é somente leitura e verificada (dm-verity); alterar bloco acusa erro | T-12 | — | F2 | ST-BOOT | P0 |
 | R-C0-04 | Atualização com assinatura inválida, só-clássica ou só-PQC é recusada | T-15 T-19 | — | F2 | ST-UPD | P0 |
@@ -33,12 +35,14 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-C0-15 | Chaves de assinatura de atualização nunca ficam em disco sem proteção de hardware ou cifra | T-16 | — | F2 | Revisão + ST-UPD | P0 |
 | R-C0-16 | Há documentação de cerimônia, rotação e revogação de chaves; um ensaio de rotação de emergência é feito | T-16 T-17 | — | F2 | ST-CRY | P1 |
 | R-C0-17 | O dm-verity está configurado para **reiniciar ou travar** ao detectar corrupção (nunca só registrar); o resumo da raiz vem do boot assinado e medido, e **trocar o resumo** impede o boot | T-12 | — | F2 | ST-BOOT | P0 |
-| R-C0-18 | Com o computador ligado, dispositivo novo em porta externa (USB, Thunderbolt/PCIe) só é autorizado por **ação explícita do usuário** e nunca com a sessão bloqueada; o IOMMU está ativo em modo restritivo por padrão e, sem IOMMU, o AEGIS **avisa** e mantém desabilitadas as portas externas com acesso direto à memória; mídia removível é montada sem execução; microVM não recebe dispositivo por passthrough por padrão | T-28 | — | F2 | ST-BOOT + hardware | P1 |
+| R-C0-18 | Com o computador ligado, dispositivo novo em porta externa (USB, Thunderbolt/PCIe) só é autorizado por **ação explícita do usuário** e nunca com a sessão bloqueada; o IOMMU está ativo em modo restritivo por padrão e, sem IOMMU, o AEGIS **avisa** e mantém desabilitadas as portas externas com acesso direto à memória; mídia removível é montada sem execução; microVM não recebe dispositivo por passthrough por padrão; o IOMMU exige **remapeamento de interrupções** ativo e, sem ele, dispositivos externos e atribuídos a microVM são tratados como capazes de **tomar** o destino e o AEGIS **avisa** (situação do VT-d físico a **verificar na F1**) | T-28 | — | F2 | ST-BOOT + hardware | P1 |
 | R-C0-19 | O ADR de criptografia documenta, para cada uso de modo híbrido, a **condição e o procedimento de saída** para PQC puro (inclusive o perfil CNSA 2.0, com ML-KEM-1024 e ML-DSA-87), e a troca de perfil é **ensaiada** sem reinstalar o sistema | T-17 T-19 | D13 | F2 | ST-CRY | P1 |
 | R-C0-20 | Há uma **linha de base de endurecimento do kernel**, versionada e **testada na imagem**: módulos só assinados, sem `/dev/mem`, `kexec` só assinado, `slab_nomerge`, `init_on_alloc`, escrita em `/proc/PID/mem` de outro processo negada, Lockdown em `integrity`; relaxar qualquer item exige uma build de desenvolvimento assinada à parte | T-04 T-12 | — | F2 | ST-BOOT | P1 |
 | R-C0-21 | Existe uma **ferramenta pública** que compara um artefato publicado com a **reconstrução local** e lista os arquivos que diferem; cada relatório de build informa **quantos pacotes não são determinísticos**; bootstrap completo desde sementes é **pesquisa** (F8/F9), não compromisso | T-22 T-25 | — | F4 | ST-REP | P1 |
 | R-C0-22 | Há **recuperação offline e assinada**, que funciona sem rede e sem conta; o sistema **nunca** depende de atestado remoto ou de autorização externa para iniciar; o dono pode registrar **as próprias chaves** de assinatura | T-12 | — | F2 | ST-BOOT | P1 |
 | R-C0-23 | O código verificado do boot e do atualizador trata o **estado gravável como hostil**: lê só campos validados; um teste com **estado malformado** (fuzzing) não altera a decisão de boot nem de atualização | T-12 T-15 | — | F2 | ST-BOOT | P1 |
+| R-C0-24 | A partição nova só é marcada **boa** depois que os **serviços críticos do AEGIS** (por exemplo `aegisd`) passam na verificação de saúde; se não passam em um prazo, o sistema **reverte sozinho** ao slot anterior, com proteção contra **laço de reinicialização**; testado com uma atualização que sobe mas quebra o `aegisd` | T-15 | — | F2 | ST-UPD | P0 |
+| R-C0-25 | A **selagem do disco** à medição **sobrevive a atualização legítima** (política assinada ou medição prevista) **e** continua falhando com adulteração; não depende de observar PCRs localmente nem de desligar atualizações; ligar só ao PCR 7 **não conta** como proteção; teste: atualizar, reiniciar e abrir **sem digitar chave**; trocar kernel ou linha de comando e **não** abrir | T-12 T-13 | — | F2 | ST-BOOT + ST-UPD | P0 |
 
 ## C1 — Autoridade
 
@@ -62,6 +66,8 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-C1-16 | A suíte de ferramentas (compilar, testar, `docker`/KVM, `io_uring`) é medida em Landlock/seccomp, gVisor e Firecracker; **compatibilidade e custo** são publicados e fundamentam a decisão sobre um nível intermediário de isolamento | T-04 | D02 D16 | F1 | compatibilidade + desempenho | P1 |
 | R-C1-17 | O confinamento do sistema (LSM) está em modo que **aplica** (*enforcing*) em toda imagem de release; o modo permissivo só existe em build de desenvolvimento, **visível ao usuário** e registrado; um teste da imagem **falha** se a política só registra | T-01 T-04 | — | F2 | ST-BOOT + ST-DEP | P0 |
 | R-C1-18 | Cada perfil de microVM **declara a lista de dispositivos virtuais** e o *backend* de cada um; *backend* no kernel do host (`vhost`) só com justificativa registrada; o canal de controle é um **socket no espaço de usuário**; sem VFIO por padrão (R-C0-18) | T-04 T-28 | — | F3 | revisão + ST-DEP | P1 |
+| R-C1-19 | O VMM das microVMs roda sob **seccomp por thread, ligado e não desativável em release**, e sob **Landlock**; o limite do `AF_UNIX` é coberto por **namespace ou outro controle**; o modo de depuração é **`log`**, nunca `errno` (que vira falha silenciosa) | T-04 | — | F3 | ST-DEP | P0 |
+| R-C1-20 | Arquivos entregues ao VMM vão **por descritor**, nunca por caminho que um não confiável escolhe; imagens de disco de microVM **não usam *backing files*** (formatos que os exigem ficam desligados) | T-04 T-26 | — | F3 | ST-DEP + fuzzing | P1 |
 
 ## C2 — Estado transacional
 
@@ -126,19 +132,20 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-X-05 | Programa de recompensa e política de resposta a incidentes com prazos públicos | todas | — | F7 | processo | P1 |
 | R-X-06 | Toda afirmação de segurança publicada (documento, relatório de portão, auditoria) traz a **lista de premissas** (hardware, firmware, kernel, DMA, canais de tempo), o que está **fora** do escopo e **a configuração a que vale** (modelo de hardware da matriz R-X-03, versão do kernel, perfil de criptografia, opções de boot); afirmação sem configuração declarada **não vale** para outra e não é publicada como geral | todas | — | F1 em diante | revisão de documento | P1 |
 | R-X-07 | Cada artefato publicado (imagem, pacote, serviço) traz uma **declaração de prontidão PQC**: CBOM (R-C3-06), algoritmos suportados e quais são híbridos, cronograma de aposentadoria da criptografia tradicional e dos híbridos, tamanhos de chave e certificado, e se PQC está no licenciamento **base**; a declaração responde às perguntas do guia ASD/CISA/NSA | T-17 T-18 | D13 | F5 | revisão de documento | P1 |
+| R-X-08 | O projeto publica uma **tabela de conformidade SLSA** (ou equivalente) com as **lacunas abertas** e o plano de cada uma, **atualizada a cada portão** | T-22 T-25 | — | F4 | revisão de documento | P1 |
 
 ## Totais (v1)
 
 | Camada | Requisitos |
 |---|---|
-| C0 | 23 |
-| C1 | 18 |
+| C0 | 25 |
+| C1 | 20 |
 | C2 | 8 |
 | C3 | 7 |
 | C4 | 6 |
 | C5 | 8 |
-| C6 e transversais | 10 |
-| **Total** | **80** |
+| C6 e transversais | 11 |
+| **Total** | **85** |
 
 ## Cobertura das ameaças
 

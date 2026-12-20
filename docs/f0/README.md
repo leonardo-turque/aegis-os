@@ -11,7 +11,7 @@
 | Relatórios do estado da arte publicados (um por tema) | **Rascunho 2** de 6 relatórios (mais o 09, o 10 e o 11, rascunho 1), refeitos com **fontes primárias** (96 lidas; 3 sem leitura: UEFI atrás de verificação anti-robô, rascunho do FIPS 206 que não existe e a especificação do CHERI, baixada e não lida, ver [fontes.md](fontes.md)) | Revisão por pares; temas sem relatório (ver abaixo); alguém baixar o whitepaper do UEFI |
 | Modelo de ameaças v1 publicado | **Rascunho 1** (28 ameaças, 10 adversários, 8 ativos) | Revisão externa |
 | Pesquisa com desenvolvedores concluída e publicada, com personas | **Instrumentos prontos; coleta não iniciada** | Consentimento revisado pelo jurídico, piloto, recrutamento, 24 entrevistas e ≥ 200 respostas, análise |
-| Requisitos priorizados, cada um ligado a dor e a teste | **Rascunho 1** (80 requisitos; 28 de 28 ameaças cobertas) | Prioridades dependem da pesquisa |
+| Requisitos priorizados, cada um ligado a dor e a teste | **Rascunho 1** (85 requisitos; 28 de 28 ameaças cobertas) | Prioridades dependem da pesquisa |
 
 ## Entregas
 
@@ -29,7 +29,7 @@
 | [Experimentos da F0](experimentos.md) | Novo (E1: ssh-keygen PQ) |
 | [09 Sistemas de referência](09-sistemas-de-referencia.md) | Rascunho 1 |
 | [10 Mais sistemas de referência](10-mais-sistemas-de-referencia.md) | Rascunho 1 (novo; propostas P-8 a P-15 aprovadas) |
-| [11 Flatcar e Cloud Hypervisor](11-flatcar-e-cloud-hypervisor.md) | Rascunho 1 (novo; propostas P-16 a P-22 aguardam aprovação) |
+| [11 Flatcar e Cloud Hypervisor](11-flatcar-e-cloud-hypervisor.md) | Rascunho 1 (novo; propostas P-16 a P-22 aprovadas) |
 | [Pesquisa: plano](pesquisa/01-plano-da-pesquisa.md), [roteiro](pesquisa/02-roteiro-de-entrevista.md), [consentimento](pesquisa/03-consentimento.md), [questionário](pesquisa/04-questionario.md) | Prontos para piloto |
 
 ## Como ler os níveis de confiança
@@ -71,7 +71,7 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 - [x] `ssh-keygen` do OpenSSH 10.6 assina com `ssh-mldsa44-ed25519`: **sim**, 14/14 verificações ([experimentos](experimentos.md)).
 - [x] Sistemas de referência (Capsicum, Fuchsia, seL4, Qubes, gVisor, Nix, SOs imutáveis) lidos em fonte primária: [relatório 09](09-sistemas-de-referencia.md).
 - [x] Mais sistemas de referência (Bottlerocket, Talos, Kata, Guix, Genode, CHERI, boot verificado do Android e do ChromeOS): [relatório 10](10-mais-sistemas-de-referencia.md). Flatcar e Cloud Hypervisor foram lidos no [relatório 11](11-flatcar-e-cloud-hypervisor.md).
-- [ ] Decidir as **propostas P-16 a P-22** do relatório 11.
+- [x] **Propostas P-16 a P-22** do relatório 11 aprovadas (80 → 85 requisitos).
 - [x] **Propostas P-8 a P-15** do relatório 10 aprovadas (74 → 80 requisitos).
 
 ## Registro de descobertas que mudam o plano
@@ -110,3 +110,4 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 | 2026-12-20 | **Mais sistemas de referência lidos (relatório 10).** O Talos ainda entrega o SELinux **permissivo** por padrão (o próprio texto diz que isso não dá proteção extra) e o Bottlerocket o entrega **enforcing sem desligar**; o ChromeOS admite que **dados graváveis** e **replay de resumos** são pontos fracos do boot verificado; o Genode mostra revogação que atinge **todas** as cópias da capability; o Kata lista cada dispositivo virtual como superfície | **Oito propostas** (P-8 a P-15) sobre endurecimento do kernel, política que aplica, dispositivos de microVM, desafio de reprodutibilidade, recuperação sem atestado remoto, anti-rollback em hardware, estado hostil e revogação transitiva; **nenhuma no catálogo ainda** |
 | 2026-12-20 | **Propostas P-8 a P-15 aprovadas** pelo responsável | R-C0-20 a R-C0-23, R-C1-17 e R-C1-18 novos; refinados R-C0-06 e R-C1-03; 74 → 80; ainda sem revisão externa |
 | 2026-12-20 | **Flatcar e Cloud Hypervisor lidos (relatório 11).** O Flatcar marca a atualização como boa **só porque o cliente subiu** e admite que selar o disco a medições é **frágil com atualização**; chama de "100 % reprodutível" uma construção que **difere em bits**; o Cloud Hypervisor deixa **todos os dispositivos desligados por padrão**, sandboxa o próprio VMM e avisa que sem **remapeamento de interrupções** um dispositivo toma o convidado | **Sete propostas** (P-16 a P-22): saúde antes de marcar o slot bom, selagem do disco que sobrevive a atualização, "reprodutível" só com zero bits de diferença, tabela SLSA com lacunas, remapeamento de interrupções, VMM sob seccomp por thread e Landlock, arquivos por descritor; **nenhuma no catálogo ainda** |
+| 2026-12-20 | **Propostas P-16 a P-22 aprovadas** pelo responsável | R-C0-24, R-C0-25, R-C1-19, R-C1-20 e R-X-08 novos; refinados R-C0-01 e R-C0-18; 80 → 85; ainda sem revisão externa |
