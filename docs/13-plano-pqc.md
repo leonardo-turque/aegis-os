@@ -93,7 +93,7 @@ Candidatas: OpenSSL 3.5 ou posterior, aws-lc, liboqs, RustCrypto. Critérios: au
 
 ## O que pode mudar
 
-- Padrões em andamento (FN-DSA, assinaturas compostas, o algoritmo de reserva HQC escolhido pelo NIST em 2025, **verificar**) podem ser incorporados por ADR.
+- Padrões em andamento podem ser incorporados por ADR: FN-DSA (FIPS 206; rascunho submetido a aprovação em agosto de 2025), assinaturas compostas (rascunhos do IETF) e HQC como algoritmo de reserva para troca de chaves (padrão final previsto para 2027). Situação de cada um em [f0/06-pqc-linha-de-base.md](f0/06-pqc-linha-de-base.md); **verificar** a cada portão.
 - Se um algoritmo for quebrado, o plano é: parte clássica mantém a proteção, publicamos atualização de emergência e revogamos as chaves afetadas.
 
 ## Fontes consultadas

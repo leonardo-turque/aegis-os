@@ -21,6 +21,7 @@ Uma distribuição Linux própria para quem desenvolve software: você dá poder
 13. [Funções para desenvolvedores](docs/12-funcoes-exclusivas.md)
 14. [Plano de criptografia pós-quântica](docs/13-plano-pqc.md)
 15. [Plano de testes](docs/14-plano-de-testes.md)
+16. [F0 — Estudo (em andamento)](docs/f0/README.md): relatórios, modelo de ameaças v1, requisitos e pesquisa com desenvolvedores
 
 ## Participe
 

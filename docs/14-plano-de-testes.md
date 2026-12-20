@@ -11,6 +11,21 @@
 5. **Sem teste instável tolerado.** Teste instável é defeito: quarentena em 24 h, correção em 7 dias.
 6. **Prova de que o teste funciona.** Cada suíte adversarial inclui um caso conhecido que deve ser detectado (ver "testes dos testes").
 
+## Códigos das suítes
+
+Usados no [modelo de ameaças](f0/07-modelo-de-ameacas-v1.md) e nos [requisitos](f0/08-requisitos.md).
+
+| Código | Suíte |
+|---|---|
+| ST-DEP | Dependência maliciosa |
+| ST-AGT | Agente hostil |
+| ST-BOOT | Boot, selagem e adulteração |
+| ST-UPD | Atualização |
+| ST-CRY | Criptografia e rebaixamento |
+| ST-TX | Transações e estado |
+| ST-CAU | Causalidade |
+| ST-REP | Reprodutibilidade e proveniência |
+
 ## Níveis
 
 | Nível | O que cobre | Onde roda | Quando |

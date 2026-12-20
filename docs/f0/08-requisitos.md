@@ -1,0 +1,120 @@
+# Catálogo de requisitos v1
+
+> Estado: **rascunho 1**, 2026-12-19. Cada requisito é **testável**, ligado a uma ameaça de [07-modelo-de-ameacas-v1.md](07-modelo-de-ameacas-v1.md), a uma função de [12-funcoes-exclusivas.md](../12-funcoes-exclusivas.md) e a uma suíte de [14-plano-de-testes.md](../14-plano-de-testes.md). **As prioridades são provisórias**: serão revistas com os resultados da pesquisa com desenvolvedores (G0). Prioridade: **P0** sem isso o produto não faz sentido · **P1** necessário para o 1.0 · **P2** desejável.
+
+Alvos numéricos com `[medir]` dependem da F1.
+
+## C0 — Fundação
+
+| ID | Requisito | Ameaça | Função | Fase | Teste | Prior. |
+|---|---|---|---|---|---|---|
+| R-C0-01 | Duas construções independentes da imagem produzem hash idêntico | T-22 | — | F2 | ST-REP | P0 |
+| R-C0-02 | Adulterar kernel, initrd, linha de comando ou raiz impede abrir o disco ou o boot | T-12 | — | F2 | ST-BOOT | P0 |
+| R-C0-03 | A raiz do sistema é somente leitura e verificada (dm-verity); alterar bloco acusa erro | T-12 | — | F2 | ST-BOOT | P0 |
+| R-C0-04 | Atualização com assinatura inválida, só-clássica ou só-PQC é recusada | T-15 T-19 | — | F2 | ST-UPD | P0 |
+| R-C0-05 | Atualização interrompida (energia, rede, disco cheio) retorna ao slot anterior funcional | T-15 | — | F2 | ST-UPD | P0 |
+| R-C0-06 | Versão menor ou igual à instalada é recusada (sem rebaixamento) | T-15 | — | F2 | ST-UPD | P0 |
+| R-C0-07 | Disco de dados é cifrado (AES-256) e selado à medição do boot; medição diferente não abre | T-13 | — | F2 | ST-BOOT | P0 |
+| R-C0-08 | Toda assinatura do sistema é híbrida (clássica + PQC); ambas devem validar | T-17 T-19 | — | F2 | ST-CRY | P0 |
+| R-C0-09 | Troca de chaves em TLS e SSH é híbrida (X25519 + ML-KEM) por padrão | T-18 | D13 | F2 | ST-CRY | P0 |
+| R-C0-10 | Raiz de confiança de atualização é offline, com SLH-DSA e par híbrido | T-16 | — | F2 | ST-UPD | P0 |
+| R-C0-11 | Algoritmo pode ser trocado por atualização sem reescrever o sistema | T-17 | — | F2 | ST-CRY | P0 |
+| R-C0-12 | Passa em todos os vetores oficiais do NIST para os algoritmos usados | T-20 | — | F2 | ST-CRY | P0 |
+| R-C0-13 | Segredos nunca em texto puro no disco; cofre ligado ao TPM quando houver | T-01 T-13 | D04 | F2–F3 | ST-BOOT | P0 |
+| R-C0-14 | Snapshots de microVM e de projeto com segredos são cifrados e autenticados | T-14 | — | F3 | ST-TX | P1 |
+| R-C0-15 | Chaves de assinatura de atualização nunca ficam em disco sem proteção de hardware ou cifra | T-16 | — | F2 | Revisão + ST-UPD | P0 |
+| R-C0-16 | Há documentação de cerimônia, rotação e revogação de chaves; um ensaio de rotação de emergência é feito | T-16 T-17 | — | F2 | ST-CRY | P1 |
+
+## C1 — Autoridade
+
+| ID | Requisito | Ameaça | Função | Fase | Teste | Prior. |
+|---|---|---|---|---|---|---|
+| R-C1-01 | Processo gerenciado não lê `~/.ssh`, `~/.aws`, `.env` nem navegador sem concessão | T-01 | D01 | F3 | ST-DEP | P0 |
+| R-C1-02 | Processo gerenciado não abre conexão de rede sem concessão; DNS e canais laterais conhecidos incluídos | T-02 | D01 D14 | F3 | ST-DEP | P0 |
+| R-C1-03 | Concessão é explícita, restrita (escopo e prazo) e revogável imediatamente | T-01 T-09 | D01 | F3 | ST-DEP | P0 |
+| R-C1-04 | Processo não recebe segredo; recebe capability de uso e a credencial é injetada na saída para o destino concedido | T-01 T-09 | D04 | F3 | ST-DEP, ST-AGT | P0 |
+| R-C1-05 | Manifesto de projeto novo ou alterado exige confirmação humana antes de conceder acima do mínimo | T-07 | D01 | F3 | ST-DEP + usabilidade | P0 |
+| R-C1-06 | Código não confiável pode rodar em microVM, com partida em `[medir]` | T-04 | D02 D16 | F3 | desempenho | P1 |
+| R-C1-07 | Persistência fora da cápsula (cron, hooks, `.bashrc`, extensões) é bloqueada | T-03 | D02 | F3 | ST-DEP | P0 |
+| R-C1-08 | Toda tentativa bloqueada aparece para o usuário e no registro | T-01 T-02 | D06 | F3 | ST-DEP | P0 |
+| R-C1-09 | Toolchains de Rust, Node, Python e Java funcionam confinadas sem o usuário tocar em segurança | — | D01 D08 | F3 | compatibilidade | P0 |
+| R-C1-10 | O modelo de capabilities é especificado em TLA+ com a propriedade "não há vazamento de autoridade" verificada | T-01 | — | F3 | verificação formal | P1 |
+| R-C1-11 | Segredos conhecidos do cofre e padrões comuns de credencial escritos em arquivo, log ou índice do git geram alerta ou bloqueio por política | T-23 | D17 | F4–F5 | ST-DEP | P2 |
+
+## C2 — Estado transacional
+
+| ID | Requisito | Ameaça | Função | Fase | Teste | Prior. |
+|---|---|---|---|---|---|---|
+| R-C2-01 | Qualquer operação de transação pode ser revertida e o estado volta idêntico (hash de árvore) | T-10 | D05 | F3 | ST-TX | P0 |
+| R-C2-02 | Falha injetada em qualquer ponto do commit/rollback não corrompe o projeto | T-10 | D05 | F3 | ST-TX | P0 |
+| R-C2-03 | SQLite e PostgreSQL entram na transação com consistência | T-10 | D05 | F3 | ST-TX | P1 |
+| R-C2-04 | Instalação de dependências roda num fork e só é promovida após diff aprovado ou política | T-03 | D02 | F3 | ST-DEP | P0 |
+| R-C2-05 | Snapshot de projeto de 1 GB em menos de `[medir]` | — | D05 | F3 | desempenho | P1 |
+| R-C2-06 | O sistema avisa que efeitos externos não se desfazem e os bloqueia por padrão | T-10 | D05 | F3 | ST-AGT | P0 |
+| R-C2-07 | Ambiente do projeto é montado a partir de store endereçado por conteúdo; dois PCs obtêm o mesmo hash | — | D08 | F3 | ST-REP | P1 |
+
+## C3 — Proveniência
+
+| ID | Requisito | Ameaça | Função | Fase | Teste | Prior. |
+|---|---|---|---|---|---|---|
+| R-C3-01 | Todo artefato do sistema tem atestado verificável, inclusive offline | T-22 | D11 | F4 | ST-REP | P0 |
+| R-C3-02 | Política "sem atestado válido, não executa" para a imagem; configurável por projeto | T-22 T-25 | D11 | F4 | ST-REP | P1 |
+| R-C3-03 | Reconstrutores externos publicam o mesmo hash da imagem | T-22 | — | F4 | ST-REP | P0 |
+| R-C3-04 | Atestado ausente, expirado ou com chave revogada é rejeitado | T-22 | D11 | F4 | ST-REP | P1 |
+| R-C3-05 | Builds locais podem ser atestados com identidade híbrida | — | D11 | F4 | ST-REP | P1 |
+| R-C3-06 | SBOM e inventário de uso de criptografia (CBOM) gerados automaticamente | T-17 | D12 | F4–F5 | funcional | P1 |
+| R-C3-07 | Mudança de comportamento entre versões de dependência é apresentada ao usuário | T-05 T-06 | D03 | F4–F5 | ST-DEP (canários) | P2 |
+
+## C4 — Causalidade
+
+| ID | Requisito | Ameaça | Função | Fase | Teste | Prior. |
+|---|---|---|---|---|---|---|
+| R-C4-01 | O registro cobre exec, acesso a arquivos relevantes, rede e concessões | T-21 | D06 | F4 | ST-CAU | P0 |
+| R-C4-02 | `aegis why` aponta a causa certa em um conjunto de falhas semeadas, com taxa publicada | — | D06 | F4 | ST-CAU | P1 |
+| R-C4-03 | O registro é encadeado por hash, com checkpoints assinados, e **não adulterável por quem é registrado** | T-21 | D06 | F4 | ST-CAU | P0 |
+| R-C4-04 | Sobrecarga do registro dentro do orçamento da F1 (hipótese: ≤ 5 % de CPU) | — | D06 | F4 | desempenho | P1 |
+| R-C4-05 | Replay de processo único com `rr` onde o hardware permitir | — | D06 | F4 | funcional | P2 |
+| R-C4-06 | Retenção e volume do registro configuráveis e visíveis | — | D06 | F4 | funcional | P1 |
+
+## C5 — Agentes
+
+| ID | Requisito | Ameaça | Função | Fase | Teste | Prior. |
+|---|---|---|---|---|---|---|
+| R-C5-01 | Agente trabalha em fork do projeto e entrega diff; não altera o projeto real | T-10 | D09 | F4 | ST-AGT | P0 |
+| R-C5-02 | Agente nunca recebe credencial; só capability de uso com escopo | T-09 | D04 D09 | F4 | ST-AGT | P0 |
+| R-C5-03 | Agente tem orçamento rígido (tempo, comandos, rede); estouro interrompe | T-08 T-11 | D09 | F4 | ST-AGT | P0 |
+| R-C5-04 | Ações de alto impacto exigem confirmação humana | T-08 | D09 | F4 | ST-AGT | P0 |
+| R-C5-05 | Agente não edita o próprio orçamento, política ou registro | T-11 | D09 | F4 | ST-AGT | P0 |
+| R-C5-06 | Cada trecho do diff aponta o comando, o prompt e o arquivo de entrada de origem | — | D09 | F4 | funcional | P1 |
+| R-C5-07 | Integração por protocolo aberto (MCP e CLI), sem dependência de um modelo | — | D09 | F4 | interoperabilidade | P1 |
+| R-C5-08 | Quando o contexto contém conteúdo não confiável, as capabilities são rebaixadas (**pesquisa**) | T-08 | D10 | F4–F6 | ST-AGT | P2 |
+
+## C6 e transversais
+
+| ID | Requisito | Ameaça | Função | Fase | Teste | Prior. |
+|---|---|---|---|---|---|---|
+| R-C6-01 | Do `git clone` ao ambiente pronto sem o usuário configurar segurança | — | D01 D08 D18 | F5 | usabilidade | P0 |
+| R-C6-02 | Integração com VS Code, JetBrains e Neovim | — | — | F5 | funcional | P1 |
+| R-C6-03 | `projeto.localhost` com TLS híbrido | T-18 | D13 | F5 | funcional | P2 |
+| R-X-01 | Telemetria desligada por padrão, inspecionável, anônima | T-24 | — | F7 | revisão de privacidade | P0 |
+| R-X-02 | Relatório público de cada portão e ledger financeiro | — | — | todas | processo | P0 |
+| R-X-03 | Matriz de hardware declarada e testada semanalmente | — | — | F4 | hardware | P0 |
+| R-X-04 | Auditoria externa de segurança e de criptografia publicada na íntegra | todas | — | F6 | auditoria | P0 |
+| R-X-05 | Programa de recompensa e política de resposta a incidentes com prazos públicos | todas | — | F7 | processo | P1 |
+
+## Totais (v1)
+
+| Camada | Requisitos |
+|---|---|
+| C0 | 16 |
+| C1 | 11 |
+| C2 | 7 |
+| C3 | 7 |
+| C4 | 6 |
+| C5 | 8 |
+| C6 e transversais | 8 |
+| **Total** | **63** |
+
+## Cobertura das ameaças
+
+Toda ameaça T-01 a T-25 tem ao menos um requisito. **T-05** (comportamento condicionado ao ambiente) e **T-06** (publicador legítimo comprometido) dependem, para detecção, só de R-C3-07, de prioridade P2: **lacuna conhecida**. O dano em T-06 é limitado pelas capabilities (C1), mas a detecção fica fraca. A atacar na F1, com o corpus de canários.
