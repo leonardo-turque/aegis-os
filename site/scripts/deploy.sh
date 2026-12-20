@@ -11,7 +11,7 @@ set -euo pipefail
 HOST="${DEPLOY_HOST:-root@13.140.152.67}"
 KEY="${DEPLOY_KEY:-$HOME/.ssh/id_ed25519_caedral_13_140_152_67}"
 BASE="/var/www/aegis-os-site"
-URL="${DEPLOY_URL:-http://aegis.caedral.com/}"
+URL="${DEPLOY_URL:-https://aegis.caedral.com/}"
 SSH=(ssh -o IdentitiesOnly=yes -o BatchMode=yes -i "$KEY" "$HOST")
 
 if [[ "${1:-}" == "rollback" ]]; then
