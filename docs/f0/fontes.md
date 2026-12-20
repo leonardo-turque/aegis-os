@@ -48,7 +48,8 @@ Texto das páginas lido direto; PDF da NSA lido **por imagem das páginas** (sem
 | NSA, FAQ CNSA 2.0 e computação quântica (rótulo do hub: "October 2026 Update"; rodapé "Ver. 2.3") | <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF> | lido por imagem: p. 17–18 (prazos), 26–29 (híbridos); **demais páginas não lidas** | 06 |
 | NSA, FAQ CNSA 2.0, mesmo texto pelo link atual do hub | <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF> | releitura de p. 17 e 18 em 2026-12-20: datas **conferem** | 06 |
 | NSA, CSA "Immediate Actions to Push Toward Post-Quantum" (dez/2026, 7 p.) | <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF> | lido por imagem, 7 de 7 páginas (tabelas do apêndice em imagem miúda) | 06 |
-| NSA, hub de recursos de criptografia pós-quântica | <https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/> | lido; lista também *CSI "questions to ask your vendors"* (nov/2026) e *CSI Quantum-Readiness* (2023), **não lidos** | 06 |
+| NSA, hub de recursos de criptografia pós-quântica | <https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/> | lido; lista também *CSI Quantum-Readiness* (2023) e a lista de referência rápida do guia de fornecedores, **não lidos** | 06 |
+| ASD/ACSC, CISA e NSA, "Post-quantum questions to ask your vendors" (nov/2026, 19 p.) | <https://media.defense.gov/2026/Nov/04/2004022835/-1/-1/0/POST_QUANTUM_QUESTIONS_TO_ASK_YOUR_VENDORS.PDF> | lido por imagem, páginas 1–19 (tabelas das p. 7–15 lidas em tamanho reduzido); licença CC BY 4.0 | 06 |
 
 ## Sistemas de referência, lidos em 2026-12-20 (relatório 09)
 

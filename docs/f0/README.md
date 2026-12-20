@@ -64,7 +64,8 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 - [x] Extrair técnicas dos relatórios de incidentes para o corpus da suíte ST-DEP (feito no relatório 01, falta implementar os testes na F3).
 - [x] Abrir por navegador os documentos bloqueados: TCG v1.85 e guia, NSA CNSA 2.0 (prazos) e comunicado lidos; **UEFI whitepaper segue bloqueado** (verificação anti-robô), precisa de uma pessoa.
 - [x] Datas da FAQ do CNSA 2.0 conferidas; lido o aviso CSA de dez/2026. **O aviso CSA original com a tabela por tipo de produto não está no hub atual** (não lido).
-- [ ] Ler o CSI "Post-quantum questions to ask your vendors" (NSA, nov/2026): serve de lista para o nosso questionário de fornecedores e de modelo para a Divulgação PQC dos próprios artefatos.
+- [x] Lido o guia "Post-quantum questions to ask your vendors" (ASD/CISA/NSA, nov/2026).
+- [ ] Decidir se viram requisitos: **CBOM e declaração de prontidão PQC** por artefato, e **plano de saída do híbrido** no ADR de criptografia (propostas do relatório 06, item 10).
 - [x] `ssh-keygen` do OpenSSH 10.6 assina com `ssh-mldsa44-ed25519`: **sim**, 14/14 verificações ([experimentos](experimentos.md)).
 - [x] Sistemas de referência (Capsicum, Fuchsia, seL4, Qubes, gVisor, Nix, SOs imutáveis) lidos em fonte primária: [relatório 09](09-sistemas-de-referencia.md).
 
@@ -98,3 +99,4 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 | 2026-12-20 | **T-28 aprovada** (periférico malicioso com o computador ligado: DMA, USB, mídia) | Nova ameaça T-28, adversário X10 e requisito **R-C0-18** (71 → 72); mecanismos concretos a verificar na F1 |
 | 2026-12-20 | **Refinamento de R-X-06 aprovado** | Toda afirmação de segurança publicada declara também a **configuração** a que vale (hardware, kernel, perfil de criptografia, boot); total continua 72 |
 | 2026-12-20 | **CNSA 2.0 relido:** datas da FAQ (2027, 2030, 2031) **conferem**; o rótulo certo é "October 2026 Update" (o relatório dizia out/2025). Novo aviso CSA da NSA (dez/2026): roteiro de seis ações (inventário, TLS 1.3, PKI, certificados, firmware, sistemas não atualizáveis) | Reforça D13 e o perfil CNSA 2.0 (ML-KEM-1024, ML-DSA-87) no ADR; sem mudança em requisitos |
+| 2026-12-20 | **Guia conjunto de perguntas a fornecedores (ASD, CISA, NSA) lido:** diz que híbrido PQ/T é **transitório, não recomendado a longo prazo**; pede CBOM, firmware/boot atualizáveis para PQC e PQC no licenciamento base | Propostas (sem requisito ainda): CBOM e declaração de prontidão por artefato; caminho de saída do híbrido no ADR |
