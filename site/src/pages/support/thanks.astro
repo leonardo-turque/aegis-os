@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { SITE } from '../../site.config';
+---
+<Base title="Thank you" description="Thank you for supporting AEGIS OS." noindex>
+  <PageHeader label="Support" title="Thank you." description="Your contribution helps build AEGIS OS. We read every one." />
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <h2>What happens next</h2>
+        <ul>
+          <li><strong>Receipt.</strong> Stripe emails you a receipt.</li>
+          <li><strong>Certificate.</strong> We issue your donor certificate with the name you gave at checkout, and send it to the email on your payment. This is done by hand for now, so it can take a few days.</li>
+          <li><strong>Memorial.</strong> If you chose to be listed in the Ambassadors Memorial, your name is added there. No name is published without your consent.</li>
+          <li><strong>Early access.</strong> Early-access builds do not exist yet. When they do, you are invited through the Discord and by email.</li>
+        </ul>
+        <p>Questions, or a change of mind about the memorial? Write to us on the <a href={SITE.discord}>Discord</a>.</p>
+        <p>This was a donation to the development of AEGIS OS: not an investment, with no equity or financial return. See the <a href="/support/terms/">support terms</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

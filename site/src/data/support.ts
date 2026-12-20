@@ -8,25 +8,26 @@ export const RAISED_USD = 0;
 // Links de pagamento do Stripe (Payment Links). Vazio = botão desativado.
 // Pix só aparece se a conta Stripe for brasileira e o link permitir; confirme no painel do Stripe.
 export const PAYMENT_LINKS = {
-  donor: '',
-  early: '',
-  ambassador: '',
-  founding: '',
-  custom: '',
+  donor: 'https://donate.stripe.com/eVqcN5fxd92McRJaWOeIw02',
+  early: 'https://donate.stripe.com/3cI4gz98PfracRJd4WeIw03',
+  ambassador: 'https://donate.stripe.com/4gM28ret90wg3h9c0SeIw04',
+  founding: 'https://donate.stripe.com/4gMdR92Kr1Ak8Bt3umeIw05',
+  custom: 'https://donate.stripe.com/dRm8wPet96UE04XaWOeIw06',
 } as const;
 
 export interface Tier {
   id: keyof typeof PAYMENT_LINKS;
   name: string;
   minUsd: number;
+  minBrl: number;
   perks: string[];
 }
 
 export const TIERS: Tier[] = [
-  { id: 'donor', name: 'Donor', minUsd: 10, perks: ['Digital donor certificate with a verification number'] },
-  { id: 'early', name: 'Early Access', minUsd: 50, perks: ['Donor certificate', 'Builds and features before the public release'] },
-  { id: 'ambassador', name: 'Ambassador', minUsd: 250, perks: ['Donor certificate', 'Early access', 'Your name in the Ambassadors Memorial (optional)'] },
-  { id: 'founding', name: 'Founding Ambassador', minUsd: 1000, perks: ['Everything in Ambassador', 'A “Founding” mark in the memorial for support given before Milestone M1 is complete'] },
+  { id: 'donor', name: 'Donor', minUsd: 10, minBrl: 50, perks: ['Digital donor certificate with a verification number'] },
+  { id: 'early', name: 'Early Access', minUsd: 50, minBrl: 250, perks: ['Donor certificate', 'Builds and features before the public release'] },
+  { id: 'ambassador', name: 'Ambassador', minUsd: 250, minBrl: 1250, perks: ['Donor certificate', 'Early access', 'Your name in the Ambassadors Memorial (optional)'] },
+  { id: 'founding', name: 'Founding Ambassador', minUsd: 1000, minBrl: 5000, perks: ['Everything in Ambassador', 'A “Founding” mark in the memorial for support given before Milestone M1 is complete'] },
 ];
 
 export const BUDGET = [

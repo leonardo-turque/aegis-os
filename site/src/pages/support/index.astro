@@ -57,6 +57,7 @@ const total = BUDGET.reduce((s, b) => s + b.usd, 0);
             <div class="tile tier">
               <p class="label">{t.name}</p>
               <p class="tier__price tabular">{usd(t.minUsd)}<span> or more</span></p>
+              <p class="tier__brl tabular">or R$ {t.minBrl.toLocaleString('pt-BR')} by Pix or card in Brazil</p>
               <ul class="tier__perks">
                 {t.perks.map((p) => <li>{p}</li>)}
               </ul>
@@ -69,6 +70,9 @@ const total = BUDGET.reduce((s, b) => s + b.usd, 0);
           </li>
         ))}
       </ul>
+      {PAYMENT_LINKS.custom && (
+        <p class="fine custom">Prefer another amount? <a class="text-link" href={PAYMENT_LINKS.custom} rel="noopener">Contribute any amount <Icon name="arrow" /></a></p>
+      )}
       <p class="fine">Totals add up: contributing more than once counts toward your level. Appearing in the Ambassadors Memorial is optional; without your consent we publish no name. Early-access builds are pre-releases with no warranty and may contain flaws, including security flaws. Do not run them on a production machine.</p>
     </div>
   </section>
@@ -111,6 +115,7 @@ const total = BUDGET.reduce((s, b) => s + b.usd, 0);
   .tier { gap: 14px; }
   .tier__price { font-size: 2.25rem; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
   .tier__price span { font-size: var(--fs-small); font-weight: 500; letter-spacing: 0; color: var(--text-3); }
+  .tier__brl { font-size: var(--fs-small); color: var(--text-3); margin-top: -6px; }
   .tier__perks { margin: 4px 0 0; padding-left: 1.1em; color: var(--text-2); font-size: var(--fs-small); }
   .tier__perks li + li { margin-top: 6px; }
   .tier__off { color: var(--text-3); border-color: var(--rule); cursor: not-allowed; }
