@@ -1,6 +1,6 @@
 # Índice de fontes primárias da F0
 
-> Atualizado em **2026-12-20**. **82 fontes lidas** (33 dos relatórios 01–06, 4 novas da NSA/CISA, 28 do relatório 09 e 17 do relatório 10). Cada fonte foi baixada em texto e lida (as da NSA, por imagem de página); guardamos o **resumo SHA-256 (16 primeiros caracteres)** do texto extraído para auditoria. **Não copiamos o conteúdo de terceiros para o repositório.** Fontes com bloqueio **não foram contornadas**: quando um site recusa acesso automatizado, a leitura passa a ser tarefa humana por navegador. Em 2026-12-20 abrimos as bloqueadas no **navegador do app**: cinco abriram normalmente; **uma** (UEFI) mostrou verificação anti-robô e **não** foi passada.
+> Atualizado em **2026-12-20**. **96 fontes lidas** (33 dos relatórios 01–06, 4 novas da NSA/CISA, 28 do relatório 09, 17 do relatório 10 e 14 do relatório 11). Cada fonte foi baixada em texto e lida (as da NSA, por imagem de página); guardamos o **resumo SHA-256 (16 primeiros caracteres)** do texto extraído para auditoria. **Não copiamos o conteúdo de terceiros para o repositório.** Fontes com bloqueio **não foram contornadas**: quando um site recusa acesso automatizado, a leitura passa a ser tarefa humana por navegador. Em 2026-12-20 abrimos as bloqueadas no **navegador do app**: cinco abriram normalmente; **uma** (UEFI) mostrou verificação anti-robô e **não** foi passada.
 
 ## Lidas
 
@@ -113,6 +113,28 @@ Baixados com `curl` (identificado como cliente de pesquisa) e convertidos em tex
 | CHERI, página do projeto (Cambridge CTSRD) | <https://www.cl.cam.ac.uk/research/security/ctsrd/cheri/> | lido | `2ec86009563900b2` |
 | AOSP, Verified Boot | <https://source.android.com/docs/security/features/verifiedboot> | lido (visão geral curta) | `d78ee98e07cf2842` |
 | Chromium OS, Verified Boot (documento de projeto) | <https://www.chromium.org/chromium-os/chromiumos-design-docs/verified-boot/> | em parte (até "Handling updates" e notas; **sem** a seção de chaves) | `1b5163f1b9dd8adb` |
+
+## Flatcar e Cloud Hypervisor, lidos em 2026-12-20 (relatório 11)
+
+Baixados com `curl` (identificado como cliente de pesquisa); **resumo SHA-256 (16)** do texto. O site de documentação do Flatcar entrega só o esqueleto da página sem executar JavaScript; por isso lemos o **Markdown de origem** publicado no repositório do site (`flatcar/flatcar-website`). "Em parte" = leitura só de trechos, conforme o relatório 11.
+
+| Fonte | URL | Estado | SHA-256 (16) |
+|---|---|---|---|
+| Flatcar, guia de endurecimento | <https://raw.githubusercontent.com/flatcar/flatcar-website/main/content/docs/latest/security/hardening/hardening-guide.md> | lido | `21ee503dd5b357d9` |
+| Flatcar, SELinux | <https://raw.githubusercontent.com/flatcar/flatcar-website/main/content/docs/latest/security/encryption/selinux.md> | lido | `c76aad35067ae10f` |
+| Flatcar, mecanismos de cadeia de suprimentos (SLSA) | <https://raw.githubusercontent.com/flatcar/flatcar-website/main/content/docs/latest/security/supply-chain.md> | em parte (tabela SLSA, notas, fundamentos, assinatura e verificação) | `5bf31f6f2e41cf3b` |
+| Flatcar, requisitos de computação confiável | <https://raw.githubusercontent.com/flatcar/flatcar-website/main/content/docs/latest/security/hardening/trusted-computing-hardware-requirements.md> | lido | `ad3bb1ea8bdbcd1e` |
+| Flatcar, série de aprendizado: imutabilidade, atualizações, rollback | <https://raw.githubusercontent.com/flatcar/flatcar-website/main/content/docs/latest/getting-started/learning-series/immutability-updates-rollbacks.md> | em parte | `bab5d1a8db6965a1` |
+| Flatcar, processo de inicialização | <https://raw.githubusercontent.com/flatcar/flatcar-website/main/content/docs/latest/fb-provision/ignition/boot-process.md> | lido | `9caa3bfa4fb58585` |
+| Flatcar, cifragem LUKS com TPM | <https://raw.githubusercontent.com/flatcar/flatcar-website/main/content/docs/latest/security/encryption/luks.md> | em parte (introdução e limitações) | `f3582225deea1c21` |
+| Flatcar, página inicial da documentação | <https://www.flatcar.org/docs/latest/> | usada só como mapa (não conta como leitura) | n/a |
+| Cloud Hypervisor, `README.md` | <https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/main/README.md> | em parte | `13841aa7cf01fbc8` |
+| Cloud Hypervisor, `SECURITY.md` | <https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/main/SECURITY.md> | lido | `b2c8c4ea7c6a4e0a` |
+| Cloud Hypervisor, modelo de ameaças | <https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/main/docs/threat-model.md> | lido | `a5308f3590744b7d` |
+| Cloud Hypervisor, filtragem `seccomp` | <https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/main/docs/seccomp.md> | lido | `0b6191f73d38e24d` |
+| Cloud Hypervisor, modelo de dispositivos | <https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/main/docs/device_model.md> | em parte (tabela e dispositivos legados) | `d56d378383167374` |
+| Cloud Hypervisor, VFIO | <https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/main/docs/vfio.md> | em parte (varredura por palavras-chave) | `70fb1a02fe0b16bb` |
+| Cloud Hypervisor, snapshot e restore | <https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/main/docs/snapshot_restore.md> | em parte (varredura por palavras-chave) | `f2dfd6261cfa1521` |
 
 ## Tentadas e **não lidas**
 

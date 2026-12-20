@@ -4,7 +4,7 @@
 
 ## Pergunta
 
-O relatório 09 deixou sete sistemas de referência sem leitura: Genode, Android/ChromeOS (boot verificado), Bottlerocket/Flatcar/Talos, Kata, Cloud Hypervisor, Guix e CHERI. Este relatório lê **sete frentes** em fonte primária: Bottlerocket, Talos, Kata, Guix, Genode, CHERI e o boot verificado (Android e ChromeOS). **Flatcar e Cloud Hypervisor ficam sem leitura** (ver "O que não foi lido").
+O relatório 09 deixou sete sistemas de referência sem leitura: Genode, Android/ChromeOS (boot verificado), Bottlerocket/Flatcar/Talos, Kata, Cloud Hypervisor, Guix e CHERI. Este relatório lê **sete frentes** em fonte primária: Bottlerocket, Talos, Kata, Guix, Genode, CHERI e o boot verificado (Android e ChromeOS). **Flatcar e Cloud Hypervisor** foram lidos depois, no [relatório 11](11-flatcar-e-cloud-hypervisor.md).
 
 O que muda no plano do AEGIS se levarmos a sério o que cada um **realmente** entrega e o que **admite não entregar**?
 
@@ -187,7 +187,7 @@ O que muda no plano do AEGIS se levarmos a sério o que cada um **realmente** en
 
 ## O que **não** foi lido
 
-- **Flatcar** e **Cloud Hypervisor**: sem leitura. Eles continuam na lista do relatório 09.
+- **Flatcar** e **Cloud Hypervisor**: lidos depois, no [relatório 11](11-flatcar-e-cloud-hypervisor.md).
 - **CHERI:** a especificação UCAM-CL-TR-987 (baixada, 20 mil linhas de texto) **não** foi lida; nenhum dado de desempenho. Não procuramos a situação comercial atual do Morello nem do CHERI-RISC-V.
 - **Talos:** além das páginas listadas, não lemos a documentação de **disco cifrado**, **Secure Boot** nem **extensões de sistema**; o índice `llms.txt` foi usado só como mapa.
 - **Kata:** arquitetura lida em parte; os documentos de **imagem e kernel do convidado** e o suporte a **computação confidencial** não foram lidos.
