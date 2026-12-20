@@ -23,7 +23,7 @@
 | Uso | Esquema proposto | Camada | Fase |
 |---|---|---|---|
 | Troca de chaves em TLS | X25519 + ML-KEM-768 (grupo híbrido) via OpenSSL 3.5 ou posterior | C0 | F2 |
-| Troca de chaves em SSH | Híbrido ML-KEM-768 + X25519 (**verificar** versão do OpenSSH incluída) | C0 | F2 |
+| Troca de chaves em SSH | Híbrido ML-KEM-768 + X25519 (`mlkem768x25519-sha256`, disponível por padrão no OpenSSH desde a 9.9; confirmado nas notas de versão) | C0 | F2 |
 | VPN e malha entre máquinas | WireGuard não é pós-quântico por si; avaliar Rosenpass ou equivalente para chave pré-compartilhada pós-quântica (**verificar** maturidade) | C0 | F5–F8 |
 | Assinatura de atualização | ML-DSA-65 + Ed25519 (composta), papéis separados (modelo TUF) | C0 | F2 |
 | Raiz de confiança de atualização e de imagem | SLH-DSA como raiz offline, mais o par acima | C0 | F2 |
@@ -34,7 +34,7 @@
 | Cifra do disco | AES-256 (XTS) em LUKS2 | C0 | F2 |
 | Selagem de chave ao boot medido | TPM2 (clássico; ver "Limites do TPM") | C0 | F2 |
 | Cofre de segredos | AES-256-GCM / ChaCha20-Poly1305; chaves de longa vida encapsuladas com ML-KEM + X25519 | C0 | F2–F3 |
-| Assinatura de commits e certificados locais | Composta ML-DSA + Ed25519; TLS híbrido | C6 | F5 |
+| Assinatura de commits e certificados locais | Avaliar a assinatura híbrida **do OpenSSH 10.6** (`ssh-mldsa44-ed25519`, ML-DSA-44) para commits via `gpg.format=ssh`; para chaves de vida longa, ML-DSA-65 ou superior; TLS híbrido | C6 | F5 |
 
 ## Cadeia de boot: o limite honesto
 
@@ -50,13 +50,13 @@ O firmware UEFI comum **ainda não** verifica assinaturas pós-quânticas. O Fó
 
 ## Kernel
 
-- Assinatura de módulos do kernel com ML-DSA: a **verificação** de ML-DSA entrou no Linux 7.0, com assinatura de módulos como primeiro uso; IMA e EVM ganham ML-DSA no 7.2, segundo relatos de imprensa especializada. **Verificar** nos fontes e na versão LTS escolhida; se o LTS escolhido for anterior, portamos o mínimo e declaramos a diferença.
+- Assinatura de módulos do kernel com ML-DSA: a documentação atual do kernel (7.4-rc7) lista ML-DSA-44, 65 e 87 como tipos de chave de assinatura de módulos (**nível A**, [f0/06](f0/06-pqc-linha-de-base.md)); a imprensa especializada relata a entrada no Linux 7.0 e IMA/EVM com ML-DSA no 7.2. **Verificar** a versão LTS escolhida; se o LTS escolhido for anterior, portamos o mínimo e declaramos a diferença.
 - A assinatura com ML-DSA em ferramentas do kernel depende da biblioteca criptográfica usada na assinatura (OpenSSL); **verificar** o que está disponível quando fecharmos a versão.
 - O critério de escolha de kernel na F1 inclui suporte PQC para módulos e IMA, ao lado de Landlock, eBPF e prazo de suporte longo.
 
 ## Limites do TPM
 
-Os TPMs de PCs de hoje não têm algoritmos pós-quânticos. A selagem de chave ao estado do boot depende da proteção do próprio TPM. Isso é aceitável para o que o TPM faz aqui (proteger a chave **no dispositivo**, contra quem tem o disco desligado), e **não** é vulnerável a "colher agora, decifrar depois", porque o segredo selado não trafega. Aplicamos AES-256 no disco. Se uma especificação PQC de TPM for publicada e chegar ao hardware (**verificar** nas publicações do TCG durante F1 e a cada portão), entra por ADR.
+A TCG publicou em março de 2026 o TPM 2.0 Library Spec v1.85 com ML-KEM e ML-DSA (comunicado citado em busca; **não lido** diretamente), mas **não sabemos se há TPMs de mercado que o implementem**: assumimos que os TPMs de PCs de hoje não têm algoritmos pós-quânticos. A selagem de chave ao estado do boot depende da proteção do próprio TPM. Isso é aceitável para o que o TPM faz aqui (proteger a chave **no dispositivo**, contra quem tem o disco desligado), e **não** é vulnerável a "colher agora, decifrar depois", porque o segredo selado não trafega. Aplicamos AES-256 no disco. Se uma especificação PQC de TPM for publicada e chegar ao hardware (**verificar** nas publicações do TCG durante F1 e a cada portão), entra por ADR.
 
 ## Identidade e certificados
 

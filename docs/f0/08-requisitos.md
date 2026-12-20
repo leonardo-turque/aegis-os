@@ -21,7 +21,7 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-C0-11 | Algoritmo pode ser trocado por atualização sem reescrever o sistema | T-17 | — | F2 | ST-CRY | P0 |
 | R-C0-12 | Passa em todos os vetores oficiais do NIST para os algoritmos usados | T-20 | — | F2 | ST-CRY | P0 |
 | R-C0-13 | Segredos nunca em texto puro no disco; cofre ligado ao TPM quando houver | T-01 T-13 | D04 | F2–F3 | ST-BOOT | P0 |
-| R-C0-14 | Snapshots de microVM e de projeto com segredos são cifrados e autenticados | T-14 | — | F3 | ST-TX | P1 |
+| R-C0-14 | Snapshots de microVM e de projeto com segredos são cifrados e **autenticados** (o CRC do Firecracker não basta) | T-14 | — | F3 | ST-TX | P1 |
 | R-C0-15 | Chaves de assinatura de atualização nunca ficam em disco sem proteção de hardware ou cifra | T-16 | — | F2 | Revisão + ST-UPD | P0 |
 | R-C0-16 | Há documentação de cerimônia, rotação e revogação de chaves; um ensaio de rotação de emergência é feito | T-16 T-17 | — | F2 | ST-CRY | P1 |
 
@@ -40,6 +40,8 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-C1-09 | Toolchains de Rust, Node, Python e Java funcionam confinadas sem o usuário tocar em segurança | — | D01 D08 | F3 | compatibilidade | P0 |
 | R-C1-10 | O modelo de capabilities é especificado em TLA+ com a propriedade "não há vazamento de autoridade" verificada | T-01 | — | F3 | verificação formal | P1 |
 | R-C1-11 | Segredos conhecidos do cofre e padrões comuns de credencial escritos em arquivo, log ou índice do git geram alerta ou bloqueio por política | T-23 | D17 | F4–F5 | ST-DEP | P2 |
+| R-C1-12 | O manifesto e demais arquivos do projeto são lidos e validados por auxiliar **já confinado**; `aegisd` não os interpreta fora da cápsula | T-26 | D01 | F3 | ST-DEP + fuzzing | P0 |
+| R-C1-13 | Cada clone de snapshot de microVM recebe novo estado de entropia e nova identidade; retomar o mesmo snapshot sem esse tratamento é impedido | T-27 | D16 | F3–F5 | ST-TX, ST-CRY | P1 |
 
 ## C2 — Estado transacional
 
@@ -107,14 +109,14 @@ Alvos numéricos com `[medir]` dependem da F1.
 | Camada | Requisitos |
 |---|---|
 | C0 | 16 |
-| C1 | 11 |
+| C1 | 13 |
 | C2 | 7 |
 | C3 | 7 |
 | C4 | 6 |
 | C5 | 8 |
 | C6 e transversais | 8 |
-| **Total** | **63** |
+| **Total** | **65** |
 
 ## Cobertura das ameaças
 
-Toda ameaça T-01 a T-25 tem ao menos um requisito. **T-05** (comportamento condicionado ao ambiente) e **T-06** (publicador legítimo comprometido) dependem, para detecção, só de R-C3-07, de prioridade P2: **lacuna conhecida**. O dano em T-06 é limitado pelas capabilities (C1), mas a detecção fica fraca. A atacar na F1, com o corpus de canários.
+Toda ameaça T-01 a T-27 tem ao menos um requisito. **T-05** (comportamento condicionado ao ambiente) e **T-06** (publicador legítimo comprometido) dependem, para detecção, só de R-C3-07, de prioridade P2: **lacuna conhecida**. O dano em T-06 é limitado pelas capabilities (C1), mas a detecção fica fraca. A atacar na F1, com o corpus de canários.

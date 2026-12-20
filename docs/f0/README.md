@@ -8,23 +8,24 @@
 
 | Critério do G0 | Estado | O que falta |
 |---|---|---|
-| Relatórios do estado da arte publicados (um por tema) | **Rascunho 1** de 6 relatórios | Leitura de fontes **primárias** (esta rodada usou resumos de busca); revisão por pares; temas sem relatório ainda (ver abaixo) |
-| Modelo de ameaças v1 publicado | **Rascunho 1** (25 ameaças, 9 adversários, 8 ativos) | Revisão externa |
+| Relatórios do estado da arte publicados (um por tema) | **Rascunho 2** de 6 relatórios, refeitos com **fontes primárias** (28 lidas; 6 bloqueadas ou indisponíveis, ver [fontes.md](fontes.md)) | Revisão por pares; temas sem relatório (ver abaixo); leitura das 6 fontes bloqueadas por navegador |
+| Modelo de ameaças v1 publicado | **Rascunho 1** (27 ameaças, 9 adversários, 8 ativos) | Revisão externa |
 | Pesquisa com desenvolvedores concluída e publicada, com personas | **Instrumentos prontos; coleta não iniciada** | Consentimento revisado pelo jurídico, piloto, recrutamento, 24 entrevistas e ≥ 200 respostas, análise |
-| Requisitos priorizados, cada um ligado a dor e a teste | **Rascunho 1** (63 requisitos; 25 de 25 ameaças cobertas) | Prioridades dependem da pesquisa |
+| Requisitos priorizados, cada um ligado a dor e a teste | **Rascunho 1** (65 requisitos; 27 de 27 ameaças cobertas) | Prioridades dependem da pesquisa |
 
 ## Entregas
 
 | Documento | Estado |
 |---|---|
-| [01 Evidências da dor: cadeia de suprimentos e segredos](01-cadeia-de-suprimentos-e-evidencias.md) | Rascunho 1 |
-| [02 Capabilities, confinamento e isolamento forte](02-capabilities-e-isolamento.md) | Rascunho 1 |
-| [03 Sistemas imutáveis, transações e sistema de build](03-sistemas-imutaveis-e-build.md) | Rascunho 1 |
-| [04 Proveniência e causalidade](04-proveniencia-e-causalidade.md) | Rascunho 1 |
-| [05 Agentes de IA (ameaças)](05-agentes-de-ia.md) | Rascunho 1 |
-| [06 PQC: linha de base](06-pqc-linha-de-base.md) | Rascunho 1 |
+| [01 Evidências da dor: cadeia de suprimentos e segredos](01-cadeia-de-suprimentos-e-evidencias.md) | Rascunho 2 (fontes primárias) |
+| [02 Capabilities, confinamento e isolamento forte](02-capabilities-e-isolamento.md) | Rascunho 2 (fontes primárias) |
+| [03 Sistemas imutáveis, transações e sistema de build](03-sistemas-imutaveis-e-build.md) | Rascunho 2 (fontes primárias) |
+| [04 Proveniência e causalidade](04-proveniencia-e-causalidade.md) | Rascunho 2 (fontes primárias) |
+| [05 Agentes de IA (ameaças)](05-agentes-de-ia.md) | Rascunho 2 (fontes primárias) |
+| [06 PQC: linha de base](06-pqc-linha-de-base.md) | Rascunho 2 (fontes primárias) |
 | [07 Modelo de ameaças v1](07-modelo-de-ameacas-v1.md) | Rascunho 1 |
 | [08 Catálogo de requisitos v1](08-requisitos.md) | Rascunho 1 |
+| [Índice de fontes primárias](fontes.md) | Novo |
 | [Pesquisa: plano](pesquisa/01-plano-da-pesquisa.md), [roteiro](pesquisa/02-roteiro-de-entrevista.md), [consentimento](pesquisa/03-consentimento.md), [questionário](pesquisa/04-questionario.md) | Prontos para piloto |
 
 ## Como ler os níveis de confiança
@@ -34,7 +35,9 @@
 - **C** conhecimento prévio, sem fonte nesta rodada.
 - **D** fonte que se declara não revisada.
 
-Nenhum relatório tem confiança **A** ainda. Esse é o próximo passo de estudo.
+- **X** tentamos a fonte primária e não conseguimos ler (bloqueio, página dinâmica). **Não** contornamos bloqueios.
+
+A partir do rascunho 2, os relatórios 01, 02, 04, 05 e 06 têm achados de nível **A**. Os sistemas de referência (Capsicum, Fuchsia, seL4, Qubes, gVisor, Nix, sistemas imutáveis) continuam em **C**.
 
 ## Lacunas de tema
 
@@ -56,9 +59,10 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 
 **Que posso fazer a seguir:**
 - [ ] Relatório "o que já existe": levantamento de ferramentas e sistemas que cobrem cada função D01–D18, com o que cobrem e o que não.
-- [ ] Ler fontes primárias e elevar a confiança dos relatórios 01 a 06.
-- [ ] Extrair técnicas dos relatórios de incidentes para o corpus da suíte ST-DEP.
-- [ ] Levantar prazos do CNSA 2.0 e a situação do TPM com PQC.
+- [x] Extrair técnicas dos relatórios de incidentes para o corpus da suíte ST-DEP (feito no relatório 01, falta implementar os testes na F3).
+- [ ] Abrir por navegador os 6 documentos bloqueados (UEFI whitepaper, NSA CNSA 2.0, TCG v1.85) e levantar prazos do CNSA 2.0.
+- [ ] Testar na prática se `ssh-keygen` do OpenSSH 10.6 assina com `ssh-mldsa44-ed25519`.
+- [ ] Ler os sistemas de referência (Capsicum, Fuchsia, seL4, Qubes, gVisor, Nix) em fonte primária.
 
 ## Registro de descobertas que mudam o plano
 
@@ -70,3 +74,13 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 | 2026-12-19 | Sem evidência de TPM com PQC e de CNSA 2.0 nesta rodada | Tarefas explícitas na F0/F1 |
 | 2026-12-19 | Escolha do LTS do kernel depende de suporte a ML-DSA em módulos (kernel ≥ 7.0) e a Landlock com rede (ABI ≥ 4) | Critério de decisão da F1 |
 | 2026-12-19 | Comparativo de build sugere Yocto melhor em proveniência nativa e Buildroot em simplicidade; evidência fraca | F1 inclui Nix/Guix como terceiro candidato de ferramenta de build |
+| 2026-12-20 | **Fontes primárias lidas.** Unit 42: pacotes trojanizados saíram **com proveniência SLSA válida** (jun/2026) | C1 antes de C3 é evidência, não só princípio; D11 foca build local |
+| 2026-12-20 | Workstation: o editor/agente carregando dependências automaticamente disparou o ataque | R-C1-02 (egress) e D02 valem também para ações automáticas de editor e agente; corpus ST-DEP item 8 |
+| 2026-12-20 | CVE-2026-12537 (Gemini CLI): RCE **antes do sandbox**, no lançador, via `.env` do projeto | Nova ameaça **T-26** e requisito **R-C1-12** (manifesto lido por auxiliar confinado) |
+| 2026-12-20 | CVE-2026-54316 (Claude Code): domínio pré-aprovado serviu de canal de exfiltração | Allowlist por host não é capability; capabilities estreitas com cota (relatório 05) |
+| 2026-12-20 | Firecracker: snapshot só tem CRC-64; clones do mesmo snapshot repetem entropia e tokens | T-14 ampliada, nova **T-27**, **R-C1-13**; D16 precisa de reseed |
+| 2026-12-20 | OpenSSH 10.6 traz assinatura híbrida PQ `ssh-mldsa44-ed25519` (ML-DSA-44) e ML-KEM+X25519 desde a 9.9 | D13 pode **integrar** em vez de inventar formato; parâmetro 44 vs 65 vira decisão do ADR de criptografia |
+| 2026-12-20 | NIST: FIPS 206 **ainda em desenvolvimento** (14/12/2026); HQC selecionado 11/03/2025, final em 2027 | Não planejar com FN-DSA como padrão publicado |
+| 2026-12-20 | Kernel atual documenta ML-DSA-44/65/87 em assinatura de módulos; TCG v1.85 (mar/2026) define ML-KEM e ML-DSA no TPM (comunicado não lido) | Critério de LTS: kernel com ML-DSA; investigar TPM com v1.85 |
+| 2026-12-20 | Números rumo corrigidos: SO survey (14,1 % diário / 30,9 % ao menos eventual; 81,4 % preocupados com segurança); Tetragon 1,68 %/2,46 % só para **rastreio de exec** | Orçamento ≤ 5 % continua hipótese; relatório 01 e 04 corrigidos |
+| 2026-12-20 | Não confirmados e **removidos** dos relatórios: "≈ 95 % reprodutível no Debian", "mais de 30 CVEs" do SoK, cenário de *issue* sem privilégio da nota da CSA | Evita repetir número sem fonte |

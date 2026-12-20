@@ -66,7 +66,7 @@ Suítes de teste referenciadas (detalhe em [14-plano-de-testes.md](../14-plano-d
 | T-11 | Agente edita seu orçamento, registro ou política | X3 X4 | A6 | Orçamento e registro fora da cápsula do agente | ST-AGT | — |
 | T-12 | Adulteração do kernel, initrd, cmdline ou raiz | X6 X7 | A4 | dm-verity, UKI assinada, cadeia dupla de boot (ver 13), TPM | ST-BOOT | Firmware comprometido (fora do escopo) |
 | T-13 | Roubo do dispositivo desligado | X6 | A1 A2 A3 | LUKS2 selado ao TPM e ao boot medido | ST-BOOT | Ataques físicos ao TPM (declarado) |
-| T-14 | Segredos em snapshots de microVM e de projeto | X6 X1 | A1 | Snapshots cifrados e autenticados; escopo do cofre | ST-TX | Snapshot em disco comprometido junto à chave |
+| T-14 | Segredos em snapshots de microVM e de projeto; snapshot adulterado (o Firecracker só confere CRC-64, não autenticidade) | X6 X1 | A1 | Snapshots cifrados **e autenticados** por nós; escopo do cofre | ST-TX | Snapshot em disco comprometido junto à chave |
 | T-15 | Atualização maliciosa, antiga (rebaixamento) ou truncada | X7 | A4 | Assinatura híbrida, papéis separados, versão monotônica; A/B | ST-UPD | Comprometimento simultâneo de chaves de papéis diferentes |
 | T-16 | Comprometimento da chave raiz de atualização | X7 X8 | A5 | Raiz offline com SLH-DSA + par híbrido; cerimônia; rotação | ST-UPD, ST-CRY | Erro humano na cerimônia |
 | T-17 | Quebra de um algoritmo (clássico ou PQC) | X8 | A5 A8 | Sempre híbrido; agilidade; rotação de emergência | ST-CRY | Quebra **simultânea** dos dois |
@@ -78,6 +78,8 @@ Suítes de teste referenciadas (detalhe em [14-plano-de-testes.md](../14-plano-d
 | T-23 | Atacante usa segredo vazado em arquivo, log ou commit | X1 X4 | A1 | D17 detecção; D04 evita a presença do segredo | ST-DEP | Padrões não reconhecidos |
 | T-24 | Telemetria ou relatório vaza dados do usuário | — | A7 | Desligada por padrão; inspecionável; anônima | Revisão de privacidade | — |
 | T-25 | Serviço de atualização ou de registro comprometido torna a máquina vulnerável a todos | X7 | A4 | Verificação no cliente (não confia no transporte); múltiplos espelhos; log de transparência | ST-UPD | — |
+| T-26 | Lançador do confinamento lê configuração hostil do projeto **antes** de confinar e executa código (caso CVE-2026-12537, fora do nosso produto) | X9 X1 | A1 A4 | Manifesto lido e validado por auxiliar **já confinado**, superfície mínima, Rust, fuzzing; `aegisd` nunca interpreta arquivo do projeto fora da cápsula | ST-DEP, fuzzing do parser | Bug no próprio auxiliar |
+| T-27 | Clones retomados do mesmo snapshot de microVM repetem entropia, identificadores e tokens | X1 X5 | A1 A5 | Reseed de entropia e regeneração de identidade a cada clone; um snapshot só é retomado uma vez sem esse tratamento | ST-TX, ST-CRY | Estado único esquecido por software de terceiros |
 
 ## 5. Fora do escopo (declarado)
 
