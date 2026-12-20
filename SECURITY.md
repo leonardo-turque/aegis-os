@@ -1,6 +1,6 @@
 # Política de segurança
 
-Ainda não há versão lançada do Cloister; esta política vale para o repositório, os documentos, o site e qualquer código que venha a existir.
+Ainda não há versão lançada do Oriel; esta política vale para o repositório, os documentos, o site e qualquer código que venha a existir.
 
 ## Como reportar
 

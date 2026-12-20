@@ -1,5 +1,5 @@
 // Gera um certificado de doador em SVG.
-// Uso: node scripts/certificate.mjs --name "Nome" --tier "Early Access" [--id CLOISTER-XXXX] [--date 2027-01-31] [--out out/]
+// Uso: node scripts/certificate.mjs --name "Nome" --tier "Early Access" [--id ORIEL-XXXX] [--date 2027-01-31] [--out out/]
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
@@ -13,7 +13,7 @@ if (!name || !tier) {
   console.error('Uso: node scripts/certificate.mjs --name "Nome" --tier "Donor|Early Access|Ambassador|Founding Ambassador" [--id ID] [--date AAAA-MM-DD] [--out pasta]');
   process.exit(1);
 }
-const id = args.id ?? `CLOISTER-${randomBytes(5).toString('hex').toUpperCase()}`;
+const id = args.id ?? `ORIEL-${randomBytes(5).toString('hex').toUpperCase()}`;
 const date = args.date ?? new Date().toISOString().slice(0, 10);
 const out = args.out ?? 'out';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
@@ -24,11 +24,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1131" wid
   <rect width="1600" height="1131" fill="#F2F2F2"/>
   <rect x="48" y="48" width="1504" height="1035" fill="none" stroke="#202830" stroke-width="2"/>
   <g transform="translate(120 120) scale(0.12)" fill="#202830" fill-rule="evenodd"><path d="${MARK}"/></g>
-  <text x="215" y="178" font-size="30" font-weight="650" letter-spacing="6" fill="#202830">Cloister</text>
+  <text x="215" y="178" font-size="30" font-weight="650" letter-spacing="6" fill="#202830">Oriel</text>
   <text x="120" y="400" font-size="26" font-weight="600" letter-spacing="4" fill="#63696e">CERTIFICATE OF SUPPORT</text>
   <text x="120" y="500" font-size="30" fill="#202830">This certifies that</text>
   <text x="120" y="620" font-size="84" font-weight="600" letter-spacing="-2" fill="#202830">${esc(name)}</text>
-  <text x="120" y="710" font-size="30" fill="#202830">supported the development of Cloister as</text>
+  <text x="120" y="710" font-size="30" fill="#202830">supported the development of Oriel as</text>
   <text x="120" y="790" font-size="48" font-weight="600" fill="#202830">${esc(tier)}</text>
   <line x1="120" y1="900" x2="1480" y2="900" stroke="#b3b5b8" stroke-width="1"/>
   <text x="120" y="960" font-size="22" fill="#555b61">Date</text>

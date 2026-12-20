@@ -1,6 +1,6 @@
 # Ponto de partida
 
-Honestidade primeiro: **hoje não existe uma distro Cloister.** O projeto se chamava AEGIS OS até 2026-12-19 (ver [ADR-001](adr/001-nome.md)). Existe um protótipo do Sprint 0 (até 2026-12-15) feito sobre o Fedora Silverblue, que serviu para aprender e que agora é tratado como **descartável**.
+Honestidade primeiro: **hoje não existe uma distro Oriel.** O projeto se chamava AEGIS OS até 2026-12-19 (e, por um dia, Cloister) (ver [ADR-001](adr/001-nome.md)). Existe um protótipo do Sprint 0 (até 2026-12-15) feito sobre o Fedora Silverblue, que serviu para aprender e que agora é tratado como **descartável**.
 
 ## O que o Sprint 0 provou (em VM, não em PC físico)
 
@@ -16,7 +16,7 @@ Honestidade primeiro: **hoje não existe uma distro Cloister.** O projeto se cha
 - Distro própria, mídia de instalação própria, interface gráfica.
 - Teste em PC físico.
 - Modelo de capabilities, camada transacional, proveniência, causalidade, agentes.
-- O nome antigo (AEGIS OS) colidia com projetos existentes; foi trocado por Cloister. Ver [ADR-001](adr/001-nome.md).
+- O nome antigo (AEGIS OS) colidia com projetos existentes; foi trocado por Oriel. Ver [ADR-001](adr/001-nome.md).
 
 ## O que reaproveitamos e o que descartamos
 

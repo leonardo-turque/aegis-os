@@ -11,7 +11,7 @@ Estas são **estimativas de planejamento**, revisadas ao final de cada marco e p
 | **M0 Fundação** | 0–3 | jan–mar 2027 | Repositório público e documentos. ADRs fundadores. Spike do sistema de build decidido. Primeira imagem própria iniciando em VM (UEFI, Secure Boot, vTPM) com teste automatizado. Especificação formal inicial das capabilities. |
 | **M1 Pedra Fundamental** | 3–12 | abr–dez 2027 | ISO inicializável e instalador. Camadas C0, C1 e C2 funcionando: processos sem autoridade ambiente, snapshots e rollback por projeto, boot medido com disco selado, atualização assinada A/B, criptografia híbrida PQC em identidade e assinatura. **Demonstração pública:** `npm install` malicioso de teste falha em ler segredos e um agente de teste tem o trabalho desfeito com um comando. |
 | **M2 Alfa** | 12–18 | jan–jun 2028 | C3 (proveniência, build reprodutível por terceiros), C4 (registro e consulta; replay de processo único), C5 (agentes como principais). Programa fechado com 50 testadores. Teste em hardware real (conjunto declarado). Início da auditoria externa. |
-| **M3 Beta público** | 18–24 | jul–dez 2028 | Cloister Center e integração com editores. Matriz de hardware suportado. Auditoria externa concluída e **publicada**. Programa de recompensa aberto. Documentação completa. |
+| **M3 Beta público** | 18–24 | jul–dez 2028 | Oriel Center e integração com editores. Matriz de hardware suportado. Auditoria externa concluída e **publicada**. Programa de recompensa aberto. Documentação completa. |
 | **1.0** | ~30–36 | 2029 | Condicionado ao resultado da auditoria, ao uso diário do time por 6 meses e ao financiamento. Avaliação formal sobre núcleo/hipervisor de confiança menor. |
 
 ## Dependências entre marcos

@@ -10,7 +10,7 @@
 | **Garantias de capabilities sobre Linux são limitadas** pela superfície do kernel | Falsa sensação de segurança | Dizer isso; microVM para código não confiável; reavaliar núcleo no M3 |
 | **PQC é jovem** | Algoritmo quebrado no futuro | Sempre híbrido, agilidade de algoritmo, revisão externa |
 | **Transações não desfazem efeitos externos** | Expectativa errada | Rede é capability; efeitos externos são bloqueados por padrão e registrados |
-| **Nome pode colidir com outros projetos** | Confusão e risco de marca | Nome já trocado de AEGIS OS para Cloister (ADR-001). Busca de marca formal antes do lançamento público |
+| **Nome pode colidir com outros projetos** | Confusão e risco de marca | Nome já trocado de AEGIS OS para Oriel (ADR-001). Busca de marca formal antes do lançamento público |
 | **Questões legais de arrecadação** | Bloqueio de doações, problema fiscal | Parecer jurídico antes de abrir doações |
 | **Dependência de uma pessoa** | Fator ônibus = 1 | Documentação, governança aberta, contribuidores no Discord e GitHub |
 | **Hardware** (TPM, firmware) varia muito | Boot medido instável em PCs reais | Matriz de hardware pequena e declarada; teste em máquinas físicas já no M1 |
@@ -19,7 +19,7 @@
 
 | # | Decisão | Quando | Dono |
 |---|---|---|---|
-| D1 | ~~Nome definitivo~~ Decidido: Cloister (ADR-001). Resta a busca formal de marca | Antes do lançamento público | Fundador |
+| D1 | ~~Nome definitivo~~ Decidido: Oriel (ADR-001). Resta a busca formal de marca | Antes do lançamento público | Fundador |
 | D2 | Sistema de build (Yocto/OE, Buildroot ou próprio) | M0, semana 6 | Engenharia |
 | D3 | Entidade que recebe os recursos | Antes de abrir doações | Fundador + jurídico |
 | D4 | Parâmetros finais de criptografia | M0 | Engenharia + revisor externo |
@@ -30,7 +30,7 @@
 ## Registro de decisões já tomadas
 
 - Base: **distro própria sobre o kernel Linux**, não derivada de outra distro (2026-12-19).
-- Marca visual: Caedral (tinta `#202830`, papel `#F2F2F2`). Nome do produto: **Cloister** (antes AEGIS OS), domínio `cloister.caedral.com`, ver ADR-001.
+- Marca visual: Caedral (tinta `#202830`, papel `#F2F2F2`). Nome do produto: **Oriel** (antes AEGIS OS e Cloister), domínio `oriel.caedral.com`, ver ADR-001.
 - Licença: Apache-2.0.
 - Meta de financiamento: US$ 500.000, uso exclusivo no projeto.
 - Canal de comunidade: Discord.

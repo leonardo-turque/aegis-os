@@ -4,7 +4,7 @@
 
 ## Meta
 
-**US$ 500.000**, destinados **exclusivamente** ao desenvolvimento e ao investimento no projeto Cloister.
+**US$ 500.000**, destinados **exclusivamente** ao desenvolvimento e ao investimento no projeto Oriel.
 
 ## Orçamento estimado (24 meses)
 
