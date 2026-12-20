@@ -159,24 +159,24 @@ Este relatório também sustenta a afirmação de [12-funcoes-exclusivas.md](../
 
 ## Correção em documento anterior
 
-O [relatório 03](03-sistemas-imutaveis-e-build.md) dizia que o store do Nix é "endereçado por conteúdo". O manual diz que o **padrão** é endereçamento por **entrada** (hash do grafo de construção); o endereçamento por conteúdo é uma **alternativa** (e o "build trace" é experimental). Corrigido no 03; R-C2-07 fica sujeito à Proposta P-7.
+O [relatório 03](03-sistemas-imutaveis-e-build.md) dizia que o store do Nix é "endereçado por conteúdo". O manual diz que o **padrão** é endereçamento por **entrada** (hash do grafo de construção); o endereçamento por conteúdo é uma **alternativa** (e o "build trace" é experimental). Corrigido no 03; R-C2-07 passou a depender de R-C2-08 (proposta P-7, aprovada).
 
 ## O que isto diz sobre "o novo é a integração"
 
 - **Cada peça de base existe**: capabilities por processo (Capsicum), manifesto declarativo (Fuchsia), ambiente exato (Nix), raiz imutável (OSTree/dm-verity), VM descartável e segredo separado (Qubes), sandbox intermediário (gVisor).
 - **O que nenhum entrega junto**, segundo o que lemos: confinamento **por projeto** de processos **comuns** (npm, cargo, pip) sem adaptá-los, **no Linux**, com segredo injetado só na saída, desfazer o projeto inteiro e agente como principal. Esta frase é **hipótese forte, não conclusão**: só foi testada contra **sete** sistemas; o relatório "o que já existe" precisa varrer mais (Flatpak, Bubblewrap, Firejail, Dev Containers e Codespaces, entre outros, **todos fora deste relatório**).
 
-## Propostas (candidatas a requisito; **ainda fora do catálogo** [08](08-requisitos.md))
+## Propostas (**aprovadas em 2026-12-20** e incorporadas ao [catálogo 08](08-requisitos.md))
 
-| # | Proposta | Origem | Liga a |
+| # | Proposta | Origem | Virou |
 |---|---|---|---|
-| P-1 | Cada afirmação de segurança publicada vem com a **lista de premissas** (o que ela assume: hardware, kernel, firmware, DMA, canais de tempo), como no seL4 | seL4 | R-X-04, doc 14 |
-| P-2 | Negação por política é **distinguível** de falha comum (código de erro/rastro próprio) e há **modo de depuração** que mostra a causa | Capsicum | R-C1-08, R-C1-09 |
-| P-3 | Delegação **nunca amplia**: o fork de agente ou de processo tem capabilities **⊆** as do pai; testada e provada no modelo TLA+ | Fuchsia | R-C1-10, R-C5-05 |
-| P-4 | Spike na F1: comparar **Landlock/seccomp**, **gVisor** e **Firecracker** com a nossa suíte de ferramentas (compilar, testar, `docker`/`KVM`, `io_uring`) para definir se existe um nível intermediário | gVisor | R-C1-06 |
-| P-5 | (Já coberto) Segredo fora de quem o usa: Split GPG confirma R-C1-04; sem nova exigência | Qubes | R-C1-04 |
-| P-6 | Política de corrupção do dm-verity: **reiniciar/panic**, nunca só registrar; e teste "trocar o resumo da raiz impede o boot" | dm-verity | R-C0-02, R-C0-03 |
-| P-7 | Decidir entre hash de **entrada** e de **conteúdo** em R-C2-07 e não depender do "build trace" experimental | Nix | R-C2-07, R-C3-03 |
+| P-1 | Cada afirmação de segurança publicada vem com a **lista de premissas** (o que ela assume: hardware, kernel, firmware, DMA, canais de tempo), como no seL4 | seL4 | R-X-06 |
+| P-2 | Negação por política é **distinguível** de falha comum (código de erro/rastro próprio) e há **modo de depuração** que mostra a causa | Capsicum | R-C1-14 |
+| P-3 | Delegação **nunca amplia**: o fork de agente ou de processo tem capabilities **⊆** as do pai; testada e provada no modelo TLA+ | Fuchsia | R-C1-15 |
+| P-4 | Spike na F1: comparar **Landlock/seccomp**, **gVisor** e **Firecracker** com a nossa suíte de ferramentas (compilar, testar, `docker`/`KVM`, `io_uring`) para definir se existe um nível intermediário | gVisor | R-C1-16 |
+| P-5 | (Já coberto) Segredo fora de quem o usa: Split GPG confirma R-C1-04; sem nova exigência | Qubes | sem requisito novo (R-C1-04) |
+| P-6 | Política de corrupção do dm-verity: **reiniciar/panic**, nunca só registrar; e teste "trocar o resumo da raiz impede o boot" | dm-verity | R-C0-17 |
+| P-7 | Decidir entre hash de **entrada** e de **conteúdo** em R-C2-07 e não depender do "build trace" experimental | Nix | R-C2-08 |
 
 ## O que **não** foi lido
 
@@ -189,4 +189,4 @@ O [relatório 03](03-sistemas-imutaveis-e-build.md) dizia que o store do Nix é 
 - [ ] Relatório "o que já existe" por função D01–D18 (inclui as ferramentas acima).
 - [ ] Ler FAQ e configurações verificadas do seL4; verificação de assinatura do OSTree/bootc; composefs.
 - [ ] Spike P-4 (F1) com métricas e a suíte de ferramentas.
-- [ ] Revisão por pares destas propostas antes de entrarem no catálogo.
+- [ ] Revisão por pares dos 6 requisitos novos (aprovados pelo responsável, **ainda sem revisão externa**).

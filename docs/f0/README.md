@@ -11,7 +11,7 @@
 | Relatórios do estado da arte publicados (um por tema) | **Rascunho 2** de 6 relatórios (mais o 09, rascunho 1), refeitos com **fontes primárias** (58 lidas, 25 delas do relatório 09; 2 sem leitura: UEFI atrás de verificação anti-robô e rascunho do FIPS 206 que não existe, ver [fontes.md](fontes.md)) | Revisão por pares; temas sem relatório (ver abaixo); alguém baixar o whitepaper do UEFI |
 | Modelo de ameaças v1 publicado | **Rascunho 1** (27 ameaças, 9 adversários, 8 ativos) | Revisão externa |
 | Pesquisa com desenvolvedores concluída e publicada, com personas | **Instrumentos prontos; coleta não iniciada** | Consentimento revisado pelo jurídico, piloto, recrutamento, 24 entrevistas e ≥ 200 respostas, análise |
-| Requisitos priorizados, cada um ligado a dor e a teste | **Rascunho 1** (65 requisitos; 27 de 27 ameaças cobertas) | Prioridades dependem da pesquisa |
+| Requisitos priorizados, cada um ligado a dor e a teste | **Rascunho 1** (71 requisitos; 27 de 27 ameaças cobertas) | Prioridades dependem da pesquisa |
 
 ## Entregas
 
@@ -91,4 +91,5 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 | 2026-12-20 | **NSA CNSA 2.0 lida:** novas aquisições NSS exigem em 1º/jan/2027; retirada do que não suporta em 31/dez/2030; obrigatório em 31/dez/2031 (datas lidas por imagem) | Relógio externo para o roteiro PQC; F6/F7 (2028) não podem chegar sem PQC |
 | 2026-12-20 | **NSA não exige híbrido**; diz que híbrido pode ser até mais fraco que os componentes; conjunto CNSA 2.0 usa ML-KEM-1024 | ADR de criptografia com **dois perfis** (híbrido padrão; CNSA 2.0 sem híbrido); ML-KEM-768 não é CNSA 2.0 |
 | 2026-12-20 | **Experimento E1:** OpenSSH 10.6p2 assina, verifica, emite certificado de CA, assina commit do git e faz login ssh com `ssh-mldsa44-ed25519` (14/14); custo é tamanho (assinatura 5,4 KB, commit ≈ 11×) | D13 integra o `ssh-keygen`; decisão de quais ramos assinar entra no ADR |
-| 2026-12-20 | **Sistemas de referência lidos (relatório 09).** Qubes declara que **não** isola dentro do mesmo domínio; gVisor diz que filtros de kernel deixam a carga "a uma chamada" do host; seL4 publica **lista de premissas**; Capsicum/Fuchsia: modelo existe, custo é adaptar o programa; dm-verity exige que o resumo da raiz seja confiável por fora | 7 propostas (P-1 a P-7) **fora do catálogo** até revisão; spike P-4 na F1; **correção** no relatório 03 (store do Nix é por entrada, não por conteúdo) |
+| 2026-12-20 | **Sistemas de referência lidos (relatório 09).** Qubes declara que **não** isola dentro do mesmo domínio; gVisor diz que filtros de kernel deixam a carga "a uma chamada" do host; seL4 publica **lista de premissas**; Capsicum/Fuchsia: modelo existe, custo é adaptar o programa; dm-verity exige que o resumo da raiz seja confiável por fora | 7 propostas (P-1 a P-7), **aprovadas** e viradas em 6 requisitos (catálogo: 71); spike R-C1-16 na F1; **correção** no relatório 03 (store do Nix é por entrada, não por conteúdo) |
+| 2026-12-20 | Propostas do relatório 09 **aprovadas** pelo responsável | R-C0-17, R-C1-14, R-C1-15, R-C1-16, R-C2-08, R-X-06 no catálogo (65 → 71); ainda sem revisão externa |

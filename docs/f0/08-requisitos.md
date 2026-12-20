@@ -4,6 +4,8 @@
 
 Alvos numéricos com `[medir]` dependem da F1.
 
+> **Revisão 2026-12-20:** acrescentados R-C0-17, R-C1-14, R-C1-15, R-C1-16, R-C2-08 e R-X-06, aprovados pelo responsável do projeto a partir das propostas P-1 a P-7 do [relatório 09](09-sistemas-de-referencia.md) (P-5 não gerou requisito novo: já coberto por R-C1-04). Total: 71.
+
 ## C0 — Fundação
 
 | ID | Requisito | Ameaça | Função | Fase | Teste | Prior. |
@@ -24,6 +26,7 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-C0-14 | Snapshots de microVM e de projeto com segredos são cifrados e **autenticados** (o CRC do Firecracker não basta) | T-14 | — | F3 | ST-TX | P1 |
 | R-C0-15 | Chaves de assinatura de atualização nunca ficam em disco sem proteção de hardware ou cifra | T-16 | — | F2 | Revisão + ST-UPD | P0 |
 | R-C0-16 | Há documentação de cerimônia, rotação e revogação de chaves; um ensaio de rotação de emergência é feito | T-16 T-17 | — | F2 | ST-CRY | P1 |
+| R-C0-17 | O dm-verity está configurado para **reiniciar ou travar** ao detectar corrupção (nunca só registrar); o resumo da raiz vem do boot assinado e medido, e **trocar o resumo** impede o boot | T-12 | — | F2 | ST-BOOT | P0 |
 
 ## C1 — Autoridade
 
@@ -42,6 +45,9 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-C1-11 | Segredos conhecidos do cofre e padrões comuns de credencial escritos em arquivo, log ou índice do git geram alerta ou bloqueio por política | T-23 | D17 | F4–F5 | ST-DEP | P2 |
 | R-C1-12 | O manifesto e demais arquivos do projeto são lidos e validados por auxiliar **já confinado**; `aegisd` não os interpreta fora da cápsula | T-26 | D01 | F3 | ST-DEP + fuzzing | P0 |
 | R-C1-13 | Cada clone de snapshot de microVM recebe novo estado de entropia e nova identidade; retomar o mesmo snapshot sem esse tratamento é impedido | T-27 | D16 | F3–F5 | ST-TX, ST-CRY | P1 |
+| R-C1-14 | Negação por política é **distinguível** de falha comum (código de erro e rastro próprios) e há modo de depuração que mostra qual concessão faltou e como pedi-la | — | D01 D06 | F3 | ST-DEP + usabilidade | P1 |
+| R-C1-15 | Delegação **nunca amplia**: as capabilities de um processo ou fork de agente são **subconjunto** das de quem o criou; propriedade incluída no modelo TLA+ de R-C1-10 e testada | T-08 T-09 T-11 | D01 D09 | F3–F4 | ST-AGT + verificação formal | P0 |
+| R-C1-16 | A suíte de ferramentas (compilar, testar, `docker`/KVM, `io_uring`) é medida em Landlock/seccomp, gVisor e Firecracker; **compatibilidade e custo** são publicados e fundamentam a decisão sobre um nível intermediário de isolamento | T-04 | D02 D16 | F1 | compatibilidade + desempenho | P1 |
 
 ## C2 — Estado transacional
 
@@ -54,6 +60,7 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-C2-05 | Snapshot de projeto de 1 GB em menos de `[medir]` | — | D05 | F3 | desempenho | P1 |
 | R-C2-06 | O sistema avisa que efeitos externos não se desfazem e os bloqueia por padrão | T-10 | D05 | F3 | ST-AGT | P0 |
 | R-C2-07 | Ambiente do projeto é montado a partir de store endereçado por conteúdo; dois PCs obtêm o mesmo hash | — | D08 | F3 | ST-REP | P1 |
+| R-C2-08 | Todo hash de ambiente informa seu **tipo** (de entrada ou de conteúdo); a promessa "mesmo hash em dois PCs" (R-C2-07) só é feita para hash **de conteúdo** reproduzido em teste; o registro de proveniência não depende de recursos experimentais da ferramenta de build | T-22 | D08 | F2–F3 | ST-REP | P1 |
 
 ## C3 — Proveniência
 
@@ -103,19 +110,20 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-X-03 | Matriz de hardware declarada e testada semanalmente | — | — | F4 | hardware | P0 |
 | R-X-04 | Auditoria externa de segurança e de criptografia publicada na íntegra | todas | — | F6 | auditoria | P0 |
 | R-X-05 | Programa de recompensa e política de resposta a incidentes com prazos públicos | todas | — | F7 | processo | P1 |
+| R-X-06 | Toda afirmação de segurança publicada (documento, relatório de portão, auditoria) traz a **lista de premissas** (hardware, firmware, kernel, DMA, canais de tempo) e o que está **fora** do escopo | todas | — | F1 em diante | revisão de documento | P1 |
 
 ## Totais (v1)
 
 | Camada | Requisitos |
 |---|---|
-| C0 | 16 |
-| C1 | 13 |
-| C2 | 7 |
+| C0 | 17 |
+| C1 | 16 |
+| C2 | 8 |
 | C3 | 7 |
 | C4 | 6 |
 | C5 | 8 |
-| C6 e transversais | 8 |
-| **Total** | **65** |
+| C6 e transversais | 9 |
+| **Total** | **71** |
 
 ## Cobertura das ameaças
 
