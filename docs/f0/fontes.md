@@ -62,6 +62,9 @@ Baixados com `curl` (identificado como cliente de pesquisa) e convertidos em tex
 | seL4, Verification | <https://sel4.systems/Verification/> | lido | `1ce2b0d8871eb27a` |
 | seL4, Proofs | <https://sel4.systems/Verification/proofs.html> | lido, exceto o fim | `489175e8226e316a` |
 | seL4, Assumptions | <https://sel4.systems/Verification/assumptions.html> | lido | `35f8a9faeccc01a3` |
+| seL4, FAQ | <https://sel4.systems/About/FAQ.html> | lido (até a parte de IPC) | `eaff575b9babc4a7` |
+| seL4, Verified Configurations | <https://docs.sel4.systems/projects/sel4/verified-configurations.html> | lido | `b551013b3463bb73` |
+| seL4, What the Proof Implies | <https://sel4.systems/Verification/implications.html> | lido | `3e5b38f6379f6913` |
 | Qubes, Introduction | <https://doc.qubes-os.org/en/latest/introduction/intro.html> | lido | `83e4dbf30d5cf9ae` |
 | Qubes, Architecture | <https://doc.qubes-os.org/en/latest/developer/system/architecture.html> | lido | `7f0b60d39c72da72` |
 | Qubes, Security design goals | <https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html> | lido | `e1327efa2073be0f` |

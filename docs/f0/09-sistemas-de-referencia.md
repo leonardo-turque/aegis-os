@@ -53,7 +53,7 @@ Este relatório também sustenta a afirmação de [12-funcoes-exclusivas.md](../
 
 ## 3. seL4 — nível A
 
-**Fontes:** páginas "Verification", "Proofs" e "What the Proofs Assume" em sel4.systems. (O fim da página "Proofs" não foi lido.)
+**Fontes:** páginas "Verification", "Proofs", "What the Proofs Assume", "What the Proof Implies" e o **FAQ** em sel4.systems, e "Verified Configurations" em docs.sel4.systems. (O fim da página "Proofs" não foi lido; do FAQ lemos tudo até a parte de IPC, o resto é detalhe de API.)
 
 | Fato | Detalhe |
 |---|---|
@@ -62,12 +62,25 @@ Este relatório também sustenta a afirmação de [12-funcoes-exclusivas.md](../
 | **Premissas declaradas** | ~340 linhas de assembly ARM; **hardware** correto e sem adulteração; gestão de cache/TLB; **código de boot** (~1 200 linhas fora); memória virtual (**não** provada a partir de primeiros princípios; "há que confiar em nós"); **DMA** (drivers de dispositivos com DMA têm de ser verificados); **canais laterais** (a prova de confidencialidade cobre canais de armazenamento no kernel, **não** canais de tempo) |
 | "Quando usado corretamente" | As provas exigem **configuração correta**: p.ex. integridade vale se componentes isolados não recebem escrita um no outro; confidencialidade vale **entre domínios do escalonador**, não entre threads quaisquer. O capDL descreve **estaticamente** a configuração de capabilities e um inicializador a aplica no boot |
 | Testes continuam | Mesmo com provas, mantêm testes de desempenho e funcionais (para premissas, configurações não verificadas) |
+| **O que está provado em cada plataforma (FAQ + página de configurações)** | **AArch32 (`ARM`)**: o conjunto completo (C, binário, integridade e disponibilidade, confidencialidade, inicializador capDL). **AArch64** e **RISC-V 64**: correção funcional do C + integridade/disponibilidade + confidencialidade. **x86-64 (`X64`, plataforma PC99)**: **só correção funcional do C, sem caminho rápido e sem modo hipervisor/VT-x**; nenhuma prova de integridade ou confidencialidade listada. Modo hipervisor ARM (`ARM_HYP`): só C. Prova de multicore e do modo de tempo real (MCS): **em andamento** |
+| Discrepância entre as páginas | O FAQ diz que RISC-V 64 tem prova até o **binário**; a página de configurações lista para RISC-V 64 só C + segurança (sem "binary correctness"). **Não resolvemos** qual está atualizada |
+| **Fora de toda configuração verificada** | Tradução de endereço de dispositivos (**IOMMU/System MMU**), interfaces de depuração e a **partida (boot)**. O FAQ: a prova assume **DMA desligado**; configurações com VT-d/SMMU existem, mas **não verificadas** |
+| Tamanho | Núcleo verificado: ~10 000 linhas (RISC-V 64, abr/2025), 12 100 (AArch32), 16 000 (x64); imagem do kernel de ~66 KiB (RISC-V) a ~162 KiB (AArch64). Afirmação do **próprio projeto** de ser o microkernel mais rápido em IPC "por fator de 2 a 10" (**não verificada por nós**) |
+| Manutenção | As provas são **atualizadas a cada pull request** aceito (não é fotografia de uma versão) |
+| Cobertura da prova | Todo código do kernel (na configuração) tem **prova**, ou **premissa explícita** (interface de máquina e código de boot), ou **nunca é chamado**: se faltar algo, a prova falha |
+| Rodar Linux | Possível **dentro de uma VM** sobre o seL4 (Arm e x86 com VT-x, EPT e HPET com MSI); o FAQ avisa que construir um sistema do zero num microkernel exige drivers, sistema de arquivos e rede e "**há muito mais trabalho de infraestrutura do que numa distribuição Linux**" |
+| Resposta direta do FAQ | "Se eu rodo seL4, meu sistema é seguro? **Não automaticamente.** Um kernel, verificado ou não, não torna o sistema seguro" |
+| Integridade e código legado | Com a propriedade de integridade, dá para rodar **grandes bases de código não confiáveis** e ainda ter provas sobre o sistema, **se configurado corretamente**: o exemplo é um *bug* no driver de áudio não afetar os componentes críticos |
 
 **Lição para o AEGIS (nossa):**
 1. Somos **Linux**: **não há prova** de nada disso. O que podemos copiar é o **método de honestidade**: uma **lista pública e exaustiva de premissas** ("o que nossa promessa assume") ao lado de cada afirmação de segurança. Proposta P-1.
 2. A parte difícil que o seL4 admite é **configurar corretamente** (isolar não basta). O nosso `aegisd` + manifesto é esse papel; vale testar **configurações erradas** como teste de segurança (ST-DEP).
 3. DMA e canais de tempo ficam **fora** em seL4 e **fora** em nós; dizer isso aos usuários.
 4. "Infalível não existe" (que já dissemos) tem agora fonte: até o kernel mais verificado do mundo declara premissas.
+5. **A prova não chega ao nosso alvo.** O AEGIS é **x86-64 primeiro** (ADR 010). No x86-64 o seL4 só tem a prova funcional do C: **sem prova de segurança e sem modo hipervisor verificado**. Usar seL4 como base **não nos daria** "provado seguro" no PC do desenvolvedor, e o FAQ confirma o custo de infraestrutura contra uma distribuição Linux. Isso **reforça a decisão de partir do Linux** e **proíbe** associar o nome seL4 a qualquer promessa nossa.
+6. **A afirmação de segurança é por configuração.** O seL4 não diz "o seL4 é seguro", diz "**esta configuração** (arquitetura, plataforma, opções) tem **estas propriedades**". Para o AEGIS, o análogo é afirmar por **combinação de hardware, kernel e perfil** (liga à matriz de hardware R-X-03). **Refinamento sugerido para R-X-06** (não aplicado: o requisito foi aprovado como está): a lista de premissas também deve dizer **para qual configuração** vale.
+7. **Lacuna encontrada no nosso modelo de ameaças.** O seL4 e o Qubes tratam **DMA e dispositivos** (Thunderbolt, USB, placas) como premissa ou como VM isolada; o nosso [modelo de ameaças](07-modelo-de-ameacas-v1.md) **não tem nenhuma ameaça** de periférico malicioso com o computador **ligado** (só T-13, dispositivo roubado **desligado**). Candidata: **T-28**, a ser aprovada (ver tarefas).
+8. **Modelo de longo prazo, não do plano atual:** "núcleo pequeno verificado + código legado não confiável isolado" é o desenho do seL4 com Linux em VM. Fica registrado como **opção de pesquisa para F8/F9**, não é compromisso (no x86-64 o modo hipervisor **não** é verificado).
 
 ## 4. Qubes OS — nível A
 
@@ -180,13 +193,16 @@ O [relatório 03](03-sistemas-imutaveis-e-build.md) dizia que o store do Nix é 
 
 ## O que **não** foi lido
 
-- **Fuchsia:** estágio de adoção e histórico de vulnerabilidades. **seL4:** FAQ e lista de configurações verificadas (quais plataformas), e o fim da página de provas. **Qubes:** certificação de hardware e histórico de falhas do Xen. **gVisor:** números de desempenho (só gráficos), plataformas (Systrap, KVM). **Nix:** percentuais de reprodutibilidade das ISOs. **OSTree/bootc:** verificação de assinatura das imagens, composefs e imagens seladas. **Capsicum:** versão para Linux.
+- **Fuchsia:** estágio de adoção e histórico de vulnerabilidades. **seL4:** o fim da página de provas e a parte de IPC do FAQ. **Qubes:** certificação de hardware e histórico de falhas do Xen. **gVisor:** números de desempenho (só gráficos), plataformas (Systrap, KVM). **Nix:** percentuais de reprodutibilidade das ISOs. **OSTree/bootc:** verificação de assinatura das imagens, composefs e imagens seladas. **Capsicum:** versão para Linux.
 - **Outros sistemas de referência** não cobertos: Genode, Android/ChromeOS (verified boot), Bottlerocket/Flatcar/Talos, Kata, Cloud Hypervisor, Guix, CHERI.
 - Resultados de **desempenho de terceiros** não foram reproduzidos por nós; tudo é "segundo a fonte".
 
 ## Tarefas abertas
 
 - [ ] Relatório "o que já existe" por função D01–D18 (inclui as ferramentas acima).
-- [ ] Ler FAQ e configurações verificadas do seL4; verificação de assinatura do OSTree/bootc; composefs.
+- [x] FAQ e configurações verificadas do seL4 lidos (ver seção 3).
+- [ ] Verificação de assinatura do OSTree/bootc; composefs.
+- [ ] **Decisão:** aprovar **T-28** (periférico malicioso com o computador ligado: DMA, USB, Thunderbolt) e um requisito de IOMMU/política de dispositivos.
+- [ ] Decisão: aplicar o refinamento de R-X-06 (afirmação por configuração).
 - [ ] Spike P-4 (F1) com métricas e a suíte de ferramentas.
 - [ ] Revisão por pares dos 6 requisitos novos (aprovados pelo responsável, **ainda sem revisão externa**).
