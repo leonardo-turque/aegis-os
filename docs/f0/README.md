@@ -11,7 +11,7 @@
 | Relatórios do estado da arte publicados (um por tema) | **Rascunho 2** de 6 relatórios (mais o 09, rascunho 1), refeitos com **fontes primárias** (61 lidas, 28 delas do relatório 09; 2 sem leitura: UEFI atrás de verificação anti-robô e rascunho do FIPS 206 que não existe, ver [fontes.md](fontes.md)) | Revisão por pares; temas sem relatório (ver abaixo); alguém baixar o whitepaper do UEFI |
 | Modelo de ameaças v1 publicado | **Rascunho 1** (28 ameaças, 10 adversários, 8 ativos) | Revisão externa |
 | Pesquisa com desenvolvedores concluída e publicada, com personas | **Instrumentos prontos; coleta não iniciada** | Consentimento revisado pelo jurídico, piloto, recrutamento, 24 entrevistas e ≥ 200 respostas, análise |
-| Requisitos priorizados, cada um ligado a dor e a teste | **Rascunho 1** (72 requisitos; 28 de 28 ameaças cobertas) | Prioridades dependem da pesquisa |
+| Requisitos priorizados, cada um ligado a dor e a teste | **Rascunho 1** (74 requisitos; 28 de 28 ameaças cobertas) | Prioridades dependem da pesquisa |
 
 ## Entregas
 
@@ -65,7 +65,7 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 - [x] Abrir por navegador os documentos bloqueados: TCG v1.85 e guia, NSA CNSA 2.0 (prazos) e comunicado lidos; **UEFI whitepaper segue bloqueado** (verificação anti-robô), precisa de uma pessoa.
 - [x] Datas da FAQ do CNSA 2.0 conferidas; lido o aviso CSA de dez/2026. **O aviso CSA original com a tabela por tipo de produto não está no hub atual** (não lido).
 - [x] Lido o guia "Post-quantum questions to ask your vendors" (ASD/CISA/NSA, nov/2026).
-- [ ] Decidir se viram requisitos: **CBOM e declaração de prontidão PQC** por artefato, e **plano de saída do híbrido** no ADR de criptografia (propostas do relatório 06, item 10).
+- [x] CBOM/declaração de prontidão PQC e saída do híbrido viraram **R-X-07** e **R-C0-19**.
 - [x] `ssh-keygen` do OpenSSH 10.6 assina com `ssh-mldsa44-ed25519`: **sim**, 14/14 verificações ([experimentos](experimentos.md)).
 - [x] Sistemas de referência (Capsicum, Fuchsia, seL4, Qubes, gVisor, Nix, SOs imutáveis) lidos em fonte primária: [relatório 09](09-sistemas-de-referencia.md).
 
@@ -100,3 +100,4 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 | 2026-12-20 | **Refinamento de R-X-06 aprovado** | Toda afirmação de segurança publicada declara também a **configuração** a que vale (hardware, kernel, perfil de criptografia, boot); total continua 72 |
 | 2026-12-20 | **CNSA 2.0 relido:** datas da FAQ (2027, 2030, 2031) **conferem**; o rótulo certo é "October 2026 Update" (o relatório dizia out/2025). Novo aviso CSA da NSA (dez/2026): roteiro de seis ações (inventário, TLS 1.3, PKI, certificados, firmware, sistemas não atualizáveis) | Reforça D13 e o perfil CNSA 2.0 (ML-KEM-1024, ML-DSA-87) no ADR; sem mudança em requisitos |
 | 2026-12-20 | **Guia conjunto de perguntas a fornecedores (ASD, CISA, NSA) lido:** diz que híbrido PQ/T é **transitório, não recomendado a longo prazo**; pede CBOM, firmware/boot atualizáveis para PQC e PQC no licenciamento base | Propostas (sem requisito ainda): CBOM e declaração de prontidão por artefato; caminho de saída do híbrido no ADR |
+| 2026-12-20 | **Propostas do guia de fornecedores aprovadas** pelo responsável | R-C0-19 (saída do híbrido) e R-X-07 (declaração de prontidão PQC por artefato); 72 → 74; ainda sem revisão externa |

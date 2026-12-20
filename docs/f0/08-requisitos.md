@@ -7,6 +7,8 @@ Alvos numéricos com `[medir]` dependem da F1.
 > **Revisão 2026-12-20:** acrescentados R-C0-17, R-C1-14, R-C1-15, R-C1-16, R-C2-08 e R-X-06, aprovados pelo responsável do projeto a partir das propostas P-1 a P-7 do [relatório 09](09-sistemas-de-referencia.md) (P-5 não gerou requisito novo: já coberto por R-C1-04). Total: 71.
 >
 > **Revisão 2026-12-20 (2):** acrescentado R-C0-18 (dispositivos e DMA), aprovado junto com a ameaça T-28 após a leitura do FAQ do seL4. Total: 72. **Refinamento de R-X-06** (afirmação por configuração, como no seL4), aprovado pelo responsável na mesma data; o total não muda.
+>
+> **Revisão 2026-12-20 (3):** acrescentados R-C0-19 (saída do híbrido) e R-X-07 (declaração de prontidão PQC por artefato), aprovados pelo responsável a partir do guia ASD/CISA/NSA de perguntas a fornecedores ([relatório 06](06-pqc-linha-de-base.md), item 10). Total: 74.
 
 ## C0 — Fundação
 
@@ -30,6 +32,7 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-C0-16 | Há documentação de cerimônia, rotação e revogação de chaves; um ensaio de rotação de emergência é feito | T-16 T-17 | — | F2 | ST-CRY | P1 |
 | R-C0-17 | O dm-verity está configurado para **reiniciar ou travar** ao detectar corrupção (nunca só registrar); o resumo da raiz vem do boot assinado e medido, e **trocar o resumo** impede o boot | T-12 | — | F2 | ST-BOOT | P0 |
 | R-C0-18 | Com o computador ligado, dispositivo novo em porta externa (USB, Thunderbolt/PCIe) só é autorizado por **ação explícita do usuário** e nunca com a sessão bloqueada; o IOMMU está ativo em modo restritivo por padrão e, sem IOMMU, o AEGIS **avisa** e mantém desabilitadas as portas externas com acesso direto à memória; mídia removível é montada sem execução; microVM não recebe dispositivo por passthrough por padrão | T-28 | — | F2 | ST-BOOT + hardware | P1 |
+| R-C0-19 | O ADR de criptografia documenta, para cada uso de modo híbrido, a **condição e o procedimento de saída** para PQC puro (inclusive o perfil CNSA 2.0, com ML-KEM-1024 e ML-DSA-87), e a troca de perfil é **ensaiada** sem reinstalar o sistema | T-17 T-19 | D13 | F2 | ST-CRY | P1 |
 
 ## C1 — Autoridade
 
@@ -114,19 +117,20 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-X-04 | Auditoria externa de segurança e de criptografia publicada na íntegra | todas | — | F6 | auditoria | P0 |
 | R-X-05 | Programa de recompensa e política de resposta a incidentes com prazos públicos | todas | — | F7 | processo | P1 |
 | R-X-06 | Toda afirmação de segurança publicada (documento, relatório de portão, auditoria) traz a **lista de premissas** (hardware, firmware, kernel, DMA, canais de tempo), o que está **fora** do escopo e **a configuração a que vale** (modelo de hardware da matriz R-X-03, versão do kernel, perfil de criptografia, opções de boot); afirmação sem configuração declarada **não vale** para outra e não é publicada como geral | todas | — | F1 em diante | revisão de documento | P1 |
+| R-X-07 | Cada artefato publicado (imagem, pacote, serviço) traz uma **declaração de prontidão PQC**: CBOM (R-C3-06), algoritmos suportados e quais são híbridos, cronograma de aposentadoria da criptografia tradicional e dos híbridos, tamanhos de chave e certificado, e se PQC está no licenciamento **base**; a declaração responde às perguntas do guia ASD/CISA/NSA | T-17 T-18 | D13 | F5 | revisão de documento | P1 |
 
 ## Totais (v1)
 
 | Camada | Requisitos |
 |---|---|
-| C0 | 18 |
+| C0 | 19 |
 | C1 | 16 |
 | C2 | 8 |
 | C3 | 7 |
 | C4 | 6 |
 | C5 | 8 |
-| C6 e transversais | 9 |
-| **Total** | **72** |
+| C6 e transversais | 10 |
+| **Total** | **74** |
 
 ## Cobertura das ameaças
 
