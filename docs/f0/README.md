@@ -8,7 +8,7 @@
 
 | Critério do G0 | Estado | O que falta |
 |---|---|---|
-| Relatórios do estado da arte publicados (um por tema) | **Rascunho 2** de 6 relatórios, refeitos com **fontes primárias** (28 lidas; 6 bloqueadas ou indisponíveis, ver [fontes.md](fontes.md)) | Revisão por pares; temas sem relatório (ver abaixo); leitura das 6 fontes bloqueadas por navegador |
+| Relatórios do estado da arte publicados (um por tema) | **Rascunho 2** de 6 relatórios, refeitos com **fontes primárias** (33 lidas; 2 sem leitura: UEFI atrás de verificação anti-robô e rascunho do FIPS 206 que não existe, ver [fontes.md](fontes.md)) | Revisão por pares; temas sem relatório (ver abaixo); alguém baixar o whitepaper do UEFI |
 | Modelo de ameaças v1 publicado | **Rascunho 1** (27 ameaças, 9 adversários, 8 ativos) | Revisão externa |
 | Pesquisa com desenvolvedores concluída e publicada, com personas | **Instrumentos prontos; coleta não iniciada** | Consentimento revisado pelo jurídico, piloto, recrutamento, 24 entrevistas e ≥ 200 respostas, análise |
 | Requisitos priorizados, cada um ligado a dor e a teste | **Rascunho 1** (65 requisitos; 27 de 27 ameaças cobertas) | Prioridades dependem da pesquisa |
@@ -60,7 +60,8 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 **Que posso fazer a seguir:**
 - [ ] Relatório "o que já existe": levantamento de ferramentas e sistemas que cobrem cada função D01–D18, com o que cobrem e o que não.
 - [x] Extrair técnicas dos relatórios de incidentes para o corpus da suíte ST-DEP (feito no relatório 01, falta implementar os testes na F3).
-- [ ] Abrir por navegador os 6 documentos bloqueados (UEFI whitepaper, NSA CNSA 2.0, TCG v1.85) e levantar prazos do CNSA 2.0.
+- [x] Abrir por navegador os documentos bloqueados: TCG v1.85 e guia, NSA CNSA 2.0 (prazos) e comunicado lidos; **UEFI whitepaper segue bloqueado** (verificação anti-robô), precisa de uma pessoa.
+- [ ] Ler o aviso CSA do CNSA 2.0 (tabela de prazos por tipo de produto) e conferir a transcrição das datas da FAQ.
 - [ ] Testar na prática se `ssh-keygen` do OpenSSH 10.6 assina com `ssh-mldsa44-ed25519`.
 - [ ] Ler os sistemas de referência (Capsicum, Fuchsia, seL4, Qubes, gVisor, Nix) em fonte primária.
 
@@ -71,7 +72,7 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 | 2026-12-19 | Snapshots de microVM contêm memória do guest e, portanto, segredos | Nova ameaça T-14 e requisito R-C0-14 |
 | 2026-12-19 | Números públicos de custo do registro por eBPF são dos fabricantes e em cenário favorável | O orçamento ≤ 5 % passa a ser tratado como **hipótese** na F1 |
 | 2026-12-19 | Proveniência é construída do lado do publicador e não impede conta legítima comprometida | C1 continua antes de C3; D03 (lockfile comportamental) ganha importância |
-| 2026-12-19 | Sem evidência de TPM com PQC e de CNSA 2.0 nesta rodada | Tarefas explícitas na F0/F1 |
+| 2026-12-19 | Sem evidência de TPM com PQC e de CNSA 2.0 nesta rodada | Tarefas explícitas na F0/F1 (**resolvidas em parte em 2026-12-20**, ver abaixo) |
 | 2026-12-19 | Escolha do LTS do kernel depende de suporte a ML-DSA em módulos (kernel ≥ 7.0) e a Landlock com rede (ABI ≥ 4) | Critério de decisão da F1 |
 | 2026-12-19 | Comparativo de build sugere Yocto melhor em proveniência nativa e Buildroot em simplicidade; evidência fraca | F1 inclui Nix/Guix como terceiro candidato de ferramenta de build |
 | 2026-12-20 | **Fontes primárias lidas.** Unit 42: pacotes trojanizados saíram **com proveniência SLSA válida** (jun/2026) | C1 antes de C3 é evidência, não só princípio; D11 foca build local |
@@ -84,3 +85,6 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 | 2026-12-20 | Kernel atual documenta ML-DSA-44/65/87 em assinatura de módulos; TCG v1.85 (mar/2026) define ML-KEM e ML-DSA no TPM (comunicado não lido) | Critério de LTS: kernel com ML-DSA; investigar TPM com v1.85 |
 | 2026-12-20 | Números rumo corrigidos: SO survey (14,1 % diário / 30,9 % ao menos eventual; 81,4 % preocupados com segurança); Tetragon 1,68 %/2,46 % só para **rastreio de exec** | Orçamento ≤ 5 % continua hipótese; relatório 01 e 04 corrigidos |
 | 2026-12-20 | Não confirmados e **removidos** dos relatórios: "≈ 95 % reprodutível no Debian", "mais de 30 CVEs" do SoK, cenário de *issue* sem privilégio da nota da CSA | Evita repetir número sem fonte |
+| 2026-12-20 | **TCG lida na fonte:** TPM 2.0 v1.85 (mar/2026) tem ML-KEM e ML-DSA; "TPM pronto para PQC" = PTP 1.07; certificação ainda por vir; sem evidência de TPM de mercado | Instalador detecta o TPM; chave de atestado ML-DSA só se existir; sem exigir PQC no TPM em 2027 |
+| 2026-12-20 | **NSA CNSA 2.0 lida:** novas aquisições NSS exigem em 1º/jan/2027; retirada do que não suporta em 31/dez/2030; obrigatório em 31/dez/2031 (datas lidas por imagem) | Relógio externo para o roteiro PQC; F6/F7 (2028) não podem chegar sem PQC |
+| 2026-12-20 | **NSA não exige híbrido**; diz que híbrido pode ser até mais fraco que os componentes; conjunto CNSA 2.0 usa ML-KEM-1024 | ADR de criptografia com **dois perfis** (híbrido padrão; CNSA 2.0 sem híbrido); ML-KEM-768 não é CNSA 2.0 |

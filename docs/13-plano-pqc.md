@@ -56,7 +56,11 @@ O firmware UEFI comum **ainda não** verifica assinaturas pós-quânticas. O Fó
 
 ## Limites do TPM
 
-A TCG publicou em março de 2026 o TPM 2.0 Library Spec v1.85 com ML-KEM e ML-DSA (comunicado citado em busca; **não lido** diretamente), mas **não sabemos se há TPMs de mercado que o implementem**: assumimos que os TPMs de PCs de hoje não têm algoritmos pós-quânticos. A selagem de chave ao estado do boot depende da proteção do próprio TPM. Isso é aceitável para o que o TPM faz aqui (proteger a chave **no dispositivo**, contra quem tem o disco desligado), e **não** é vulnerável a "colher agora, decifrar depois", porque o segredo selado não trafega. Aplicamos AES-256 no disco. Se uma especificação PQC de TPM for publicada e chegar ao hardware (**verificar** nas publicações do TCG durante F1 e a cada portão), entra por ADR.
+A TCG publicou em março de 2026 o TPM 2.0 Library Spec v1.85 com ML-KEM e ML-DSA (comunicado e página da especificação **lidos**) e, em agosto de 2026, definiu "TPM pronto para PQC" como o que implementa o PTP 1.07 (a certificação ainda será criada). Mas **não sabemos se há TPMs de mercado que o implementem**: assumimos que os TPMs de PCs de hoje não têm algoritmos pós-quânticos. A selagem de chave ao estado do boot depende da proteção do próprio TPM. Isso é aceitável para o que o TPM faz aqui (proteger a chave **no dispositivo**, contra quem tem o disco desligado), e **não** é vulnerável a "colher agora, decifrar depois", porque o segredo selado não trafega. Aplicamos AES-256 no disco. Se uma especificação PQC de TPM for publicada e chegar ao hardware (**verificar** nas publicações do TCG durante F1 e a cada portão), entra por ADR.
+
+## Posição da NSA e dois perfis de criptografia
+
+A FAQ do CNSA 2.0 da NSA (lida; ver [f0/06](f0/06-pqc-linha-de-base.md)) **não exige híbrido** para sistemas de segurança nacional, diz que híbridos podem ser "no mais forte, ou até mais fracos" que os componentes, e usa **ML-KEM-1024**. Nosso padrão (ML-KEM-768 + X25519, assinatura híbrida) atende a outro público e outro risco: **falha de implementação ou de análise** de algoritmo novo. Por isso o ADR de criptografia (F1) deve definir **dois perfis**: **híbrido** (padrão, desenvolvedores) e **CNSA 2.0** (sem híbrido, parâmetros maiores, para quem precisa de conformidade). Prazos da NSA (2027, 2030, 2031) são o relógio externo que motiva ter os dois prontos antes do beta público.
 
 ## Identidade e certificados
 
@@ -100,7 +104,9 @@ Candidatas: OpenSSL 3.5 ou posterior, aws-lc, liboqs, RustCrypto. Critérios: au
 
 - [Linux 7.0 e ML-DSA (Phoronix)](https://phoronix.com/news/linux-7.0-crypto-ml-dsa)
 - [Linux 7.2: IMA e EVM com ML-DSA (Phoronix)](https://www.phoronix.com/news/Linux-7.2-Integrity)
-- [UEFI PQC Update Whitepaper (UEFI Forum)](https://uefi.org/sites/default/files/resources/UEFI_PQC_Update_Whitepaper_Final.pdf)
+- [UEFI PQC Update Whitepaper (UEFI Forum)](https://uefi.org/sites/default/files/resources/UEFI_PQC_Update_Whitepaper_Final.pdf) (**não lido**: verificação anti-robô)
+- [TCG: TPM 2.0 v1.85 com PQC](https://www.trustedcomputinggroup.org/news/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks) e [guia de TPM pronto para PQC](https://www.trustedcomputinggroup.org/news/new-guidance-sets-benchmark-for-true-quantum-safe-security-readiness)
+- [NSA: FAQ do CNSA 2.0](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF)
 - [PQC e Secure Boot, Windows 11 27H2 (repost do conteúdo da Microsoft)](https://www.elevenforum.com/t/pqc-requirements-for-uefi-secure-boot-on-windows-11-27h2-devices.51254/)
 
 Essas fontes são secundárias em parte; a F1 as substitui por leitura dos fontes e das especificações originais.

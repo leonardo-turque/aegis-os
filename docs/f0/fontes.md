@@ -1,6 +1,6 @@
 # Índice de fontes primárias da F0
 
-> Atualizado em **2026-12-20**. Cada fonte foi baixada em texto e lida; guardamos o **resumo SHA-256 (16 primeiros caracteres)** do texto extraído para auditoria. **Não copiamos o conteúdo de terceiros para o repositório.** Fontes com bloqueio **não foram contornadas**: quando um site recusa acesso automatizado, a leitura passa a ser tarefa humana por navegador.
+> Atualizado em **2026-12-20**. Cada fonte foi baixada em texto e lida; guardamos o **resumo SHA-256 (16 primeiros caracteres)** do texto extraído para auditoria. **Não copiamos o conteúdo de terceiros para o repositório.** Fontes com bloqueio **não foram contornadas**: quando um site recusa acesso automatizado, a leitura passa a ser tarefa humana por navegador. Em 2026-12-20 abrimos as bloqueadas no **navegador do app**: cinco abriram normalmente; **uma** (UEFI) mostrou verificação anti-robô e **não** foi passada.
 
 ## Lidas
 
@@ -35,16 +35,24 @@
 | OpenSSL 3.5, notas | <https://www.openssl.org/news/openssl-3.5-notes.html> | lido | 06 | `55d6abde1069a40c` |
 | OpenSSH, notas de versão | <https://www.openssh.com/releasenotes.html> | lido (busca por termos) | 06 | `06c78b48124de6e5` |
 
+## Lidas no navegador do app (2026-12-20)
+
+Texto das páginas lido direto; PDF da NSA lido **por imagem das páginas** (sem texto extraído, portanto **sem resumo SHA-256**; conferir transcrição de datas).
+
+| Fonte | URL | Estado | Relatório |
+|---|---|---|---|
+| TCG, comunicado TPM 2.0 v1.85 (22/03/2026) | <https://www.trustedcomputinggroup.org/news/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks> | lido | 06 |
+| TCG, guia "PQC-ready TPM" (24/08/2026) | <https://www.trustedcomputinggroup.org/news/new-guidance-sets-benchmark-for-true-quantum-safe-security-readiness> | lido | 06 |
+| TCG, página da especificação TPM 2.0 Library | <https://www.trustedcomputinggroup.org/resources/documents/tpm-library-specification> | lido (v185 março/2026 é a última) | 06 |
+| NSA, comunicado CNSA 2.0 (07/09/2022) | <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-security-systems/> | lido (sem prazos; remete ao aviso e à FAQ) | 06 |
+| NSA, FAQ CNSA 2.0 e computação quântica, v2.3 (out/2025) | <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF> | lido por imagem: p. 17–18 (prazos), 26–29 (híbridos); **demais páginas não lidas** | 06 |
+
 ## Tentadas e **não lidas**
 
 | Fonte | URL | Motivo | Relatório |
 |---|---|---|---|
-| UEFI PQC Update Whitepaper (uefi.org) | https://uefi.org/sites/default/files/resources/UEFI_PQC_Update_Whitepaper_Final.pdf | HTTP 403 ao acesso automatizado | 06 |
-| NSA CNSA 2.0 FAQ | https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF | HTTP 403 ao acesso automatizado | 06 |
-| NSA, comunicado sobre algoritmos quânticos-resistentes | https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-security-systems/ | HTTP 403 | 06 |
-| NIST FIPS 206, rascunho público | https://csrc.nist.gov/pubs/fips/206/ipd | HTTP 404: o rascunho não está publicado nesse endereço | 06 |
-| TCG, comunicado do TPM 2.0 v1.85 | https://trustedcomputinggroup.org/?p=123344 | página carrega só o menu (conteúdo dinâmico) | 06 |
-| TCG, página da especificação TPM 2.0 | https://trustedcomputinggroup.org/resource/tpm-library-specification/ | carrega só o menu | 06 |
+| UEFI PQC Update Whitepaper (uefi.org) | https://uefi.org/sites/default/files/resources/UEFI_PQC_Update_Whitepaper_Final.pdf | HTTP 403 e **verificação anti-robô da Cloudflare**, também no navegador; **não passamos**. Uma pessoa deve baixar o PDF | 06 |
+| NIST FIPS 206, rascunho público | https://csrc.nist.gov/pubs/fips/206/ipd | HTTP 404 (também no navegador): o rascunho não está publicado nesse endereço | 06 |
 
 ## Método
 
