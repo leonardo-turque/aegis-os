@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Publica o site do Oriel em oriel.caedral.com: build, envio para uma pasta de versão
+# Publica o site do AEGIS OS em aegis.caedral.com: build, envio para uma pasta de versão
 # nova no servidor e troca do atalho "current" (troca instantânea).
 #
 #   npm run deploy                 publica a versão atual
 #   npm run deploy -- rollback     volta para a versão anterior
 #
-# Servidor e chave são os mesmos do site da Caedral. O nginx serve /var/www/oriel-site/current.
+# Servidor e chave são os mesmos do site da Caedral. O nginx serve /var/www/aegis-os-site/current.
 set -euo pipefail
 
 HOST="${DEPLOY_HOST:-root@13.140.152.67}"
 KEY="${DEPLOY_KEY:-$HOME/.ssh/id_ed25519_caedral_13_140_152_67}"
-BASE="/var/www/oriel-site"
-URL="${DEPLOY_URL:-http://oriel.caedral.com/}"
+BASE="/var/www/aegis-os-site"
+URL="${DEPLOY_URL:-http://aegis.caedral.com/}"
 SSH=(ssh -o IdentitiesOnly=yes -o BatchMode=yes -i "$KEY" "$HOST")
 
 if [[ "${1:-}" == "rollback" ]]; then

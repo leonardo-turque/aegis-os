@@ -4,7 +4,7 @@
 
 ## Meta
 
-**US$ 500.000**, destinados **exclusivamente** ao desenvolvimento e ao investimento no projeto Oriel.
+**US$ 500.000**, destinados **exclusivamente** ao desenvolvimento e ao investimento no projeto AEGIS OS.
 
 ## Orçamento estimado (24 meses)
 

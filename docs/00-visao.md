@@ -1,10 +1,10 @@
-# Oriel — Visão
+# AEGIS OS — Visão
 
 > Estado do documento: rascunho 1, 2026-12-19. Tudo aqui é proposta até ser aceito em ADR.
 
 ## Em uma frase
 
-**Oriel é uma distribuição Linux própria, construída desde o kernel, em que você pode dar poder a um código em que não confia sem arriscar nada, e desfazer o que ele fez.**
+**AEGIS OS é uma distribuição Linux própria, construída desde o kernel, em que você pode dar poder a um código em que não confia sem arriscar nada, e desfazer o que ele fez.**
 
 ## O que é
 
@@ -30,7 +30,7 @@ E, como fundação de tudo, **criptografia pós-quântica híbrida** para identi
 
 ## O projeto como unidade
 
-O Linux conhece usuário e processo. O Oriel conhece **projeto**: um conjunto declarado de toolchain, segredos, serviços, política de rede, histórico de estado e nível de confiança. Entrar em um projeto é entrar nesse conjunto; sair é sair dele.
+O Linux conhece usuário e processo. O AEGIS OS conhece **projeto**: um conjunto declarado de toolchain, segredos, serviços, política de rede, histórico de estado e nível de confiança. Entrar em um projeto é entrar nesse conjunto; sair é sair dele.
 
 ## Para quem
 
@@ -40,7 +40,7 @@ Prioridade 1: o desenvolvedor que instala dependências de terceiros todos os di
 
 Medidos, não declarados:
 
-- Um projeto real (Rust, Node, Python ou Java) roda do `git clone` ao deploy dentro do Oriel sem o desenvolvedor tocar em configuração de segurança.
+- Um projeto real (Rust, Node, Python ou Java) roda do `git clone` ao deploy dentro do AEGIS OS sem o desenvolvedor tocar em configuração de segurança.
 - Uma dependência maliciosa de teste (instalada de propósito) **não** consegue ler `~/.ssh` nem exfiltrar por rede; o painel mostra a tentativa.
 - Um agente de IA reescreve um projeto, instala dependências e altera um banco local; o desenvolvedor vê o diff e desfaz tudo com um comando.
 - A imagem do sistema é reconstruída bit a bit por terceiros a partir do código-fonte.

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Emite o certificado Let's Encrypt e liga o HTTPS de oriel.caedral.com.
-# Pré-requisito: registro DNS A  oriel.caedral.com -> 13.140.152.67  (somente DNS, sem proxy).
+# Emite o certificado Let's Encrypt e liga o HTTPS de aegis.caedral.com.
+# Pré-requisito: registro DNS A  aegis.caedral.com -> 13.140.152.67  (somente DNS, sem proxy).
 set -euo pipefail
 HOST="${DEPLOY_HOST:-root@13.140.152.67}"
 KEY="${DEPLOY_KEY:-$HOME/.ssh/id_ed25519_caedral_13_140_152_67}"
 ssh -o IdentitiesOnly=yes -o BatchMode=yes -i "$KEY" "$HOST" 'bash -s' <<'REMOTE'
 set -euo pipefail
-D=oriel.caedral.com
+D=aegis.caedral.com
 certbot certonly --webroot -w /var/www/acme -d "$D" --non-interactive --agree-tos --register-unsafely-without-email --keep-until-expiring
 cat > /etc/nginx/conf.d/$D.conf <<NGINX
 server {
@@ -28,7 +28,7 @@ server {
     add_header X-Frame-Options SAMEORIGIN always;
     add_header X-Content-Type-Options nosniff always;
     add_header Referrer-Policy strict-origin-when-cross-origin always;
-    root /var/www/oriel-site/current;
+    root /var/www/aegis-os-site/current;
     index index.html;
     error_page 404 /404.html;
 }

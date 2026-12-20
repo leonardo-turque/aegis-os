@@ -10,7 +10,7 @@
 | O4 | Exigir proveniência do que roda no sistema | Imagem reprodutível por terceiros; binários do sistema com atestado verificável |
 | O5 | Tratar agentes de IA como principais com limites | Agente só age no fork do projeto, com orçamento e registro |
 | O6 | Base criptográfica híbrida pós-quântica | Identidade, assinatura e atualização com algoritmo clássico + PQC |
-| O7 | Ser a máquina diária de desenvolvimento | Time usa o Oriel no trabalho real por 6 meses antes do 1.0 |
+| O7 | Ser a máquina diária de desenvolvimento | Time usa o AEGIS OS no trabalho real por 6 meses antes do 1.0 |
 
 ## Não objetivos (por enquanto)
 

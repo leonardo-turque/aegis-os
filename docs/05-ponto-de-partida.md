@@ -1,6 +1,6 @@
 # Ponto de partida
 
-Honestidade primeiro: **hoje não existe uma distro Oriel.** O projeto se chamava AEGIS OS até 2026-12-19 (e, por um dia, Cloister) (ver [ADR-001](adr/001-nome.md)). Existe um protótipo do Sprint 0 (até 2026-12-15) feito sobre o Fedora Silverblue, que serviu para aprender e que agora é tratado como **descartável**.
+Honestidade primeiro: **hoje não existe uma distro AEGIS OS.** O nome passou por Cloister e Oriel em 2026-12-19/20 e voltou a AEGIS OS (ver [ADR-001](adr/001-nome.md)). Existe um protótipo do Sprint 0 (até 2026-12-15) feito sobre o Fedora Silverblue, que serviu para aprender e que agora é tratado como **descartável**.
 
 ## O que o Sprint 0 provou (em VM, não em PC físico)
 
@@ -16,7 +16,7 @@ Honestidade primeiro: **hoje não existe uma distro Oriel.** O projeto se chamav
 - Distro própria, mídia de instalação própria, interface gráfica.
 - Teste em PC físico.
 - Modelo de capabilities, camada transacional, proveniência, causalidade, agentes.
-- O nome antigo (AEGIS OS) colidia com projetos existentes; foi trocado por Oriel. Ver [ADR-001](adr/001-nome.md).
+- O nome AEGIS OS colide com projetos existentes (ver [ADR-001](adr/001-nome.md)); a mitigação é usar sempre "AEGIS OS by Caedral" e fazer busca formal de marca antes do lançamento.
 
 ## O que reaproveitamos e o que descartamos
 

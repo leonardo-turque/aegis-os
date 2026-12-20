@@ -1,28 +1,28 @@
 #!/usr/bin/env bash
-# Prepara o servidor para oriel.caedral.com (idempotente): pasta de releases e vhost HTTP no nginx.
+# Prepara o servidor para aegis.caedral.com (idempotente): pasta de releases e vhost HTTP no nginx.
 # O HTTPS é ligado depois, por scripts/enable-tls.sh, quando o registro DNS já existir.
 set -euo pipefail
 HOST="${DEPLOY_HOST:-root@13.140.152.67}"
 KEY="${DEPLOY_KEY:-$HOME/.ssh/id_ed25519_caedral_13_140_152_67}"
 ssh -o IdentitiesOnly=yes -o BatchMode=yes -i "$KEY" "$HOST" 'bash -s' <<'REMOTE'
 set -euo pipefail
-mkdir -p /var/www/oriel-site/releases /var/www/acme
-if [ ! -e /var/www/oriel-site/current ]; then
-  mkdir -p /var/www/oriel-site/releases/empty && echo '<!doctype html><title>Oriel</title>' > /var/www/oriel-site/releases/empty/index.html
-  ln -sfn releases/empty /var/www/oriel-site/current
+mkdir -p /var/www/aegis-os-site/releases /var/www/acme
+if [ ! -e /var/www/aegis-os-site/current ]; then
+  mkdir -p /var/www/aegis-os-site/releases/empty && echo '<!doctype html><title>AEGIS OS</title>' > /var/www/aegis-os-site/releases/empty/index.html
+  ln -sfn releases/empty /var/www/aegis-os-site/current
 fi
-CONF=/etc/nginx/conf.d/oriel.caedral.com.conf
+CONF=/etc/nginx/conf.d/aegis.caedral.com.conf
 if [ ! -e "$CONF" ]; then
 cat > "$CONF" <<'NGINX'
-# Oriel — oriel.caedral.com (site estático). HTTPS é adicionado por enable-tls.sh.
+# AEGIS OS — aegis.caedral.com (site estático). HTTPS é adicionado por enable-tls.sh.
 server {
     listen 80;
     listen [::]:80;
-    server_name oriel.caedral.com;
+    server_name aegis.caedral.com;
 
     location ^~ /.well-known/acme-challenge/ { root /var/www/acme; }
 
-    root /var/www/oriel-site/current;
+    root /var/www/aegis-os-site/current;
     index index.html;
     error_page 404 /404.html;
     add_header X-Content-Type-Options nosniff always;
