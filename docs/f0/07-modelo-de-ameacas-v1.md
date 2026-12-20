@@ -28,6 +28,7 @@
 | X7 | Atacante de cadeia de atualização (servidor, espelho, CDN) | Serve imagem ou metadados maliciosos |
 | X8 | Adversário com computador quântico no futuro | Quebra criptografia clássica gravada ou assinaturas antigas |
 | X9 | Insider/colaborador malicioso de projeto | Commit hostil, manifesto de projeto hostil |
+| X10 | Atacante com acesso breve às portas da máquina **ligada** (cabo, dock, carregador, pendrive ou placa adulterados; periférico malicioso entregue ao usuário) | Fala com o hardware por DMA (Thunderbolt/PCIe), por USB (função oculta, teclado falso) ou por mídia com sistema de arquivos hostil |
 
 ## 3. Fronteiras de confiança
 
@@ -80,12 +81,13 @@ Suítes de teste referenciadas (detalhe em [14-plano-de-testes.md](../14-plano-d
 | T-25 | Serviço de atualização ou de registro comprometido torna a máquina vulnerável a todos | X7 | A4 | Verificação no cliente (não confia no transporte); múltiplos espelhos; log de transparência | ST-UPD | — |
 | T-26 | Lançador do confinamento lê configuração hostil do projeto **antes** de confinar e executa código (caso CVE-2026-12537, fora do nosso produto) | X9 X1 | A1 A4 | Manifesto lido e validado por auxiliar **já confinado**, superfície mínima, Rust, fuzzing; `aegisd` nunca interpreta arquivo do projeto fora da cápsula | ST-DEP, fuzzing do parser | Bug no próprio auxiliar |
 | T-27 | Clones retomados do mesmo snapshot de microVM repetem entropia, identificadores e tokens | X1 X5 | A1 A5 | Reseed de entropia e regeneração de identidade a cada clone; um snapshot só é retomado uma vez sem esse tratamento | ST-TX, ST-CRY | Estado único esquecido por software de terceiros |
+| T-28 | Periférico malicioso ou adulterado com o computador **ligado**: DMA por Thunderbolt/PCIe lendo ou escrevendo memória (segredos, chaves, kernel), USB com função oculta ou teclado falso, pendrive com sistema de arquivos hostil que explora o kernel ao montar | X10 | A1 A4 A5 | IOMMU em modo restritivo por padrão; dispositivo novo em porta externa só com **ação explícita do usuário** e nunca com a sessão bloqueada; mídia removível montada sem execução (`noexec`, `nosuid`, `nodev`); microVM não recebe dispositivo por passthrough por padrão; análise de sistema de arquivos não confiável fora do kernel quando possível (**verificar na F1** quais mecanismos o hardware e o kernel oferecem) | ST-BOOT + hardware (dispositivos DMA e USB simulados) | Hardware sem IOMMU ou com firmware defeituoso (premissa declarada); dispositivo que o **próprio usuário** autoriza; canais laterais |
 
 ## 5. Fora do escopo (declarado)
 
 - Execução de código no **kernel** (Linux monolítico): reduzimos a superfície; microVM como camada adicional.
 - Firmware e hardware comprometidos além do que a medição de boot detecta.
-- Acesso físico à máquina **ligada e desbloqueada**.
+- Acesso físico à máquina **ligada e desbloqueada** (digitar como o usuário). T-28 cobre só o **periférico** com a sessão bloqueada ou ligado sem o usuário perceber.
 - Engenharia social contra o próprio usuário.
 - Falha na revisão humana do diff (fadiga de aprovação): medimos em testes de usabilidade, não eliminamos.
 

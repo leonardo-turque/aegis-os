@@ -5,6 +5,8 @@
 Alvos numéricos com `[medir]` dependem da F1.
 
 > **Revisão 2026-12-20:** acrescentados R-C0-17, R-C1-14, R-C1-15, R-C1-16, R-C2-08 e R-X-06, aprovados pelo responsável do projeto a partir das propostas P-1 a P-7 do [relatório 09](09-sistemas-de-referencia.md) (P-5 não gerou requisito novo: já coberto por R-C1-04). Total: 71.
+>
+> **Revisão 2026-12-20 (2):** acrescentado R-C0-18 (dispositivos e DMA), aprovado junto com a ameaça T-28 após a leitura do FAQ do seL4. Total: 72.
 
 ## C0 — Fundação
 
@@ -27,6 +29,7 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-C0-15 | Chaves de assinatura de atualização nunca ficam em disco sem proteção de hardware ou cifra | T-16 | — | F2 | Revisão + ST-UPD | P0 |
 | R-C0-16 | Há documentação de cerimônia, rotação e revogação de chaves; um ensaio de rotação de emergência é feito | T-16 T-17 | — | F2 | ST-CRY | P1 |
 | R-C0-17 | O dm-verity está configurado para **reiniciar ou travar** ao detectar corrupção (nunca só registrar); o resumo da raiz vem do boot assinado e medido, e **trocar o resumo** impede o boot | T-12 | — | F2 | ST-BOOT | P0 |
+| R-C0-18 | Com o computador ligado, dispositivo novo em porta externa (USB, Thunderbolt/PCIe) só é autorizado por **ação explícita do usuário** e nunca com a sessão bloqueada; o IOMMU está ativo em modo restritivo por padrão e, sem IOMMU, o AEGIS **avisa** e mantém desabilitadas as portas externas com acesso direto à memória; mídia removível é montada sem execução; microVM não recebe dispositivo por passthrough por padrão | T-28 | — | F2 | ST-BOOT + hardware | P1 |
 
 ## C1 — Autoridade
 
@@ -116,15 +119,15 @@ Alvos numéricos com `[medir]` dependem da F1.
 
 | Camada | Requisitos |
 |---|---|
-| C0 | 17 |
+| C0 | 18 |
 | C1 | 16 |
 | C2 | 8 |
 | C3 | 7 |
 | C4 | 6 |
 | C5 | 8 |
 | C6 e transversais | 9 |
-| **Total** | **71** |
+| **Total** | **72** |
 
 ## Cobertura das ameaças
 
-Toda ameaça T-01 a T-27 tem ao menos um requisito. **T-05** (comportamento condicionado ao ambiente) e **T-06** (publicador legítimo comprometido) dependem, para detecção, só de R-C3-07, de prioridade P2: **lacuna conhecida**. O dano em T-06 é limitado pelas capabilities (C1), mas a detecção fica fraca. A atacar na F1, com o corpus de canários.
+Toda ameaça T-01 a T-28 tem ao menos um requisito. **T-05** (comportamento condicionado ao ambiente) e **T-06** (publicador legítimo comprometido) dependem, para detecção, só de R-C3-07, de prioridade P2: **lacuna conhecida**. O dano em T-06 é limitado pelas capabilities (C1), mas a detecção fica fraca. A atacar na F1, com o corpus de canários.
