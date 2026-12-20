@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { MILESTONES } from '../data/roadmap';
+import { PHASES } from '../data/phases';
 ---
 <Base title="Roadmap" description="Milestones and deadlines for AEGIS OS, from foundation to release 1.0.">
   <PageHeader
@@ -33,6 +34,35 @@ import { MILESTONES } from '../data/roadmap';
   </section>
   <section class="section">
     <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">Development plan</p>
+          <h2>Ten phases: study, research, build, test, beta, real use.</h2>
+          <p>Each phase ends at a gate with measured criteria. A phase does not close because the calendar says so. Months count from the start of funded work.</p>
+        </div>
+      </div>
+      <ol class="phases">
+        {PHASES.map((p) => (
+          <li class="phases__row" data-reveal>
+            <div class="phases__when">
+              <p class="label">{p.id} · {p.kind}</p>
+              <p class="phases__months">Months {p.months}</p>
+            </div>
+            <div>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+              <p class="phases__gate"><strong>Gate.</strong> {p.gate}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="prose" style="margin-top:32px">
+        <p>The US$500,000 goal funds the road to the public beta (F0 to F7). Real-team pilots and long-term sustainment of the distribution (F8 and F9) need their own revenue or funding, and we say so up front. The full plan, with entry criteria, tests and decision points for every phase, is in the <a href="https://github.com/leonardo-turque/aegis-os/blob/main/docs/10-plano-de-desenvolvimento.md">repository</a>. See also the <a href="/developers/">developer features</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
       <div class="prose">
         <h2>Where we really are today</h2>
         <p>There is no AEGIS OS distribution yet. An earlier prototype was built on top of Fedora Silverblue to learn from; it proved disk sealing to a measured boot, signed updates and rollback in virtual machines, and a rootless container worker. It was never tested on physical machines. It is now considered disposable, and the base moves to a distribution of our own.</p>
@@ -53,4 +83,10 @@ import { MILESTONES } from '../data/roadmap';
   .road__row ul { margin: 22px 0 0; padding-left: 1.2em; color: var(--text-2); }
   .road__row li + li { margin-top: 8px; }
   @media (max-width: 800px) { .road__row { grid-template-columns: 1fr; } }
+  .phases { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+  .phases__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 16px clamp(32px, 5vw, 80px); padding: 28px 0; border-bottom: 1px solid var(--rule); }
+  .phases__months { color: var(--text-3); font-size: var(--fs-small); margin-top: 6px; }
+  .phases__row h3 { margin: 0 0 8px; }
+  .phases__gate { color: var(--text-2); font-size: var(--fs-small); margin-top: 10px; }
+  @media (max-width: 800px) { .phases__row { grid-template-columns: 1fr; } }
 </style>

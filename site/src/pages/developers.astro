@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { FEATURES } from '../data/features';
+const levelText = {
+  Core: 'Core: a commitment for 1.0',
+  Goal: 'Goal: we aim for it in 1.0',
+  Research: 'Research: no promise',
+} as const;
+---
+<Base title="For developers" description="The features AEGIS OS builds into the system for developers: dependency quarantine, a secret broker, project undo, why-did-it-break queries, agents with limits, and post-quantum tooling.">
+  <PageHeader
+    label="For developers"
+    title="Built for the person who runs other people’s code every day."
+    description="Individual pieces of this exist elsewhere. What we are building is all of it at the level of the operating system: on by default, nothing to configure, nothing to forget."
+  />
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <p>Each feature has a level. <strong>Core</strong> items are commitments for release 1.0. <strong>Goal</strong> items we aim for and may slip. <strong>Research</strong> items carry no promise. Every feature states its limit; none of them is a guarantee of perfect security.</p>
+      </div>
+      <ol class="feat">
+        {FEATURES.map((f) => (
+          <li class="feat__row" id={f.id.toLowerCase()} data-reveal>
+            <div class="feat__meta">
+              <p class="label">{f.id}</p>
+              <p class:list={['feat__level', `feat__level--${f.level.toLowerCase()}`]} title={levelText[f.level]}>{f.level}</p>
+              <p class="feat__phase">Phase {f.phase}</p>
+            </div>
+            <div>
+              <h2>{f.name}</h2>
+              <p class="feat__pain">{f.pain}</p>
+              <p>{f.text}</p>
+              {f.limit && <p class="feat__limit"><strong>Limit.</strong> {f.limit}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <h2>Post-quantum from the first image</h2>
+        <p>Key exchange, signatures, updates and identity use a hybrid of a classical algorithm and a post-quantum one, never the post-quantum one alone, and every format carries an algorithm identifier so a broken algorithm can be replaced. See <a href="/security/">Security</a> for the model and the limits, including what firmware and TPMs cannot do yet.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .feat { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+  .feat__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 20px clamp(32px, 5vw, 80px); padding: 36px 0; border-bottom: 1px solid var(--rule); }
+  .feat__row h2 { font-size: var(--fs-h2); margin: 0 0 10px; }
+  .feat__pain { color: var(--text-3); font-style: italic; margin: 0 0 12px; }
+  .feat__limit { color: var(--text-2); font-size: var(--fs-small); margin-top: 14px; }
+  .feat__level { display: inline-block; margin: 10px 0 0; padding: 2px 10px; border: 1px solid var(--ink); font-size: var(--fs-small); font-weight: 600; }
+  .feat__level--core { background: var(--ink); color: var(--paper); }
+  .feat__level--research { border-style: dashed; }
+  .feat__phase { color: var(--text-3); font-size: var(--fs-small); margin-top: 8px; }
+  @media (max-width: 800px) { .feat__row { grid-template-columns: 1fr; } }
+</style>

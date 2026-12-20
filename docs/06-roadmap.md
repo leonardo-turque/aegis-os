@@ -4,6 +4,8 @@
 
 Estas são **estimativas de planejamento**, revisadas ao final de cada marco e publicadas.
 
+> O plano completo por fases (estudo, pesquisa, desenvolvimento, testes, beta, aplicação), com portões e orçamento por fase, está em [10-plano-de-desenvolvimento.md](10-plano-de-desenvolvimento.md). Este documento é o resumo por marcos.
+
 ## Marcos
 
 | Marco | Meses | Indicativo | Entrega demonstrável |

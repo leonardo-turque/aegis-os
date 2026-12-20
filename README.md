@@ -16,6 +16,11 @@ Uma distribuição Linux própria para quem desenvolve software: você dá poder
 8. [Financiamento e orçamento](docs/07-financiamento.md)
 9. [Programa de apoio](docs/08-programa-de-apoio.md)
 10. [Riscos e decisões em aberto](docs/09-riscos-e-decisoes-abertas.md)
+11. [Plano de desenvolvimento](docs/10-plano-de-desenvolvimento.md) — plano mestre, fases F0 a F9, portões, orçamento por fase
+12. [Fases detalhadas](docs/11-fases-detalhadas.md)
+13. [Funções para desenvolvedores](docs/12-funcoes-exclusivas.md)
+14. [Plano de criptografia pós-quântica](docs/13-plano-pqc.md)
+15. [Plano de testes](docs/14-plano-de-testes.md)
 
 ## Participe
 
