@@ -6,7 +6,7 @@ Alvos numéricos com `[medir]` dependem da F1.
 
 > **Revisão 2026-12-20:** acrescentados R-C0-17, R-C1-14, R-C1-15, R-C1-16, R-C2-08 e R-X-06, aprovados pelo responsável do projeto a partir das propostas P-1 a P-7 do [relatório 09](09-sistemas-de-referencia.md) (P-5 não gerou requisito novo: já coberto por R-C1-04). Total: 71.
 >
-> **Revisão 2026-12-20 (2):** acrescentado R-C0-18 (dispositivos e DMA), aprovado junto com a ameaça T-28 após a leitura do FAQ do seL4. Total: 72.
+> **Revisão 2026-12-20 (2):** acrescentado R-C0-18 (dispositivos e DMA), aprovado junto com a ameaça T-28 após a leitura do FAQ do seL4. Total: 72. **Refinamento de R-X-06** (afirmação por configuração, como no seL4), aprovado pelo responsável na mesma data; o total não muda.
 
 ## C0 — Fundação
 
@@ -113,7 +113,7 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-X-03 | Matriz de hardware declarada e testada semanalmente | — | — | F4 | hardware | P0 |
 | R-X-04 | Auditoria externa de segurança e de criptografia publicada na íntegra | todas | — | F6 | auditoria | P0 |
 | R-X-05 | Programa de recompensa e política de resposta a incidentes com prazos públicos | todas | — | F7 | processo | P1 |
-| R-X-06 | Toda afirmação de segurança publicada (documento, relatório de portão, auditoria) traz a **lista de premissas** (hardware, firmware, kernel, DMA, canais de tempo) e o que está **fora** do escopo | todas | — | F1 em diante | revisão de documento | P1 |
+| R-X-06 | Toda afirmação de segurança publicada (documento, relatório de portão, auditoria) traz a **lista de premissas** (hardware, firmware, kernel, DMA, canais de tempo), o que está **fora** do escopo e **a configuração a que vale** (modelo de hardware da matriz R-X-03, versão do kernel, perfil de criptografia, opções de boot); afirmação sem configuração declarada **não vale** para outra e não é publicada como geral | todas | — | F1 em diante | revisão de documento | P1 |
 
 ## Totais (v1)
 

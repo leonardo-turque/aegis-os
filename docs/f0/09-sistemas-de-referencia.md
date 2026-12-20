@@ -78,7 +78,7 @@ Este relatório também sustenta a afirmação de [12-funcoes-exclusivas.md](../
 3. DMA e canais de tempo ficam **fora** em seL4 e **fora** em nós; dizer isso aos usuários.
 4. "Infalível não existe" (que já dissemos) tem agora fonte: até o kernel mais verificado do mundo declara premissas.
 5. **A prova não chega ao nosso alvo.** O AEGIS é **x86-64 primeiro** (ADR 010). No x86-64 o seL4 só tem a prova funcional do C: **sem prova de segurança e sem modo hipervisor verificado**. Usar seL4 como base **não nos daria** "provado seguro" no PC do desenvolvedor, e o FAQ confirma o custo de infraestrutura contra uma distribuição Linux. Isso **reforça a decisão de partir do Linux** e **proíbe** associar o nome seL4 a qualquer promessa nossa.
-6. **A afirmação de segurança é por configuração.** O seL4 não diz "o seL4 é seguro", diz "**esta configuração** (arquitetura, plataforma, opções) tem **estas propriedades**". Para o AEGIS, o análogo é afirmar por **combinação de hardware, kernel e perfil** (liga à matriz de hardware R-X-03). **Refinamento sugerido para R-X-06** (não aplicado: o requisito foi aprovado como está): a lista de premissas também deve dizer **para qual configuração** vale.
+6. **A afirmação de segurança é por configuração.** O seL4 não diz "o seL4 é seguro", diz "**esta configuração** (arquitetura, plataforma, opções) tem **estas propriedades**". Para o AEGIS, o análogo é afirmar por **combinação de hardware, kernel e perfil** (liga à matriz de hardware R-X-03). **Refinamento de R-X-06 aplicado em 2026-12-20:** a lista de premissas também diz **para qual configuração** a afirmação vale.
 7. **Lacuna encontrada no nosso modelo de ameaças.** O seL4 e o Qubes tratam **DMA e dispositivos** (Thunderbolt, USB, placas) como premissa ou como VM isolada; o nosso [modelo de ameaças](07-modelo-de-ameacas-v1.md) **não tem nenhuma ameaça** de periférico malicioso com o computador **ligado** (só T-13, dispositivo roubado **desligado**). **T-28** e **R-C0-18** foram **aprovados** e incorporados em 2026-12-20.
 8. **Modelo de longo prazo, não do plano atual:** "núcleo pequeno verificado + código legado não confiável isolado" é o desenho do seL4 com Linux em VM. Fica registrado como **opção de pesquisa para F8/F9**, não é compromisso (no x86-64 o modo hipervisor **não** é verificado).
 
@@ -203,6 +203,6 @@ O [relatório 03](03-sistemas-imutaveis-e-build.md) dizia que o store do Nix é 
 - [x] FAQ e configurações verificadas do seL4 lidos (ver seção 3).
 - [ ] Verificação de assinatura do OSTree/bootc; composefs.
 - [x] **T-28** (periférico malicioso com o computador ligado) e **R-C0-18** aprovados e incorporados.
-- [ ] Decisão: aplicar o refinamento de R-X-06 (afirmação por configuração).
+- [x] Refinamento de R-X-06 (afirmação por configuração) aprovado e aplicado.
 - [ ] Spike P-4 (F1) com métricas e a suíte de ferramentas.
 - [ ] Revisão por pares dos 6 requisitos novos (aprovados pelo responsável, **ainda sem revisão externa**).
