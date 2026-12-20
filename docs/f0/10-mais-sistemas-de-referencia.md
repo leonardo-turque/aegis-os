@@ -1,6 +1,6 @@
 # F0 · Relatório 10 — Mais sistemas de referência
 
-> Estado: **rascunho 1**, 2026-12-20, com fontes primárias lidas ([fontes.md](fontes.md)). Níveis: **A** primária lida · **B** secundária · **C** conhecimento prévio sem fonte. Como no [relatório 09](09-sistemas-de-referencia.md), **fato da fonte** e **inferência nossa** ficam separados: a coluna "Lição" e as "Propostas" são **nossas**, **não** são requisitos e **dependem de aprovação** do responsável. Não copiamos texto de terceiros; resumimos.
+> Estado: **rascunho 1**, 2026-12-20, com fontes primárias lidas ([fontes.md](fontes.md)); **propostas P-8 a P-15 aprovadas pelo responsável em 2026-12-20**. Níveis: **A** primária lida · **B** secundária · **C** conhecimento prévio sem fonte. Como no [relatório 09](09-sistemas-de-referencia.md), **fato da fonte** e **inferência nossa** ficam separados: a coluna "Lição" e as "Propostas" são **nossas**; as propostas foram depois **aprovadas** e viraram requisitos (ver "Propostas"). Não copiamos texto de terceiros; resumimos.
 
 ## Pergunta
 
@@ -172,18 +172,18 @@ O que muda no plano do AEGIS se levarmos a sério o que cada um **realmente** en
 - O Guix chega perto do "ambiente exato por projeto" e do "desfazer", mas **sem confinamento** de processos comuns.
 - Frase de trabalho, **hipótese nossa** a testar no relatório "o que já existe" (D01–D18): "cada peça de base existe; o novo é juntá-las **para desenvolvedor**, no Linux, com agente como principal".
 
-## Propostas (**dependem de aprovação**; nenhuma entrou no catálogo)
+## Propostas (**aprovadas em 2026-12-20** e incorporadas ao [catálogo 08](08-requisitos.md))
 
-| # | Proposta | Origem | Mapeia para |
-|---|---|---|---|
-| P-8 | Há uma **linha de base de endurecimento do kernel** versionada e **testada na imagem**: módulos só assinados, sem `/dev/mem`, `kexec` só assinado, `slab_nomerge`, `init_on_alloc`, restrição de escrita em `/proc/PID/mem`, Lockdown em `integrity`; relaxar qualquer item exige build de desenvolvimento assinado à parte | Talos, Bottlerocket | T-04, T-12; ST-BOOT; F2; P1 |
-| P-9 | O confinamento do sistema (LSM) vai **em modo que aplica (enforcing)** em toda imagem de release; o modo permissivo só existe em build de desenvolvimento, **visível ao usuário** e registrado; um teste da imagem falha se a política só registra | Bottlerocket vs Talos | T-01, T-04; ST-BOOT + ST-DEP; F2; P0 |
-| P-10 | Cada perfil de microVM **declara a lista de dispositivos virtuais** e o *backend* de cada um; *backend* no kernel do host (`vhost`) só com justificativa registrada; o canal de controle é um **socket no espaço de usuário**; sem VFIO por padrão (já em R-C0-18) | Kata | T-04, T-28; revisão + ST-DEP; F3; P1 |
-| P-11 | Existe uma **ferramenta pública** que compara um artefato publicado com a **reconstrução local** e lista os arquivos que diferem; o relatório informa também **quantos pacotes não são determinísticos**. Bootstrap completo desde sementes fica como **pesquisa F8/F9** | Guix | T-22, T-25; ST-REP; F4; P1 |
-| P-12 | **Recuperação offline e assinada**, que funciona sem rede e sem conta; o sistema **nunca** depende de atestado remoto ou de autorização externa para iniciar; o dono pode registrar **as próprias chaves** de assinatura | ChromeOS, Android | T-12; ST-BOOT; F2; P1 |
-| P-13 | O **anti-rollback** (R-C0-06) é ancorado em **contador monotônico de hardware** (TPM ou equivalente); teste: restaurar o disco antigo com imagem **e** resumos antigos é recusado | ChromeOS, Android | T-15; ST-UPD; F2; P0 |
-| P-14 | O código verificado do boot e do atualizador trata o **estado gravável como hostil**: lê só campos validados; teste com **estado malformado** (fuzzing) não altera a decisão de boot nem de atualização | ChromeOS | T-12, T-15; ST-BOOT; F2; P1 |
-| P-15 | A **revogação** de uma concessão (R-C1-03) é **transitiva**: o que ela já delegou a processos filhos e agentes **também** deixa de valer; testada | Genode | T-01, T-09, T-11; ST-DEP + ST-AGT; F3; P0 |
+| # | Proposta | Origem | Mapeia para | Virou |
+|---|---|---|---|---|
+| P-8 | Há uma **linha de base de endurecimento do kernel** versionada e **testada na imagem**: módulos só assinados, sem `/dev/mem`, `kexec` só assinado, `slab_nomerge`, `init_on_alloc`, restrição de escrita em `/proc/PID/mem`, Lockdown em `integrity`; relaxar qualquer item exige build de desenvolvimento assinado à parte | Talos, Bottlerocket | T-04, T-12; ST-BOOT; F2; P1 | R-C0-20 |
+| P-9 | O confinamento do sistema (LSM) vai **em modo que aplica (enforcing)** em toda imagem de release; o modo permissivo só existe em build de desenvolvimento, **visível ao usuário** e registrado; um teste da imagem falha se a política só registra | Bottlerocket vs Talos | T-01, T-04; ST-BOOT + ST-DEP; F2; P0 | R-C1-17 |
+| P-10 | Cada perfil de microVM **declara a lista de dispositivos virtuais** e o *backend* de cada um; *backend* no kernel do host (`vhost`) só com justificativa registrada; o canal de controle é um **socket no espaço de usuário**; sem VFIO por padrão (já em R-C0-18) | Kata | T-04, T-28; revisão + ST-DEP; F3; P1 | R-C1-18 |
+| P-11 | Existe uma **ferramenta pública** que compara um artefato publicado com a **reconstrução local** e lista os arquivos que diferem; o relatório informa também **quantos pacotes não são determinísticos**. Bootstrap completo desde sementes fica como **pesquisa F8/F9** | Guix | T-22, T-25; ST-REP; F4; P1 | R-C0-21 |
+| P-12 | **Recuperação offline e assinada**, que funciona sem rede e sem conta; o sistema **nunca** depende de atestado remoto ou de autorização externa para iniciar; o dono pode registrar **as próprias chaves** de assinatura | ChromeOS, Android | T-12; ST-BOOT; F2; P1 | R-C0-22 |
+| P-13 | O **anti-rollback** (R-C0-06) é ancorado em **contador monotônico de hardware** (TPM ou equivalente); teste: restaurar o disco antigo com imagem **e** resumos antigos é recusado | ChromeOS, Android | T-15; ST-UPD; F2; P0 | refinamento de R-C0-06 |
+| P-14 | O código verificado do boot e do atualizador trata o **estado gravável como hostil**: lê só campos validados; teste com **estado malformado** (fuzzing) não altera a decisão de boot nem de atualização | ChromeOS | T-12, T-15; ST-BOOT; F2; P1 | R-C0-23 |
+| P-15 | A **revogação** de uma concessão (R-C1-03) é **transitiva**: o que ela já delegou a processos filhos e agentes **também** deixa de valer; testada | Genode | T-01, T-09, T-11; ST-DEP + ST-AGT; F3; P0 | refinamento de R-C1-03 |
 
 ## O que **não** foi lido
 
@@ -199,7 +199,7 @@ O que muda no plano do AEGIS se levarmos a sério o que cada um **realmente** en
 
 ## Tarefas abertas
 
-- [ ] Decisão do responsável sobre as propostas P-8 a P-15 (aprovar todas, algumas ou nenhuma).
+- [x] Propostas P-8 a P-15 aprovadas e incorporadas (seis requisitos novos e dois refinamentos).
 - [ ] Relatório "o que já existe" por função D01–D18.
 - [ ] Pergunta de F1: quanto do espaço de usuário é nosso e quanto é reuso (systemd, GNU), à luz do Talos.
 - [ ] Ler o restante: Flatcar, Cloud Hypervisor, o documento sobre dados persistentes maliciosos do ChromeOS, a documentação de Secure Boot e disco do Talos.

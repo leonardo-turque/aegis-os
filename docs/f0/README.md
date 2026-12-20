@@ -11,7 +11,7 @@
 | Relatórios do estado da arte publicados (um por tema) | **Rascunho 2** de 6 relatórios (mais o 09 e o 10, rascunho 1), refeitos com **fontes primárias** (82 lidas; 3 sem leitura: UEFI atrás de verificação anti-robô, rascunho do FIPS 206 que não existe e a especificação do CHERI, baixada e não lida, ver [fontes.md](fontes.md)) | Revisão por pares; temas sem relatório (ver abaixo); alguém baixar o whitepaper do UEFI |
 | Modelo de ameaças v1 publicado | **Rascunho 1** (28 ameaças, 10 adversários, 8 ativos) | Revisão externa |
 | Pesquisa com desenvolvedores concluída e publicada, com personas | **Instrumentos prontos; coleta não iniciada** | Consentimento revisado pelo jurídico, piloto, recrutamento, 24 entrevistas e ≥ 200 respostas, análise |
-| Requisitos priorizados, cada um ligado a dor e a teste | **Rascunho 1** (74 requisitos; 28 de 28 ameaças cobertas) | Prioridades dependem da pesquisa |
+| Requisitos priorizados, cada um ligado a dor e a teste | **Rascunho 1** (80 requisitos; 28 de 28 ameaças cobertas) | Prioridades dependem da pesquisa |
 
 ## Entregas
 
@@ -28,7 +28,7 @@
 | [Índice de fontes primárias](fontes.md) | Novo |
 | [Experimentos da F0](experimentos.md) | Novo (E1: ssh-keygen PQ) |
 | [09 Sistemas de referência](09-sistemas-de-referencia.md) | Rascunho 1 |
-| [10 Mais sistemas de referência](10-mais-sistemas-de-referencia.md) | Rascunho 1 (novo; propostas P-8 a P-15 aguardam aprovação) |
+| [10 Mais sistemas de referência](10-mais-sistemas-de-referencia.md) | Rascunho 1 (novo; propostas P-8 a P-15 aprovadas) |
 | [Pesquisa: plano](pesquisa/01-plano-da-pesquisa.md), [roteiro](pesquisa/02-roteiro-de-entrevista.md), [consentimento](pesquisa/03-consentimento.md), [questionário](pesquisa/04-questionario.md) | Prontos para piloto |
 
 ## Como ler os níveis de confiança
@@ -70,7 +70,7 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 - [x] `ssh-keygen` do OpenSSH 10.6 assina com `ssh-mldsa44-ed25519`: **sim**, 14/14 verificações ([experimentos](experimentos.md)).
 - [x] Sistemas de referência (Capsicum, Fuchsia, seL4, Qubes, gVisor, Nix, SOs imutáveis) lidos em fonte primária: [relatório 09](09-sistemas-de-referencia.md).
 - [x] Mais sistemas de referência (Bottlerocket, Talos, Kata, Guix, Genode, CHERI, boot verificado do Android e do ChromeOS): [relatório 10](10-mais-sistemas-de-referencia.md). **Flatcar e Cloud Hypervisor seguem sem leitura.**
-- [ ] Decidir as **propostas P-8 a P-15** do relatório 10.
+- [x] **Propostas P-8 a P-15** do relatório 10 aprovadas (74 → 80 requisitos).
 
 ## Registro de descobertas que mudam o plano
 
@@ -106,3 +106,4 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 | 2026-12-20 | **Propostas do guia de fornecedores aprovadas** pelo responsável | R-C0-19 (saída do híbrido) e R-X-07 (declaração de prontidão PQC por artefato); 72 → 74; ainda sem revisão externa |
 | 2026-12-20 | **CSI Quantum-Readiness (CISA/NSA/NIST, 2023) lido:** folha de 3 páginas, anterior aos padrões finais; avisa que ferramentas de inventário podem não achar criptografia **embutida** em produtos | Nenhuma mudança de requisito; reforça R-C3-06 e R-X-07 |
 | 2026-12-20 | **Mais sistemas de referência lidos (relatório 10).** O Talos ainda entrega o SELinux **permissivo** por padrão (o próprio texto diz que isso não dá proteção extra) e o Bottlerocket o entrega **enforcing sem desligar**; o ChromeOS admite que **dados graváveis** e **replay de resumos** são pontos fracos do boot verificado; o Genode mostra revogação que atinge **todas** as cópias da capability; o Kata lista cada dispositivo virtual como superfície | **Oito propostas** (P-8 a P-15) sobre endurecimento do kernel, política que aplica, dispositivos de microVM, desafio de reprodutibilidade, recuperação sem atestado remoto, anti-rollback em hardware, estado hostil e revogação transitiva; **nenhuma no catálogo ainda** |
+| 2026-12-20 | **Propostas P-8 a P-15 aprovadas** pelo responsável | R-C0-20 a R-C0-23, R-C1-17 e R-C1-18 novos; refinados R-C0-06 e R-C1-03; 74 → 80; ainda sem revisão externa |

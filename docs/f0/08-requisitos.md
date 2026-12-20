@@ -9,6 +9,8 @@ Alvos numéricos com `[medir]` dependem da F1.
 > **Revisão 2026-12-20 (2):** acrescentado R-C0-18 (dispositivos e DMA), aprovado junto com a ameaça T-28 após a leitura do FAQ do seL4. Total: 72. **Refinamento de R-X-06** (afirmação por configuração, como no seL4), aprovado pelo responsável na mesma data; o total não muda.
 >
 > **Revisão 2026-12-20 (3):** acrescentados R-C0-19 (saída do híbrido) e R-X-07 (declaração de prontidão PQC por artefato), aprovados pelo responsável a partir do guia ASD/CISA/NSA de perguntas a fornecedores ([relatório 06](06-pqc-linha-de-base.md), item 10). Total: 74.
+>
+> **Revisão 2026-12-20 (4):** acrescentados R-C0-20, R-C0-21, R-C0-22, R-C0-23, R-C1-17 e R-C1-18, e refinados **R-C0-06** (anti-rollback ancorado em hardware) e **R-C1-03** (revogação transitiva), aprovados pelo responsável a partir das propostas P-8 a P-15 do [relatório 10](10-mais-sistemas-de-referencia.md). Total: 80.
 
 ## C0 — Fundação
 
@@ -19,7 +21,7 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-C0-03 | A raiz do sistema é somente leitura e verificada (dm-verity); alterar bloco acusa erro | T-12 | — | F2 | ST-BOOT | P0 |
 | R-C0-04 | Atualização com assinatura inválida, só-clássica ou só-PQC é recusada | T-15 T-19 | — | F2 | ST-UPD | P0 |
 | R-C0-05 | Atualização interrompida (energia, rede, disco cheio) retorna ao slot anterior funcional | T-15 | — | F2 | ST-UPD | P0 |
-| R-C0-06 | Versão menor ou igual à instalada é recusada (sem rebaixamento) | T-15 | — | F2 | ST-UPD | P0 |
+| R-C0-06 | Versão menor ou igual à instalada é recusada (sem rebaixamento); o contador de versão é **ancorado em hardware monotônico** (TPM ou equivalente), e restaurar o disco antigo com imagem **e** resumos antigos também é recusado | T-15 | — | F2 | ST-UPD | P0 |
 | R-C0-07 | Disco de dados é cifrado (AES-256) e selado à medição do boot; medição diferente não abre | T-13 | — | F2 | ST-BOOT | P0 |
 | R-C0-08 | Toda assinatura do sistema é híbrida (clássica + PQC); ambas devem validar | T-17 T-19 | — | F2 | ST-CRY | P0 |
 | R-C0-09 | Troca de chaves em TLS e SSH é híbrida (X25519 + ML-KEM) por padrão | T-18 | D13 | F2 | ST-CRY | P0 |
@@ -33,6 +35,10 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-C0-17 | O dm-verity está configurado para **reiniciar ou travar** ao detectar corrupção (nunca só registrar); o resumo da raiz vem do boot assinado e medido, e **trocar o resumo** impede o boot | T-12 | — | F2 | ST-BOOT | P0 |
 | R-C0-18 | Com o computador ligado, dispositivo novo em porta externa (USB, Thunderbolt/PCIe) só é autorizado por **ação explícita do usuário** e nunca com a sessão bloqueada; o IOMMU está ativo em modo restritivo por padrão e, sem IOMMU, o AEGIS **avisa** e mantém desabilitadas as portas externas com acesso direto à memória; mídia removível é montada sem execução; microVM não recebe dispositivo por passthrough por padrão | T-28 | — | F2 | ST-BOOT + hardware | P1 |
 | R-C0-19 | O ADR de criptografia documenta, para cada uso de modo híbrido, a **condição e o procedimento de saída** para PQC puro (inclusive o perfil CNSA 2.0, com ML-KEM-1024 e ML-DSA-87), e a troca de perfil é **ensaiada** sem reinstalar o sistema | T-17 T-19 | D13 | F2 | ST-CRY | P1 |
+| R-C0-20 | Há uma **linha de base de endurecimento do kernel**, versionada e **testada na imagem**: módulos só assinados, sem `/dev/mem`, `kexec` só assinado, `slab_nomerge`, `init_on_alloc`, escrita em `/proc/PID/mem` de outro processo negada, Lockdown em `integrity`; relaxar qualquer item exige uma build de desenvolvimento assinada à parte | T-04 T-12 | — | F2 | ST-BOOT | P1 |
+| R-C0-21 | Existe uma **ferramenta pública** que compara um artefato publicado com a **reconstrução local** e lista os arquivos que diferem; cada relatório de build informa **quantos pacotes não são determinísticos**; bootstrap completo desde sementes é **pesquisa** (F8/F9), não compromisso | T-22 T-25 | — | F4 | ST-REP | P1 |
+| R-C0-22 | Há **recuperação offline e assinada**, que funciona sem rede e sem conta; o sistema **nunca** depende de atestado remoto ou de autorização externa para iniciar; o dono pode registrar **as próprias chaves** de assinatura | T-12 | — | F2 | ST-BOOT | P1 |
+| R-C0-23 | O código verificado do boot e do atualizador trata o **estado gravável como hostil**: lê só campos validados; um teste com **estado malformado** (fuzzing) não altera a decisão de boot nem de atualização | T-12 T-15 | — | F2 | ST-BOOT | P1 |
 
 ## C1 — Autoridade
 
@@ -40,7 +46,7 @@ Alvos numéricos com `[medir]` dependem da F1.
 |---|---|---|---|---|---|---|
 | R-C1-01 | Processo gerenciado não lê `~/.ssh`, `~/.aws`, `.env` nem navegador sem concessão | T-01 | D01 | F3 | ST-DEP | P0 |
 | R-C1-02 | Processo gerenciado não abre conexão de rede sem concessão; DNS e canais laterais conhecidos incluídos | T-02 | D01 D14 | F3 | ST-DEP | P0 |
-| R-C1-03 | Concessão é explícita, restrita (escopo e prazo) e revogável imediatamente | T-01 T-09 | D01 | F3 | ST-DEP | P0 |
+| R-C1-03 | Concessão é explícita, restrita (escopo e prazo) e revogável imediatamente; a revogação é **transitiva**: o que ela já delegou a processos filhos e agentes **também** deixa de valer | T-01 T-09 T-11 | D01 | F3 | ST-DEP | P0 |
 | R-C1-04 | Processo não recebe segredo; recebe capability de uso e a credencial é injetada na saída para o destino concedido | T-01 T-09 | D04 | F3 | ST-DEP, ST-AGT | P0 |
 | R-C1-05 | Manifesto de projeto novo ou alterado exige confirmação humana antes de conceder acima do mínimo | T-07 | D01 | F3 | ST-DEP + usabilidade | P0 |
 | R-C1-06 | Código não confiável pode rodar em microVM, com partida em `[medir]` | T-04 | D02 D16 | F3 | desempenho | P1 |
@@ -54,6 +60,8 @@ Alvos numéricos com `[medir]` dependem da F1.
 | R-C1-14 | Negação por política é **distinguível** de falha comum (código de erro e rastro próprios) e há modo de depuração que mostra qual concessão faltou e como pedi-la | — | D01 D06 | F3 | ST-DEP + usabilidade | P1 |
 | R-C1-15 | Delegação **nunca amplia**: as capabilities de um processo ou fork de agente são **subconjunto** das de quem o criou; propriedade incluída no modelo TLA+ de R-C1-10 e testada | T-08 T-09 T-11 | D01 D09 | F3–F4 | ST-AGT + verificação formal | P0 |
 | R-C1-16 | A suíte de ferramentas (compilar, testar, `docker`/KVM, `io_uring`) é medida em Landlock/seccomp, gVisor e Firecracker; **compatibilidade e custo** são publicados e fundamentam a decisão sobre um nível intermediário de isolamento | T-04 | D02 D16 | F1 | compatibilidade + desempenho | P1 |
+| R-C1-17 | O confinamento do sistema (LSM) está em modo que **aplica** (*enforcing*) em toda imagem de release; o modo permissivo só existe em build de desenvolvimento, **visível ao usuário** e registrado; um teste da imagem **falha** se a política só registra | T-01 T-04 | — | F2 | ST-BOOT + ST-DEP | P0 |
+| R-C1-18 | Cada perfil de microVM **declara a lista de dispositivos virtuais** e o *backend* de cada um; *backend* no kernel do host (`vhost`) só com justificativa registrada; o canal de controle é um **socket no espaço de usuário**; sem VFIO por padrão (R-C0-18) | T-04 T-28 | — | F3 | revisão + ST-DEP | P1 |
 
 ## C2 — Estado transacional
 
@@ -123,14 +131,14 @@ Alvos numéricos com `[medir]` dependem da F1.
 
 | Camada | Requisitos |
 |---|---|
-| C0 | 19 |
-| C1 | 16 |
+| C0 | 23 |
+| C1 | 18 |
 | C2 | 8 |
 | C3 | 7 |
 | C4 | 6 |
 | C5 | 8 |
 | C6 e transversais | 10 |
-| **Total** | **74** |
+| **Total** | **80** |
 
 ## Cobertura das ameaças
 
