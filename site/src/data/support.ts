@@ -1,5 +1,8 @@
 // Programa de apoio. Fonte: docs/07-financiamento.md e docs/08-programa-de-apoio.md.
 // Ajuste aqui valores, níveis e links. Nada é exibido como arrecadado além do que estiver em `raised`.
+// A todos os níveis fixos é somado 5% no checkout (linha "Taxes and payment fees") para impostos e taxas da Stripe.
+export const FEE_PERCENT = 5;
+
 export const GOAL_USD = 500_000;
 
 // Atualize manualmente a partir do ledger público.
@@ -8,10 +11,10 @@ export const RAISED_USD = 0;
 // Links de pagamento do Stripe (Payment Links). Vazio = botão desativado.
 // Pix só aparece se a conta Stripe for brasileira e o link permitir; confirme no painel do Stripe.
 export const PAYMENT_LINKS = {
-  donor: 'https://donate.stripe.com/eVqcN5fxd92McRJaWOeIw02',
-  early: 'https://donate.stripe.com/3cI4gz98PfracRJd4WeIw03',
-  ambassador: 'https://donate.stripe.com/4gM28ret90wg3h9c0SeIw04',
-  founding: 'https://donate.stripe.com/4gMdR92Kr1Ak8Bt3umeIw05',
+  donor: 'https://donate.stripe.com/8x2aEX2Kr4MweZRfd4eIw07',
+  early: 'https://donate.stripe.com/7sYdR9fxden67xpc0SeIw08',
+  ambassador: 'https://donate.stripe.com/7sYeVd70H92M6tl3umeIw09',
+  founding: 'https://donate.stripe.com/6oU7sLfxd0wg6tlc0SeIw0a',
   custom: 'https://donate.stripe.com/dRm8wPet96UE04XaWOeIw06',
 } as const;
 

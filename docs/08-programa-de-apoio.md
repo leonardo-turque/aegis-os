@@ -15,6 +15,8 @@ Contribuições maiores ou recorrentes, e patrocínio de empresas, são tratados
 
 ## Como funciona
 
+0. Nos níveis fixos, o checkout soma 5% em uma linha separada ("Taxes and payment fees") para impostos e taxas da Stripe. Não conta para o nível. O link de valor livre não soma essa linha.
+
 1. A pessoa contribui pela página de apoio do site (cartão, ou Pix no Brasil), via Stripe. O AEGIS OS não armazena dados de cartão.
 2. O nível é definido pelo valor total contribuído (somas de contribuições contam).
 3. O certificado é emitido com nome (ou pseudônimo), nível, data e identificador único verificável.

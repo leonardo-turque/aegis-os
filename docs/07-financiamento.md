@@ -41,6 +41,8 @@ Não buscaremos investimento de risco antes de ter a demonstração do M1.
 
 ## Uso exclusivo e transparência
 
+- Nos níveis fixos o checkout soma **5%** como linha separada ("Taxes and payment fees") para impostos aplicáveis e taxas da Stripe. Essa linha não é doação e não conta para o nível. O ledger público a mostra à parte. A estrutura fiscal real (quais tributos incidem, se a linha é tributo, taxa ou receita) precisa ser definida com contador; hoje a linha é rotulada como "impostos e taxas" mas não é calculada pelo Stripe Tax.
+
 - Os recursos entram em conta e centro de custo **dedicados** ao projeto.
 - **Ledger público** mensal: entradas (agregadas; doadores identificados só com consentimento) e saídas por categoria.
 - Relatório de cada marco.
