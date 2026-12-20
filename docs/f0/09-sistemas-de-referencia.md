@@ -194,7 +194,7 @@ O [relatório 03](03-sistemas-imutaveis-e-build.md) dizia que o store do Nix é 
 ## O que **não** foi lido
 
 - **Fuchsia:** estágio de adoção e histórico de vulnerabilidades. **seL4:** o fim da página de provas e a parte de IPC do FAQ. **Qubes:** certificação de hardware e histórico de falhas do Xen. **gVisor:** números de desempenho (só gráficos), plataformas (Systrap, KVM). **Nix:** percentuais de reprodutibilidade das ISOs. **OSTree/bootc:** verificação de assinatura das imagens, composefs e imagens seladas. **Capsicum:** versão para Linux.
-- **Outros sistemas de referência** não cobertos: Genode, Android/ChromeOS (verified boot), Bottlerocket/Flatcar/Talos, Kata, Cloud Hypervisor, Guix, CHERI.
+- **Outros sistemas de referência:** Genode, Android/ChromeOS, Bottlerocket, Talos, Kata, Guix e CHERI foram lidos no [relatório 10](10-mais-sistemas-de-referencia.md). **Flatcar e Cloud Hypervisor** seguem sem leitura.
 - Resultados de **desempenho de terceiros** não foram reproduzidos por nós; tudo é "segundo a fonte".
 
 ## Tarefas abertas

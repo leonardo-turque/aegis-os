@@ -1,6 +1,6 @@
 # Índice de fontes primárias da F0
 
-> Atualizado em **2026-12-20**. Cada fonte foi baixada em texto e lida (as da NSA, por imagem de página); guardamos o **resumo SHA-256 (16 primeiros caracteres)** do texto extraído para auditoria. **Não copiamos o conteúdo de terceiros para o repositório.** Fontes com bloqueio **não foram contornadas**: quando um site recusa acesso automatizado, a leitura passa a ser tarefa humana por navegador. Em 2026-12-20 abrimos as bloqueadas no **navegador do app**: cinco abriram normalmente; **uma** (UEFI) mostrou verificação anti-robô e **não** foi passada.
+> Atualizado em **2026-12-20**. **82 fontes lidas** (33 dos relatórios 01–06, 4 novas da NSA/CISA, 28 do relatório 09 e 17 do relatório 10). Cada fonte foi baixada em texto e lida (as da NSA, por imagem de página); guardamos o **resumo SHA-256 (16 primeiros caracteres)** do texto extraído para auditoria. **Não copiamos o conteúdo de terceiros para o repositório.** Fontes com bloqueio **não foram contornadas**: quando um site recusa acesso automatizado, a leitura passa a ser tarefa humana por navegador. Em 2026-12-20 abrimos as bloqueadas no **navegador do app**: cinco abriram normalmente; **uma** (UEFI) mostrou verificação anti-robô e **não** foi passada.
 
 ## Lidas
 
@@ -89,12 +89,39 @@ Baixados com `curl` (identificado como cliente de pesquisa) e convertidos em tex
 
 Não lida: `systemd-sysext` (erro 503 do servidor). Os endereços antigos do Qubes (`qubes-os.org/doc/...`) apenas redirecionam para `doc.qubes-os.org`.
 
+## Mais sistemas de referência, lidos em 2026-12-20 (relatório 10)
+
+Baixados com `curl` (identificado como cliente de pesquisa) e convertidos em texto; **resumo SHA-256 (16)** do texto. "Em parte" = leitura só de trechos, conforme o relatório 10 ("O que não foi lido"). Os documentos do Talos são o Markdown publicado pelo próprio site de documentação (versão 1.14).
+
+| Fonte | URL | Estado | SHA-256 (16) |
+|---|---|---|---|
+| Bottlerocket, `SECURITY_FEATURES.md` | <https://raw.githubusercontent.com/bottlerocket-os/bottlerocket/develop/SECURITY_FEATURES.md> | lido | `c2164f9ccaf18744` |
+| Bottlerocket, `README.md` | <https://raw.githubusercontent.com/bottlerocket-os/bottlerocket/develop/README.md> | em parte (variantes, contêineres de controle e administração) | `42cddca25bbc952a` |
+| Talos 1.14, Philosophy | <https://docs.siderolabs.com/talos/v1.14/learn-more/philosophy.md> | lido | `ce0800e5ca3bb3cf` |
+| Talos 1.14, Architecture | <https://docs.siderolabs.com/talos/v1.14/learn-more/architecture.md> | lido | `becea85c7f4e053f` |
+| Talos 1.14, SELinux | <https://docs.siderolabs.com/talos/v1.14/security/selinux.md> | lido | `90147a4ca5429093` |
+| Talos 1.14, Default Hardening and CIS | <https://docs.siderolabs.com/talos/v1.14/security/talos-default-hardening-and-cis-compliance.md> | lido até a tabela de endurecimento do SO (restante só varrido) | `666ea1fdf2cf6739` |
+| Talos 1.14, Security Checklist | <https://docs.siderolabs.com/talos/v1.14/security/talos-security-checklist.md> | em parte | `10194dba61c61c1f` |
+| Sidero, índice `llms.txt` | <https://docs.siderolabs.com/llms.txt> | usado só como mapa (não conta como leitura) | `49201cc62503da76` |
+| Kata Containers, modelo de ameaças | <https://raw.githubusercontent.com/kata-containers/kata-containers/main/docs/threat-model/threat-model.md> | lido | `fd733750c5130179` |
+| Kata Containers, arquitetura | <https://raw.githubusercontent.com/kata-containers/kata-containers/main/docs/design/architecture/README.md> | em parte | `55f10f691b8bca4e` |
+| Guix, manual: Features | <https://guix.gnu.org/manual/en/html_node/Features.html> | lido | `4b84525d932a6dcf` |
+| Guix, manual: `guix challenge` | <https://guix.gnu.org/manual/en/html_node/Invoking-guix-challenge.html> | em parte (início) | `bcaf33cd05e57231` |
+| Guix, blog: Full-Source Bootstrap (26/04/2023) | <https://guix.gnu.org/en/blog/2023/the-full-source-bootstrap-building-from-source-all-the-way-down/> | lido quase todo | `7d6a19b6f5158df0` |
+| Genode, About | <https://genode.org/about/index> | lido | `8b9d7bb95574ff95` |
+| Genode Foundations 24.05, Capability-based security | <https://genode.org/documentation/genode-foundations/24.05/architecture/Capability-based_security.html> | em parte (primeira metade) | `44d54d8c3091d2cd` |
+| CHERI, página do projeto (Cambridge CTSRD) | <https://www.cl.cam.ac.uk/research/security/ctsrd/cheri/> | lido | `2ec86009563900b2` |
+| AOSP, Verified Boot | <https://source.android.com/docs/security/features/verifiedboot> | lido (visão geral curta) | `d78ee98e07cf2842` |
+| Chromium OS, Verified Boot (documento de projeto) | <https://www.chromium.org/chromium-os/chromiumos-design-docs/verified-boot/> | em parte (até "Handling updates" e notas; **sem** a seção de chaves) | `1b5163f1b9dd8adb` |
+
 ## Tentadas e **não lidas**
 
 | Fonte | URL | Motivo | Relatório |
 |---|---|---|---|
 | UEFI PQC Update Whitepaper (uefi.org) | https://uefi.org/sites/default/files/resources/UEFI_PQC_Update_Whitepaper_Final.pdf | HTTP 403 e **verificação anti-robô da Cloudflare**, também no navegador; **não passamos**. Uma pessoa deve baixar o PDF | 06 |
 | NIST FIPS 206, rascunho público | https://csrc.nist.gov/pubs/fips/206/ipd | HTTP 404 (também no navegador): o rascunho não está publicado nesse endereço | 06 |
+| CHERI ISA, relatório técnico UCAM-CL-TR-987 (v9, 2023) | https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-987.pdf | **baixado, não lido** (especificação de cerca de 20 mil linhas de texto; só capa e licença vistas) | 10 |
+| Genode Foundations 23.05, Design principles | https://genode.org/documentation/genode-foundations/23.05/introduction/Design_principles.html | HTTP 404: endereço que supus não existe; usei a seção de capabilities da edição 24.05 | 10 |
 
 ## Método
 
