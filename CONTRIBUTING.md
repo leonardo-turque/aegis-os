@@ -2,7 +2,7 @@
 
 O projeto está na fundação. O trabalho mais útil agora:
 
-- **Revisão dos documentos** em `docs/`: erros técnicos, premissas fracas, riscos esquecidos. Abra uma issue ou comente no Discord.
+- **Revisão dos documentos** em `docs/`: erros técnicos, premissas fracas, riscos esquecidos. Veja o [guia de revisão externa](docs/f0/revisao-externa.md) (pacotes, perguntas e formulário de issue) ou comente no Discord.
 - **Spikes do M0**: sistema de build (Yocto/OpenEmbedded, Buildroot ou ferramenta própria), kernel endurecido, boot em QEMU com Secure Boot e vTPM.
 - **Especificação formal** do modelo de capabilities (TLA+ ou Lean).
 - **Criptografia**: revisão do plano híbrido PQC, por criptógrafos.

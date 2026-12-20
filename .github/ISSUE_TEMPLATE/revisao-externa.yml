@@ -1,0 +1,102 @@
+name: Revisão externa (documentos de F0)
+description: Aponte um erro, uma premissa fraca, uma ameaça esquecida ou um requisito que não dá para testar.
+title: "[Revisão] "
+labels: ["revisao-externa"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por revisar. Leia antes o [guia de revisão externa](https://github.com/leonardo-turque/aegis-os/blob/main/docs/f0/revisao-externa.md).
+        **Não use este formulário para um ataque concreto e explorável contra código real.** Para isso, siga o [SECURITY.md](https://github.com/leonardo-turque/aegis-os/blob/main/SECURITY.md).
+        Falhas de raciocínio do plano (ameaça esquecida, premissa errada) podem ficar aqui: ainda não há produto a explorar.
+  - type: dropdown
+    id: pacote
+    attributes:
+      label: Pacote revisado
+      options:
+        - A. Modelo de ameaças
+        - B. Criptografia e PQC
+        - C. Isolamento e agentes
+        - D. Boot, atualização e build
+        - E. Catálogo de requisitos
+        - F. Fontes e método
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: trecho
+    attributes:
+      label: Arquivo e seção (ou ID)
+      description: Por exemplo "docs/f0/08-requisitos.md, R-C0-25" ou "07, T-12".
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo do ponto
+      options:
+        - Erro factual (cita fonte)
+        - Premissa fraca
+        - Ameaça ou adversário faltando
+        - Requisito não testável
+        - Contradição entre documentos
+        - Prioridade errada
+        - Sugestão
+    validations:
+      required: true
+  - type: dropdown
+    id: gravidade
+    attributes:
+      label: Gravidade (sua avaliação)
+      options:
+        - O plano quebra (algo central está errado)
+        - Corrigir antes do G0
+        - Melhoria
+    validations:
+      required: true
+  - type: textarea
+    id: ponto
+    attributes:
+      label: O que está errado ou fraco, e por quê
+      description: Seja concreto. Uma linha com o motivo vale mais que um parágrafo geral.
+    validations:
+      required: true
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidência
+      description: Links, trechos curtos citados com atribuição, números, experimento. Se não tiver, diga "não tenho".
+  - type: textarea
+    id: sugestao
+    attributes:
+      label: O que você faria no lugar (opcional)
+  - type: input
+    id: conflito
+    attributes:
+      label: Conflito de interesse
+      description: "Por exemplo, trabalho em produto concorrente ou citado. Se não houver, escreva \"nenhum\". Ter conflito não desqualifica."
+    validations:
+      required: true
+  - type: dropdown
+    id: credito
+    attributes:
+      label: Crédito
+      options:
+        - Pode me creditar pelo nome do meu perfil no GitHub
+        - Pode me creditar por outro nome (escreva abaixo)
+        - Não me credite
+    validations:
+      required: true
+  - type: input
+    id: nome-credito
+    attributes:
+      label: Nome para crédito (só se escolheu "outro nome")
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações
+      options:
+        - label: Isto não é um ataque concreto e explorável contra código existente.
+          required: true
+        - label: Entendo que a revisão não é auditoria nem aval, e que o projeto não usará meu nome sem permissão.
+          required: true
