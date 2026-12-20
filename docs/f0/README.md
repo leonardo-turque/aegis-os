@@ -26,6 +26,7 @@
 | [07 Modelo de ameaças v1](07-modelo-de-ameacas-v1.md) | Rascunho 1 |
 | [08 Catálogo de requisitos v1](08-requisitos.md) | Rascunho 1 |
 | [Índice de fontes primárias](fontes.md) | Novo |
+| [Experimentos da F0](experimentos.md) | Novo (E1: ssh-keygen PQ) |
 | [Pesquisa: plano](pesquisa/01-plano-da-pesquisa.md), [roteiro](pesquisa/02-roteiro-de-entrevista.md), [consentimento](pesquisa/03-consentimento.md), [questionário](pesquisa/04-questionario.md) | Prontos para piloto |
 
 ## Como ler os níveis de confiança
@@ -62,7 +63,7 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 - [x] Extrair técnicas dos relatórios de incidentes para o corpus da suíte ST-DEP (feito no relatório 01, falta implementar os testes na F3).
 - [x] Abrir por navegador os documentos bloqueados: TCG v1.85 e guia, NSA CNSA 2.0 (prazos) e comunicado lidos; **UEFI whitepaper segue bloqueado** (verificação anti-robô), precisa de uma pessoa.
 - [ ] Ler o aviso CSA do CNSA 2.0 (tabela de prazos por tipo de produto) e conferir a transcrição das datas da FAQ.
-- [ ] Testar na prática se `ssh-keygen` do OpenSSH 10.6 assina com `ssh-mldsa44-ed25519`.
+- [x] `ssh-keygen` do OpenSSH 10.6 assina com `ssh-mldsa44-ed25519`: **sim**, 14/14 verificações ([experimentos](experimentos.md)).
 - [ ] Ler os sistemas de referência (Capsicum, Fuchsia, seL4, Qubes, gVisor, Nix) em fonte primária.
 
 ## Registro de descobertas que mudam o plano
@@ -88,3 +89,4 @@ O plano da F0 prevê 8 temas; estes dois ainda **não têm relatório próprio**
 | 2026-12-20 | **TCG lida na fonte:** TPM 2.0 v1.85 (mar/2026) tem ML-KEM e ML-DSA; "TPM pronto para PQC" = PTP 1.07; certificação ainda por vir; sem evidência de TPM de mercado | Instalador detecta o TPM; chave de atestado ML-DSA só se existir; sem exigir PQC no TPM em 2027 |
 | 2026-12-20 | **NSA CNSA 2.0 lida:** novas aquisições NSS exigem em 1º/jan/2027; retirada do que não suporta em 31/dez/2030; obrigatório em 31/dez/2031 (datas lidas por imagem) | Relógio externo para o roteiro PQC; F6/F7 (2028) não podem chegar sem PQC |
 | 2026-12-20 | **NSA não exige híbrido**; diz que híbrido pode ser até mais fraco que os componentes; conjunto CNSA 2.0 usa ML-KEM-1024 | ADR de criptografia com **dois perfis** (híbrido padrão; CNSA 2.0 sem híbrido); ML-KEM-768 não é CNSA 2.0 |
+| 2026-12-20 | **Experimento E1:** OpenSSH 10.6p2 assina, verifica, emite certificado de CA, assina commit do git e faz login ssh com `ssh-mldsa44-ed25519` (14/14); custo é tamanho (assinatura 5,4 KB, commit ≈ 11×) | D13 integra o `ssh-keygen`; decisão de quais ramos assinar entra no ADR |

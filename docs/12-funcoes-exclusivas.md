@@ -136,7 +136,7 @@ Seria desonesto dizer que nenhuma peça abaixo existe em lugar nenhum. `rr` exis
 
 **Dor.** Assinaturas e certificados de desenvolvimento são clássicos e vão envelhecer.
 **O que faz.** Assinatura de commits e tags com ML-DSA + Ed25519 (composta), certificados de `projeto.localhost` com suíte TLS híbrida (X25519+ML-KEM), chaves no cofre do sistema.
-**Status.** Meta. **Atualização da F0:** o OpenSSH 10.6 já traz assinatura híbrida pós-quântica (`ssh-mldsa44-ed25519`) e o git assina commits por SSH; se o `ssh-keygen` a suportar de ponta a ponta (a testar na F1), D13 passa a **integrar o que existe**, sem formato próprio. O conjunto de parâmetros é ML-DSA-44, abaixo do ML-DSA-65 do nosso plano: aceitável para assinatura de vida curta, a decidir no ADR de criptografia. Para formatos sem suporte, a proposta anterior (formato com agilidade de algoritmo e contribuição a projetos de origem) continua como plano B.
+**Status.** Meta. **Atualização da F0:** o OpenSSH 10.6 já traz assinatura híbrida pós-quântica (`ssh-mldsa44-ed25519`) e o git assina commits por SSH; **testado na F0** ([experimento E1](f0/experimentos.md): o `ssh-keygen` do 10.6 gera, assina, verifica, emite certificado e assina commit do git), D13 passa a **integrar o que existe**, sem formato próprio. Custo medido: assinatura de ≈ 5,4 KB e commit assinado ≈ 11× maior; falta testar GitHub/GitLab, `ssh-agent` e build com OpenSSL. O conjunto de parâmetros é ML-DSA-44, abaixo do ML-DSA-65 do nosso plano: aceitável para assinatura de vida curta, a decidir no ADR de criptografia. Para formatos sem suporte, a proposta anterior (formato com agilidade de algoritmo e contribuição a projetos de origem) continua como plano B.
 
 ## D14 — Política de rede aprendida
 
