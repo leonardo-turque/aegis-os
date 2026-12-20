@@ -14,7 +14,7 @@
 | Chromium OS, Android (boot verificado, A/B) | Raiz somente leitura verificada com dm-verity e atualização A/B funcionam em escala de produto |
 | Bottlerocket, Talos, Flatcar | Imagem única, sem gerenciador de pacotes mutável: bom para servidores; para **estação de desenvolvimento** o trade-off é outro |
 | bootc / rpm-ostree (Sprint 0) | Imagem como contêiner OCI; descartada por derivar de distro |
-| Nix e Guix | Store endereçado por conteúdo, ambientes exatos, rollback: base do D08. Custo: curva de aprendizado e fricção com software que assume FHS |
+| Nix e Guix | Store imutável (por padrão endereçado pela **entrada**: hash do grafo de construção; endereçamento por conteúdo é alternativa, ver [09](09-sistemas-de-referencia.md)), ambientes exatos, rollback: base do D08. Custo: curva de aprendizado e fricção com software que assume FHS |
 | btrfs/reflink | Snapshot e cópia barata de subvolumes: base de C2. Desempenho em projetos grandes e com bancos precisa ser **medido** |
 
 **Hipótese a verificar:** a combinação "raiz imutável + store por projeto + snapshots do estado" existe em pedaços; "transação de projeto" com diff e rollback **inclusive de banco local** pode não existir pronta. Só o relatório "o que já existe" confirma.

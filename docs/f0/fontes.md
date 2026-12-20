@@ -1,6 +1,6 @@
 # Índice de fontes primárias da F0
 
-> Atualizado em **2026-12-20**. Cada fonte foi baixada em texto e lida; guardamos o **resumo SHA-256 (16 primeiros caracteres)** do texto extraído para auditoria. **Não copiamos o conteúdo de terceiros para o repositório.** Fontes com bloqueio **não foram contornadas**: quando um site recusa acesso automatizado, a leitura passa a ser tarefa humana por navegador. Em 2026-12-20 abrimos as bloqueadas no **navegador do app**: cinco abriram normalmente; **uma** (UEFI) mostrou verificação anti-robô e **não** foi passada.
+> Atualizado em **2026-12-20**. Cada fonte foi baixada em texto e lida (as da NSA, por imagem de página); guardamos o **resumo SHA-256 (16 primeiros caracteres)** do texto extraído para auditoria. **Não copiamos o conteúdo de terceiros para o repositório.** Fontes com bloqueio **não foram contornadas**: quando um site recusa acesso automatizado, a leitura passa a ser tarefa humana por navegador. Em 2026-12-20 abrimos as bloqueadas no **navegador do app**: cinco abriram normalmente; **uma** (UEFI) mostrou verificação anti-robô e **não** foi passada.
 
 ## Lidas
 
@@ -46,6 +46,40 @@ Texto das páginas lido direto; PDF da NSA lido **por imagem das páginas** (sem
 | TCG, página da especificação TPM 2.0 Library | <https://www.trustedcomputinggroup.org/resources/documents/tpm-library-specification> | lido (v185 março/2026 é a última) | 06 |
 | NSA, comunicado CNSA 2.0 (07/09/2022) | <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-security-systems/> | lido (sem prazos; remete ao aviso e à FAQ) | 06 |
 | NSA, FAQ CNSA 2.0 e computação quântica, v2.3 (out/2025) | <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF> | lido por imagem: p. 17–18 (prazos), 26–29 (híbridos); **demais páginas não lidas** | 06 |
+
+## Sistemas de referência, lidos em 2026-12-20 (relatório 09)
+
+Baixados com `curl` (identificado como cliente de pesquisa) e convertidos em texto; **resumo SHA-256 (16)** do texto.
+
+| Fonte | URL | Estado | SHA-256 (16) |
+|---|---|---|---|
+| FreeBSD `capsicum(4)` (15.2) | <https://man.freebsd.org/cgi/man.cgi?query=capsicum&sektion=4> | lido | `275967e7f723a2dd` |
+| FreeBSD `cap_enter(2)` | <https://man.freebsd.org/cgi/man.cgi?query=cap_enter&sektion=2> | lido | `e5f7f090a36abca9` |
+| Watson et al., Capsicum (USENIX Security 2010) | <https://www.usenix.org/legacy/event/sec10/tech/full_papers/Watson.pdf> | lido (texto do PDF em duas colunas; trechos-chave) | `c65c930af7d8bf48` |
+| Fuchsia, Secure | <https://fuchsia.dev/fuchsia-src/concepts/principles/secure> | lido | `d8805fa028d68894` |
+| Fuchsia, Zircon Handles | <https://fuchsia.dev/fuchsia-src/concepts/kernel/handles> | lido | `31452e3a99ed9de3` |
+| Fuchsia, Components | <https://fuchsia.dev/fuchsia-src/concepts/components/v2/introduction> | lido | `4150f44c6fa72ad7` |
+| seL4, Verification | <https://sel4.systems/Verification/> | lido | `1ce2b0d8871eb27a` |
+| seL4, Proofs | <https://sel4.systems/Verification/proofs.html> | lido, exceto o fim | `489175e8226e316a` |
+| seL4, Assumptions | <https://sel4.systems/Verification/assumptions.html> | lido | `35f8a9faeccc01a3` |
+| Qubes, Introduction | <https://doc.qubes-os.org/en/latest/introduction/intro.html> | lido | `83e4dbf30d5cf9ae` |
+| Qubes, Architecture | <https://doc.qubes-os.org/en/latest/developer/system/architecture.html> | lido | `7f0b60d39c72da72` |
+| Qubes, Security design goals | <https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html> | lido | `e1327efa2073be0f` |
+| Qubes, System requirements | <https://doc.qubes-os.org/en/latest/user/hardware/system-requirements.html> | lido | `454964fdab35dd6a` |
+| gVisor, Introduction to security | <https://gvisor.dev/docs/architecture_guide/intro/> | lido | `d3d0fdb8f0305e6a` |
+| gVisor, Security Model | <https://gvisor.dev/docs/architecture_guide/security/> | lido | `e35886b105c29ab1` |
+| gVisor, Performance Guide | <https://gvisor.dev/docs/architecture_guide/performance/> | lido em parte (sem os gráficos) | `9752cdcf5acc6709` |
+| gVisor, Applications | <https://gvisor.dev/docs/user_guide/compatibility/> | lido | `5d4d165693ef8a7e` |
+| Nix 2.36.1, Introduction | <https://nix.dev/manual/nix/latest/introduction> | lido | `10a242599865c9c7` |
+| Nix, Store | <https://nix.dev/manual/nix/latest/store/> | lido | `8667795698be0175` |
+| Nix, Content-Addressing Store Objects | <https://nix.dev/manual/nix/latest/store/store-object/content-address> | lido | `7ee7ad516cd335a5` |
+| NixOS, Reproducible Builds | <https://reproducible.nixos.org/> | lido | `e8bb65f3520f3116` |
+| OSTree, Introduction | <https://ostreedev.github.io/ostree/introduction/> | lido | `544727e49391e7bc` |
+| bootc | <https://bootc-dev.github.io/bootc/> | lido | `3a2b51717f1c6909` |
+| Fedora Atomic Desktops, guia | <https://docs.fedoraproject.org/en-US/fedora-silverblue/> | lido (introdução) | `801927be94358f80` |
+| Kernel: dm-verity (7.4-rc7) | <https://www.kernel.org/doc/html/latest/admin-guide/device-mapper/verity.html> | lido | `56e87fab04bccde4` |
+
+Não lida: `systemd-sysext` (erro 503 do servidor). Os endereços antigos do Qubes (`qubes-os.org/doc/...`) apenas redirecionam para `doc.qubes-os.org`.
 
 ## Tentadas e **não lidas**
 
